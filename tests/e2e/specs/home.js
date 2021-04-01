@@ -12,9 +12,9 @@ describe('Index search view', () => {
 
   it('searches for transactions by id', () => {
     cy.visit('/')
-    cy.get('input').type('some_id')
+    cy.get('input').type('deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef')
     cy.get('select').select('txn-id')
     cy.get('form').submit()
-    cy.contains('Transaction: some_id')
+    cy.contains('Transaction: deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef')
   })
 })
