@@ -1,16 +1,9 @@
 <template>
-  <div id="nav">
-    <router-link to="/">Home</router-link>
-  </div>
-  <router-view/>
-</template>
+  <div class="container mx-auto py-4 antialiased">
+    <router-link to="/">
+      <img alt="Radix logo" src="./assets/logo.svg" class="w-16 mb-4">
+    </router-link>
 
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-}
-</style>
+    <router-view/>
+  </div>
+</template>
