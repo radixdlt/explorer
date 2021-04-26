@@ -1,9 +1,16 @@
 <template>
-  <div class="container mx-auto py-4 antialiased">
-    <router-link to="/">
-      <img alt="Radix logo" src="./assets/logo.svg" class="w-16 mb-4">
-    </router-link>
-
+  <NavBar />
+  <main>
     <router-view/>
-  </div>
+  </main>
 </template>
+
+<script lang="ts">
+import NavBar from '@/components/NavBar.vue'
+export default {
+  name: 'Home',
+  components: {
+    NavBar
+  }
+}
+</script>
