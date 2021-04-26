@@ -12,20 +12,19 @@
 <script lang="ts">
 import { defineComponent, Ref } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { Radix, ExecutedTransaction, TransactionIdentifier } from '@radixdlt/application'
+import { Radix, TransactionIdentifier } from '@radixdlt/application'
 import { Subscription } from 'rxjs'
-import { mockedAPI } from '@/mockRadix'
 import { useRoute } from 'vue-router'
 
 export default defineComponent({
   setup () {
-    const transaction = ref(null) as Ref<ExecutedTransaction | null>
+    const transaction = ref(null)
     const error = ref(null) as Ref<Error | null>
     const isValid = ref(false) as Ref<boolean>
     const route = useRoute()
     const radix = Radix
       .create()
-      .__withAPI(mockedAPI)
+      .connect('https://releasenet.radixdlt.com/rpc')
 
     const subs = new Subscription()
 
@@ -34,7 +33,7 @@ export default defineComponent({
       const identifier = TransactionIdentifier.create(route.params.id.toString())
       if (identifier.isOk()) {
         radix.ledger.lookupTransaction(identifier.value)
-          .subscribe((txs: ExecutedTransaction) => {
+          .subscribe((txs) => {
             transaction.value = txs
             isValid.value = true
           },

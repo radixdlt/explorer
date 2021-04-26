@@ -16,32 +16,31 @@
 <script lang="ts">
 import { defineComponent, Ref } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { Radix, TokenBalances, TransactionHistory } from '@radixdlt/application'
+import { Radix, TokenBalances } from '@radixdlt/application'
 import { Subscription } from 'rxjs'
-import { mockedAPI } from '@/mockRadix'
 import { useRoute } from 'vue-router'
-import { Address } from '@radixdlt/account'
+import { AccountAddress } from '@radixdlt/account'
 
 export default defineComponent({
   setup () {
     const tokenBalances = ref(null) as Ref<TokenBalances | null>
-    const transactionHistory = ref(null) as Ref<TransactionHistory | null>
+    const transactionHistory = ref(null)
     const error = ref(null) as Ref<Error | null>
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
     const route = useRoute()
     const radix = Radix
       .create()
-      .__withAPI(mockedAPI)
+      .connect('https://releasenet.radixdlt.com/rpc')
 
     const subs = new Subscription()
 
-    const address = Address.fromUnsafe(route.params.id.toString())
+    const address = AccountAddress.fromUnsafe(route.params.id.toString())
     if (address.isOk()) {
       radix.ledger.tokenBalancesForAddress(address.value)
         .subscribe(
-          (tokenBalancesRes: TokenBalances) => {
-            tokenBalances.value = tokenBalancesRes
+          (tokenBalancesRes) => {
+            // tokenBalances.value = tokenBalancesRes.tokenBalances
             console.log('received', tokenBalancesRes)
             tokenBalanceIsValid.value = true
           },
@@ -54,7 +53,7 @@ export default defineComponent({
         size: 50
       })
         .subscribe(
-          (transactionHistoryRes: TransactionHistory) => {
+          (transactionHistoryRes) => {
             transactionHistory.value = transactionHistoryRes
             console.log('received', transactionHistoryRes)
             transactionHistoryIsValid.value = true
