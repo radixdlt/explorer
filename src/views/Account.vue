@@ -49,7 +49,7 @@
 <script lang="ts">
 import { defineComponent, Ref } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { Radix, TokenBalance } from '@radixdlt/application'
+import { Radix, TokenBalance, Token, TokenAmount } from '@radixdlt/application'
 import { Subscription } from 'rxjs'
 import { useRoute } from 'vue-router'
 import { AccountAddress } from '@radixdlt/account'
@@ -57,7 +57,7 @@ import { Amount, AmountT } from '@radixdlt/primitives'
 import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
-import { sumAmounts } from '@/helpers/arithmetic'
+// import { sumAmounts } from '@/helpers/arithmetic'
 
 export default defineComponent({
   components: { PaginatedTransactions, BigAmount, ClickToCopy },
@@ -68,6 +68,8 @@ export default defineComponent({
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
     const route = useRoute()
+    const nativeToken = ref(null)
+
     const radix = Radix
       .create()
       .connect('https://releasenet.radixdlt.com/rpc')
@@ -76,8 +78,6 @@ export default defineComponent({
 
     const address = AccountAddress.fromUnsafe(route.params.id.toString())
     if (address.isOk()) {
-      console.log(address.value.toString())
-
       radix.ledger.tokenBalancesForAddress(address.value)
         .subscribe(
           (tokenBalancesRes) => {
@@ -105,14 +105,20 @@ export default defineComponent({
       error.value = address.error
     }
 
-    return { address, tokenBalances, transactionHistory, tokenBalanceIsValid, transactionHistoryIsValid, error }
+    radix.ledger.nativeToken().subscribe((nativeTokenRes: Token) => { console.log(nativeTokenRes); nativeToken.value = nativeTokenRes }).add(subs)
+
+    return { address, tokenBalances, transactionHistory, tokenBalanceIsValid, transactionHistoryIsValid, error, nativeToken }
   },
 
   computed: {
     totalXRD (): AmountT {
-      return this.tokenBalances.tokenBalances
-        ? sumAmounts(this.tokenBalances.tokenBalances.flatMap((item: TokenBalance) => item.amount)) || Amount.fromUnsafe(0)._unsafeUnwrap()
-        : Amount.fromUnsafe(0)._unsafeUnwrap()
+      if (!this.nativeToken) return Amount.fromUnsafe(0)._unsafeUnwrap()
+      const xrdTokenBalance = this.tokenBalances.find((balance: TokenAmount) => {
+        return balance.tokenIdentifier.equals(this.nativeToken?.rri)
+      })
+      if (!xrdTokenBalance) return Amount.fromUnsafe(0)._unsafeUnwrap()
+      const xrdAmount = Amount.fromUnsafe(xrdTokenBalance.amount)
+      return xrdAmount.isErr() ? Amount.fromUnsafe(0)._unsafeUnwrap() : xrdAmount.value
     },
     totalStaked (): AmountT {
       return Amount.fromUnsafe(0)._unsafeUnwrap()
@@ -133,8 +139,8 @@ export default defineComponent({
       // }
     },
     otherTokenBalances (): TokenBalance[] {
-      return this.tokenBalances.tokenBalances
-        ? this.tokenBalances.tokenBalances.filter((item: TokenBalance) => item.token.symbol !== 'xrd')
+      return this.tokenBalances
+        ? this.tokenBalances.filter((balance: TokenAmount) => balance.tokenIdentifier.equals(this.nativeToken?.rri))
         : []
     }
   }

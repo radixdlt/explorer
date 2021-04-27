@@ -1,15 +1,15 @@
 <template>
   <div class="flex flex-row text-rGrayMed">
     <div class="flex flex-row flex-1 items-center">
-      <div v-if="isRecipient" class="flex flex-row items-center w-24">
+      <!-- <div v-if="isRecipient" class="flex flex-row items-center w-24">
         <img src="@/assets/receiveTokens.svg" alt="receive tokens" />
         <span class="ml-2 text-sm">{{ $t('history.receivedAction') }}</span>
-      </div>
-      <div v-else class="flex flex-row items-center w-24">
+      </div> -->
+      <div class="flex flex-row items-center w-24">
         <img src="@/assets/sendTokens.svg" alt="send tokens" />
         <span class="ml-2 text-sm">{{ $t('history.sentAction') }}</span>
       </div>
-      <div><span class="text-rBlack">{{ action.amount.toString() }}</span> XRD</div>
+      <div><big-amount :amount="action.amount" class="text-rBlack"/> {{ this.action.rri.name.toUpperCase() }}</div>
     </div>
     <div v-if="index === 0" class="flex flex-col items-end">
       <div class="flex flex-row flex-1 min-w-0">
@@ -28,9 +28,11 @@
 import { defineComponent, PropType } from 'vue'
 import { ExecutedTransferTokensAction } from '@radixdlt/application'
 import ClickToCopy from '@/components/ClickToCopy.vue'
+import BigAmount from '@/components/BigAmount.vue'
 
 const ActionListItemTransferTokens = defineComponent({
   components: {
+    BigAmount,
     ClickToCopy
   },
 
