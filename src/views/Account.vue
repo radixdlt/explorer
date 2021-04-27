@@ -8,8 +8,10 @@
     <pre class="bg-gray-100 p-4 rounded text-xs mt-4 mb-8">{{ tokenBalances }}</pre>
   </template>
   <template v-if="transactionHistoryIsValid">
-    <h1>Recent Transactions: {{ $route.params.id }}</h1>
-    <pre class="bg-gray-100 p-4 rounded text-xs mt-4">{{ transactionHistory }}</pre>
+    <div class="max-w-4xl mx-auto">
+      <h1>Recent Transactions</h1>
+      <paginated-transactions :transactions="transactionHistory.transactions" />
+    </div>
   </template>
 </template>
 
@@ -20,8 +22,10 @@ import { Radix, TokenBalances } from '@radixdlt/application'
 import { Subscription } from 'rxjs'
 import { useRoute } from 'vue-router'
 import { AccountAddress } from '@radixdlt/account'
+import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
 
 export default defineComponent({
+  components: { PaginatedTransactions },
   setup () {
     const tokenBalances = ref(null) as Ref<TokenBalances | null>
     const transactionHistory = ref(null)
@@ -37,6 +41,8 @@ export default defineComponent({
 
     const address = AccountAddress.fromUnsafe(route.params.id.toString())
     if (address.isOk()) {
+      console.log(address.value.toString())
+
       radix.ledger.tokenBalancesForAddress(address.value)
         .subscribe(
           (tokenBalancesRes) => {

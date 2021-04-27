@@ -24,7 +24,7 @@ module.exports = {
       },
       borderColor: theme => ({
         ...theme('colors'),
-        DEFAULT: theme('colors.rGray', 'currentColor'),
+        DEFAULT: theme('colors.rGray', 'currentColor')
       })
 
     },

@@ -21,12 +21,15 @@
     "@radixdlt/util": "^1.0.8",
     "@tailwindcss/forms": "^0.3.2",
     "@tailwindcss/postcss7-compat": "^2.0.2",
+    "@types/luxon": "^1.26.4",
     "autoprefixer": "^9",
     "core-js": "^3.6.5",
+    "luxon": "^1.26.0",
     "postcss": "^7",
     "rxjs": "7.0.0-beta.13",
     "tailwindcss": "npm:@tailwindcss/postcss7-compat@^2.0.2",
     "vue": "^3.0.0",
+    "vue-i18n": "^9.0.0",
     "vue-router": "^4.0.0-0"
   },
   "devDependencies": {
