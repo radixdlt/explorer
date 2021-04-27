@@ -21,7 +21,12 @@ module.exports = {
       },
       spacing: {
         24: '6rem'
-      }
+      },
+      borderColor: theme => ({
+        ...theme('colors'),
+        DEFAULT: theme('colors.rGray', 'currentColor'),
+      })
+
     },
     fontFamily: {
       sans: ['IBM Plex Sans', 'sans-serif']

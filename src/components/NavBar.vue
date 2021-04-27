@@ -4,18 +4,18 @@
       src="../assets/lines.svg"
       class="object-cover max-w-full w-full h-32 md:h-24"
     />
-    <div class="absolute top-4 left-0 right-0 md:inset-0 flex items-center px-5 justify-between space-x-4">
-      <router-link to="/" class="flex-grow-0">
+    <div class="absolute top-4 left-0 right-0 md:inset-0 flex items-center px-5 justify-between">
+      <router-link to="/" class="flex-grow-none w-32">
         <img alt="Radix logo" src="../assets/logo.svg" class="h-8" />
       </router-link>
       <div class="flex-grow hidden md:block">
-        <div class="max-w-3xl mx-auto py-5">
+        <div class="max-w-4xl mx-auto py-5">
           <SearchField msg="Welcome to Your Vue.js App" />
         </div>
       </div>
       <router-link
         to="/"
-        class="text-rGrayDark hover:text-rGrayLight flex items-center flex-grow-0 h-6 lg:h-8"
+        class="text-rGrayDark hover:text-rGrayLight flex items-center flex-grow-0 h-6 lg:h-8 w-32"
       >
         <svg
           width="19"
