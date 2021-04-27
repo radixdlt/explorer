@@ -4,12 +4,43 @@
     <pre class="bg-gray-100 p-4 rounded text-xs mt-4">{{ error }}</pre>
   </template>
   <template v-if="tokenBalanceIsValid">
-    <h1>Account Balance: {{ $route.params.id }}</h1>
-    <pre class="bg-gray-100 p-4 rounded text-xs mt-4 mb-8">{{ tokenBalances }}</pre>
+    <div class="max-w-4xl mx-auto">
+      <h1 class="my-8 flex justify-between">
+        <span class="font-medium truncate">{{ address.value.toString() }}</span>
+        <div class="flex text-rGrayDark text-xs items-center">
+          <click-to-copy :text="address.value.toString()" />
+          <span>{{ $t('wallet.copyAddress') }}</span>
+        </div>
+      </h1>
+      <div class="border border-rGray rounded-md flex flex-row mb-7">
+        <img src="@/assets/token.svg" alt="token symbol" class="p-3 border-r border-rGray" />
+        <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
+          <span class="text-sm text-rGrayDark">{{ $t('wallet.totalTokens') }}</span>
+          <div class="flex flex-row items-end">
+            <big-amount :amount="totalXRD" class="text-4xl font-light mr-4 text-rGreen" />
+            <div class="font-thin text-rGrayMark bg-rGrayLight border border-rGray py-0.5 px-1 rounded borderself-end">XRD</div>
+          </div>
+        </div>
+        <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
+          <span class="text-sm text-rGrayDark">{{ $t('wallet.availableTokens') }}</span>
+          <div class="flex flex-row items-end">
+            <big-amount :amount="availableXRD" class="text-4xl font-light mr-4 text-rBlack" />
+            <div class="font-thin text-rGrayMark bg-rGrayLight border border-rGray py-0.5 px-1 rounded borderself-end">XRD</div>
+          </div>
+        </div>
+        <div class="flex flex-col my-3 px-5 flex-1">
+          <span class="text-sm text-rGrayDark">{{ $t('wallet.stakedTokens') }}</span>
+          <div class="flex flex-row items-end">
+            <big-amount :amount="totalStaked" class="text-4xl font-light mr-4 text-rBlack" />
+            <div class="font-thin text-rGrayMark bg-rGrayLight border border-rGray py-0.5 px-1 rounded borderself-end">XRD</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </template>
   <template v-if="transactionHistoryIsValid">
     <div class="max-w-4xl mx-auto">
-      <h1>Recent Transactions</h1>
+      <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
       <paginated-transactions :transactions="transactionHistory.transactions" />
     </div>
   </template>
@@ -18,17 +49,21 @@
 <script lang="ts">
 import { defineComponent, Ref } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { Radix, TokenBalances } from '@radixdlt/application'
+import { Radix, TokenBalance } from '@radixdlt/application'
 import { Subscription } from 'rxjs'
 import { useRoute } from 'vue-router'
 import { AccountAddress } from '@radixdlt/account'
+import { Amount, AmountT } from '@radixdlt/primitives'
 import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
+import BigAmount from '@/components/BigAmount.vue'
+import ClickToCopy from '@/components/ClickToCopy.vue'
+import { sumAmounts } from '@/helpers/arithmetic'
 
 export default defineComponent({
-  components: { PaginatedTransactions },
+  components: { PaginatedTransactions, BigAmount, ClickToCopy },
   setup () {
-    const tokenBalances = ref(null) as Ref<TokenBalances | null>
-    const transactionHistory = ref(null)
+    const tokenBalances = ref({ tokenBalances: [] })
+    const transactionHistory = ref({ transactions: [] })
     const error = ref(null) as Ref<Error | null>
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
@@ -46,8 +81,7 @@ export default defineComponent({
       radix.ledger.tokenBalancesForAddress(address.value)
         .subscribe(
           (tokenBalancesRes) => {
-            // tokenBalances.value = tokenBalancesRes.tokenBalances
-            console.log('received', tokenBalancesRes)
+            tokenBalances.value = tokenBalancesRes.tokenBalances
             tokenBalanceIsValid.value = true
           },
           (e: Error) => console.warn(e)
@@ -71,7 +105,38 @@ export default defineComponent({
       error.value = address.error
     }
 
-    return { tokenBalances, transactionHistory, tokenBalanceIsValid, transactionHistoryIsValid, error }
+    return { address, tokenBalances, transactionHistory, tokenBalanceIsValid, transactionHistoryIsValid, error }
+  },
+
+  computed: {
+    totalXRD (): AmountT {
+      return this.tokenBalances.tokenBalances
+        ? sumAmounts(this.tokenBalances.tokenBalances.flatMap((item: TokenBalance) => item.amount)) || Amount.fromUnsafe(0)._unsafeUnwrap()
+        : Amount.fromUnsafe(0)._unsafeUnwrap()
+    },
+    totalStaked (): AmountT {
+      return Amount.fromUnsafe(0)._unsafeUnwrap()
+      // return sumAmounts(this.activeStakes.flatMap((item: StakePosition) => item.amount)) || Amount.fromUnsafe(0)._unsafeUnwrap()
+    },
+    availableXRD (): AmountT {
+      // TODO: remove this when staking is implemented
+      return this.totalXRD
+
+      // if (!this.totalStaked) return this.totalXRD
+      // if (!this.totalXRD) return Amount.fromUnsafe(0)._unsafeUnwrap()
+      // else {
+      //   const totalXRD: AmountT = this.totalXRD
+      //   const totalStaked: AmountT = this.totalStaked
+      //   return subtract(totalXRD, totalStaked)
+      //   // if (res.isOk()) return res.value
+      //   // else return Amount.fromUnsafe(0)._unsafeUnwrap()
+      // }
+    },
+    otherTokenBalances (): TokenBalance[] {
+      return this.tokenBalances.tokenBalances
+        ? this.tokenBalances.tokenBalances.filter((item: TokenBalance) => item.token.symbol !== 'xrd')
+        : []
+    }
   }
 })
 </script>

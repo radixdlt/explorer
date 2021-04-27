@@ -70,7 +70,8 @@ const messages = {
       navHistory: 'History',
       navTransaction: 'Send Tokens',
       navStake: 'Stake & Unstake',
-      navSettings: 'Wallet Settings'
+      navSettings: 'Wallet Settings',
+      recentTransactions: 'Recent Transactions'
     },
     history: {
       historyHeading: 'History',

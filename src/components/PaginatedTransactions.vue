@@ -7,7 +7,6 @@
       :index="i"
     />
   </div>
-  <pre class="bg-gray-100 p-4 rounded text-xs mt-4">{{ transactions }}</pre>
 </template>
 
 <script lang="ts">

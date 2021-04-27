@@ -23,6 +23,7 @@
     "@tailwindcss/postcss7-compat": "^2.0.2",
     "@types/luxon": "^1.26.4",
     "autoprefixer": "^9",
+    "bignumber.js": "^9.0.1",
     "core-js": "^3.6.5",
     "luxon": "^1.26.0",
     "postcss": "^7",
