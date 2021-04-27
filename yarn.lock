@@ -1438,12 +1438,12 @@
     node-ipc "^9.1.1"
     ws "^7.3.1"
 
-"@radixdlt/account@^1.0.26":
-  version "1.0.26"
-  resolved "https://registry.yarnpkg.com/@radixdlt/account/-/account-1.0.26.tgz#94437a2b452f145a9e0bbd8d31787397d8049788"
-  integrity sha512-Jx1QweS/8mTGfXvlpz3bOzbXmR2gCqPaMxxXBrv7qqMqQMg/LXMW8djW7zV4MZTccUjreCqqUhvCqz8HKFbadw==
+"@radixdlt/account@^1.0.28":
+  version "1.0.28"
+  resolved "https://registry.yarnpkg.com/@radixdlt/account/-/account-1.0.28.tgz#ddcd2f35f60a3d759ff08db5020a8e68d79c5fa0"
+  integrity sha512-ghWKlY+3X2+3hvOB6fJtP4n9UHMp5IE6Z9ge1KAI1XVT2fcCdYhKSD0F5AQjGgoEc223t47bD+x1QfpZkxkyfA==
   dependencies:
-    "@radixdlt/crypto" "^1.0.24"
+    "@radixdlt/crypto" "^1.0.25"
     "@radixdlt/data-formats" "^1.0.19"
     "@radixdlt/primitives" "^1.0.22"
     "@radixdlt/uint256" "^1.1.0"
@@ -1456,14 +1456,14 @@
     prelude-ts "^1.0.2"
     rxjs "7.0.0-beta.13"
 
-"@radixdlt/application@^1.0.35":
-  version "1.0.35"
-  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-1.0.35.tgz#4dde15fd05e683b9da1394fe168ab56aa9af9246"
-  integrity sha512-7sWHSt1uN1vEq+4l8m4fSCBL/3L6Ez9CWouoc+DHo2uACKTo9C0B8iIVYZBKpPVE8kJPFGdlcEk5238d1qzTng==
+"@radixdlt/application@^1.0.37":
+  version "1.0.37"
+  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-1.0.37.tgz#42eaa04843813e7a0ba2269025f38a75933e7032"
+  integrity sha512-Gia/KK6CX6YBx8+nNSkXY4sdA9kRSEY727nodmpr5umZYSKtxu9zPXyf4/CK67jozc0zgleorHAGkaMiBFHbhA==
   dependencies:
     "@open-rpc/mock-server" "^1.7.2"
     "@open-rpc/schema-utils-js" "^1.14.3"
-    "@radixdlt/crypto" "^1.0.24"
+    "@radixdlt/crypto" "^1.0.25"
     "@radixdlt/data-formats" "^1.0.19"
     "@radixdlt/networking" "^1.0.22"
     "@radixdlt/primitives" "^1.0.22"
@@ -1475,10 +1475,10 @@
     ramda "^0.27.1"
     rxjs "7.0.0-beta.13"
 
-"@radixdlt/crypto@^1.0.24":
-  version "1.0.24"
-  resolved "https://registry.yarnpkg.com/@radixdlt/crypto/-/crypto-1.0.24.tgz#765fde6c604438c2eb69213f11868770a1b5c2df"
-  integrity sha512-Fu7P52Xz5QV3fLyq3Q2/t+afMsERpTaWaKKCmICAQducoao1gNGGIXYRwO7cVt04sJU0JtLCW7IjfvUQOTHq1Q==
+"@radixdlt/crypto@^1.0.25":
+  version "1.0.25"
+  resolved "https://registry.yarnpkg.com/@radixdlt/crypto/-/crypto-1.0.25.tgz#07c759d0d1f4afae213b2da792eb3b3dccf8b16e"
+  integrity sha512-MTcIo5iVeW8l2qeAm6mG51r7T7dgh6XUxK9oWOKqJ13tNceunb9Uaee836LzM7vkxK47SwODHVGdHUT55EEFrw==
   dependencies:
     "@radixdlt/data-formats" "^1.0.19"
     "@radixdlt/primitives" "^1.0.22"
@@ -1491,7 +1491,7 @@
     scrypt-js "^3.0.1"
     uuid "^8.3.2"
 
-"@radixdlt/data-formats@^1.0.19", "@radixdlt/data-formats@^1.0.9":
+"@radixdlt/data-formats@^1.0.19":
   version "1.0.19"
   resolved "https://registry.yarnpkg.com/@radixdlt/data-formats/-/data-formats-1.0.19.tgz#e49620d0b8036fad65bac8416936e9341d4b423d"
   integrity sha512-2m23aGWW87pjnZqDHZaCWD5B333oBO0RRays9qYdmf3SHcG3s84yjyZcfmebiG18zo+idgznipzsOa2OilSNcA==
@@ -1500,12 +1500,12 @@
     neverthrow "^4.0.1"
     ramda "^0.27.1"
 
-"@radixdlt/hardware-wallet@^1.0.6":
-  version "1.0.6"
-  resolved "https://registry.yarnpkg.com/@radixdlt/hardware-wallet/-/hardware-wallet-1.0.6.tgz#42d57616c8880dcb757f7be8113852fa892e649c"
-  integrity sha512-UsRom0V25J6qG2wPG+xMFZ3OO6HMGjdDxf2lBsG1u6AnjXG3tZXq10btvtpZgjYC9FVl38DscXPT7M+h7X42tw==
+"@radixdlt/hardware-wallet@^1.0.10":
+  version "1.0.10"
+  resolved "https://registry.yarnpkg.com/@radixdlt/hardware-wallet/-/hardware-wallet-1.0.10.tgz#7c087f8ad639ecb252ad68842378d27a6a4d0d03"
+  integrity sha512-a/DWfw95b8fBxlsjnsYuUMdmumHHgJhtQEwXutqouH5bgLnSQst7234AH3XehiAf7FeOUjpopWuhzspqu72/Ng==
 
-"@radixdlt/networking@^1.0.22", "@radixdlt/networking@^1.0.8":
+"@radixdlt/networking@^1.0.22":
   version "1.0.22"
   resolved "https://registry.yarnpkg.com/@radixdlt/networking/-/networking-1.0.22.tgz#d8d9a4e9181dbadd3d97e79844d56cfab8c1f92c"
   integrity sha512-Pq2YXhKKJirEe+UoC9MM6LmQRUZdvw57qeX8a8E9YoAVGCBtWljBjj9tHBb7CFpKEaV+o+YrxSkT21GG+PKoZg==
@@ -1532,7 +1532,7 @@
   resolved "https://registry.yarnpkg.com/@radixdlt/uint256/-/uint256-1.1.0.tgz#e0d46b14b63c55b366a53692fb4cc38b37f0a475"
   integrity sha512-jpthXXsTJhvBTQrSSi0lXA0HPTmhrYIJklTRNicZgvITosvpByinCzZEebJbYeGfWlWRsqFHsKbFWgNTRVNIUg==
 
-"@radixdlt/util@^1.0.18", "@radixdlt/util@^1.0.8":
+"@radixdlt/util@^1.0.18":
   version "1.0.18"
   resolved "https://registry.yarnpkg.com/@radixdlt/util/-/util-1.0.18.tgz#588ce844d79f2f3a044273c838bff032d4629e76"
   integrity sha512-Hi0mz+dIF+DUR6A5azjOAVoyrV1XwLin4GKfBqD9N2oXAO4v9K+Bijj2pUegaVwIYafkgeVHAWhccoCNxHeFDQ==
