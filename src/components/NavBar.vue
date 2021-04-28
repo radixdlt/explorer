@@ -1,8 +1,8 @@
 <template>
-  <div class="w-full h-32 md:h-24 relative">
+  <div class="w-full h-24 relative">
     <img
       src="../assets/lines.svg"
-      class="object-cover max-w-full w-full h-32 md:h-24"
+      class="object-cover max-w-full w-full h-24"
     />
     <div class="absolute top-4 left-0 right-0 md:inset-0 flex items-center px-5 justify-between">
       <router-link to="/" class="flex-grow-none w-32">

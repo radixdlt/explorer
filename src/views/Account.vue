@@ -64,7 +64,7 @@
 <script lang="ts">
 import { defineComponent, Ref } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { Radix, TokenBalance, Token, TokenAmount, TokenBalances, SimpleTokenBalances, SimpleTokenBalance } from '@radixdlt/application'
+import { Radix, Token, SimpleTokenBalances, SimpleTokenBalance } from '@radixdlt/application'
 import { Subscription } from 'rxjs'
 import { useRoute } from 'vue-router'
 import { AccountAddress } from '@radixdlt/account'
@@ -73,7 +73,6 @@ import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import TokenSymbol from '@/components/TokenSymbol.vue'
-// import { sumAmounts } from '@/helpers/arithmetic'
 
 export default defineComponent({
   components: {
@@ -105,7 +104,6 @@ export default defineComponent({
           (tokenBalancesRes: SimpleTokenBalances) => {
             tokenBalances.value = tokenBalancesRes.tokenBalances
             tokenBalanceIsValid.value = true
-            console.log('tb', tokenBalancesRes)
           },
           (e: Error) => console.warn(e)
         )
@@ -118,7 +116,6 @@ export default defineComponent({
         .subscribe(
           (transactionHistoryRes) => {
             transactionHistory.value = transactionHistoryRes
-            console.log('received', transactionHistoryRes)
             transactionHistoryIsValid.value = true
           },
           (e: Error) => console.warn(e)
@@ -128,7 +125,7 @@ export default defineComponent({
       error.value = address.error
     }
 
-    radix.ledger.nativeToken().subscribe((nativeTokenRes: Token) => { console.log(nativeTokenRes); nativeToken.value = nativeTokenRes }).add(subs)
+    radix.ledger.nativeToken().subscribe((nativeTokenRes: Token) => { nativeToken.value = nativeTokenRes }).add(subs)
 
     return { address, tokenBalances, transactionHistory, tokenBalanceIsValid, transactionHistoryIsValid, error, nativeToken }
   },

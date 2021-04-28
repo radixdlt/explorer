@@ -1,6 +1,6 @@
 <template>
   <template v-if="isValid">
-    <div class="max-w-4xl mx-auto py-8">
+    <div class="max-w-4xl mx-auto py-8 px-5">
       <div class="bg-rOffwhite border border-rGray rounded-md py-5 p-0 mb-5">
         <dl class="divide-y divide-gray-200">
           <div class="py-5 grid grid-cols-4 gap-4">
@@ -88,7 +88,6 @@ export default defineComponent({
           .subscribe((txs: SimpleExecutedTransaction) => {
             transaction.value = txs
             isValid.value = true
-            console.log('transaction', txs)
           },
           (e: Error) => console.warn(e)
           )
