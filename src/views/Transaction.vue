@@ -1,5 +1,13 @@
 <template>
-  <template v-if="isValid">
+  <template v-if="error">
+    {{ $t('error.default') }}
+  </template>
+  <template v-else-if="loading">
+    <div class="flex justify-center py-10">
+      <loading-icon class="text-rGrayDark" />
+    </div>
+  </template>
+  <template v-else>
     <div class="max-w-4xl mx-auto py-8 px-5">
       <div class="bg-rOffwhite border border-rGray rounded-md py-5 p-0 mb-5">
         <dl class="divide-y divide-gray-200">
@@ -44,13 +52,10 @@
       </div>
     </div>
   </template>
-  <template v-else>
-    <h1 class="text-red-400">Error fetching transaction: {{ $route.params.id }}</h1>
-  </template>
 </template>
 
 <script lang="ts">
-import { defineComponent, Ref } from 'vue'
+import { defineComponent, Ref, onUnmounted } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
 import { SimpleExecutedTransaction, Radix, TransactionIdentifier } from '@radixdlt/application'
 import { Subscription } from 'rxjs'
@@ -60,17 +65,20 @@ import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import ActionExpandedListItemStakeTokens from '@/components/ActionExpandedListItemStakeTokens.vue'
 import ActionExpandedListItemTransferTokens from '@/components/ActionExpandedListItemTransferTokens.vue'
+import LoadingIcon from '@/components/LoadingIcon.vue'
 
 export default defineComponent({
   components: {
     ActionExpandedListItemStakeTokens,
     ActionExpandedListItemTransferTokens,
     BigAmount,
-    ClickToCopy
+    ClickToCopy,
+    LoadingIcon
   },
   setup () {
     const transaction = ref(null)
-    const isValid = ref(false) as Ref<boolean>
+    const error: Ref<Error | null> = ref(null)
+    const loading: Ref<boolean> = ref(true)
     const route = useRoute()
     const router = useRouter()
     const radix = Radix
@@ -86,9 +94,11 @@ export default defineComponent({
         radix.ledger.lookupTransaction(identifier.value)
           .subscribe((txs: SimpleExecutedTransaction) => {
             transaction.value = txs
-            isValid.value = true
+            loading.value = false
           },
-          (e: Error) => console.warn(e)
+          (e: Error) => {
+            error.value = e
+          }
           )
           .add(subs)
       } else {
@@ -98,7 +108,9 @@ export default defineComponent({
       router.push({ path: '/404', query: { term: route.params.id } })
     }
 
-    return { transaction, isValid }
+    onUnmounted(() => subs.unsubscribe())
+
+    return { transaction, error, loading }
   },
 
   computed: {
