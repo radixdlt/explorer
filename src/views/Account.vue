@@ -1,8 +1,13 @@
 <template>
-  <template v-if="!tokenBalanceIsValid || !transactionHistoryIsValid && address">
-    <h1 class="text-red-400">Error fetching account: {{ $route.params.id }}</h1>
+  <template v-if="error">
+    {{ $t('error.default') }}
   </template>
-  <template v-if="tokenBalanceIsValid">
+  <template v-else-if="loading">
+    <div class="flex justify-center py-10">
+      <loading-icon class="text-rGrayDark" />
+    </div>
+  </template>
+  <template v-else>
     <div class="max-w-4xl mx-auto px-5">
       <h1 class="my-10 flex justify-between">
         <span class="font-medium truncate">{{ address.toString() }}</span>
@@ -37,26 +42,26 @@
         </div>
       </div>
     </div>
-  </template>
 
-  <div class="max-w-4xl mx-auto mb-9 px-5">
-    <div class="flex flex-row -mx-5">
-      <div class="border border-rGray rounded-md p-5 mx-5 flex-1 overflow-x-scroll" v-if="tokenBalanceIsValid">
-        <h3 class="font-medium text-rBlack mb-6">{{ $t('wallet.additionalBalances') }}</h3>
-        <template v-if="tokenBalanceIsValid">
-          <div v-for="(bal, i) in otherBalances" :key="i" class="mb-5 flex flex-row items-center">
-            <big-amount :amount="bal.amount" class="text-4xl font-thin text- mr-4 text-rBlack" />
-            <token-symbol>{{ bal.tokenIdentifier.name }}</token-symbol>
-          </div>
-        </template>
+    <div class="max-w-4xl mx-auto mb-9 px-5">
+      <div class="flex flex-row -mx-5">
+        <div class="border border-rGray rounded-md p-5 mx-5 flex-1 overflow-x-scroll" v-if="tokenBalanceIsValid">
+          <h3 class="font-medium text-rBlack mb-6">{{ $t('wallet.additionalBalances') }}</h3>
+          <template v-if="tokenBalanceIsValid">
+            <div v-for="(bal, i) in otherBalances" :key="i" class="mb-5 flex flex-row items-center">
+              <big-amount :amount="bal.amount" class="text-4xl font-thin text- mr-4 text-rBlack" />
+              <token-symbol>{{ bal.tokenIdentifier.name }}</token-symbol>
+            </div>
+          </template>
+        </div>
       </div>
     </div>
-  </div>
-  <template v-if="transactionHistoryIsValid">
-    <div class="max-w-4xl mx-auto px-5 mb-10">
-      <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
-      <paginated-transactions :transactions="transactionHistory.transactions" />
-    </div>
+    <template v-if="transactionHistoryIsValid">
+      <div class="max-w-4xl mx-auto px-5 mb-10">
+        <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
+        <paginated-transactions :transactions="transactionHistory.transactions" />
+      </div>
+    </template>
   </template>
 </template>
 
@@ -73,11 +78,13 @@ import BigAmount from '@/components/BigAmount.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import TokenSymbol from '@/components/TokenSymbol.vue'
 import { mergeMap } from 'rxjs/operators'
+import LoadingIcon from '@/components/LoadingIcon.vue'
 
 export default defineComponent({
   components: {
     BigAmount,
     ClickToCopy,
+    LoadingIcon,
     PaginatedTransactions,
     TokenSymbol
   },
@@ -98,6 +105,7 @@ export default defineComponent({
     const route = useRoute()
     const router = useRouter()
     const nativeToken = ref(null)
+    const error: Ref<Error | null> = ref(null)
 
     const radix = Radix
       .create()
@@ -119,6 +127,8 @@ export default defineComponent({
       if (newAddress.isOk()) {
         account.next(newAddress.value)
         address.value = newAddress.value
+        tokenBalanceIsValid.value = false
+        transactionHistoryIsValid.value = false
       } else router.push({ path: '/404', query: { term: route.params.id } })
     })
 
@@ -131,7 +141,9 @@ export default defineComponent({
           tokenBalances.value = tokenBalancesRes.tokenBalances
           tokenBalanceIsValid.value = true
         },
-        (e: Error) => console.warn(e)
+        (e: Error) => {
+          error.value = e
+        }
       )
       .add(subs)
 
@@ -147,7 +159,9 @@ export default defineComponent({
           transactionHistory.value = transactionHistoryRes
           transactionHistoryIsValid.value = true
         },
-        (e: Error) => console.warn(e)
+        (e: Error) => {
+          error.value = e
+        }
       )
       .add(subs)
 
@@ -155,10 +169,21 @@ export default defineComponent({
 
     onUnmounted(() => subs.unsubscribe())
 
-    return { address, tokenBalances, transactionHistory, tokenBalanceIsValid, transactionHistoryIsValid, nativeToken }
+    return {
+      address,
+      tokenBalances,
+      transactionHistory,
+      tokenBalanceIsValid,
+      transactionHistoryIsValid,
+      nativeToken,
+      error
+    }
   },
 
   computed: {
+    loading (): boolean {
+      return (!this.tokenBalanceIsValid || !this.transactionHistoryIsValid) && !!this.address
+    },
     totalXRD (): AmountT {
       if (!this.nativeToken) return Amount.fromUnsafe(0)._unsafeUnwrap()
       const xrdTokenBalance = this.tokenBalances.find((balance: SimpleTokenBalance) => {

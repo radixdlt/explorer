@@ -14,6 +14,9 @@ const messages = {
       invalidPin: 'Your pin was not a match. Try again.',
       incorrectPassword: 'Your password is incorrect. Try again.'
     },
+    error: {
+      default: 'There was an error fetching you data. Try again'
+    },
     404: {
       title: 'We couldn\'t find',
       contentOne: 'That\'s not a valid transaction or account ... did you just ... make it up?',
