@@ -22,6 +22,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import { safelyUnwrapAddress } from '@/helpers/validateRadixTypes'
+import { TransactionIdentifier } from '@radixdlt/application'
 
 export default defineComponent({
   data () {
@@ -33,11 +34,19 @@ export default defineComponent({
   methods: {
     handleSubmit () {
       if (safelyUnwrapAddress(this.term)) {
-        console.log('valid account')
         this.$router.push({ path: `/accounts/${this.term}` })
         return
       }
-      this.$router.push({ path: `/transactions/${this.term}` })
+      try {
+        const identifier = TransactionIdentifier.create(this.term)
+        if (identifier.isOk()) {
+          this.$router.push({ path: `/transactions/${this.term}` })
+          return
+        }
+      } catch {
+        // Error thrown while creating transaction identifier
+      }
+      this.$router.push({ path: '/404', query: { term: this.term } })
     }
   }
 })

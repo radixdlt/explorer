@@ -1,7 +1,6 @@
 <template>
   <template v-if="!tokenBalanceIsValid || !transactionHistoryIsValid">
     <h1 class="text-red-400">Error fetching account: {{ $route.params.id }}</h1>
-    <pre class="bg-gray-100 p-4 rounded text-xs mt-4">{{ error }}</pre>
   </template>
   <template v-if="tokenBalanceIsValid">
     <div class="max-w-4xl mx-auto px-5">
@@ -66,7 +65,7 @@ import { defineComponent, Ref } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
 import { Radix, Token, SimpleTokenBalances, SimpleTokenBalance } from '@radixdlt/application'
 import { Subscription } from 'rxjs'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { AccountAddress } from '@radixdlt/account'
 import { Amount, AmountT } from '@radixdlt/primitives'
 import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
@@ -85,10 +84,10 @@ export default defineComponent({
   setup () {
     const tokenBalances: Ref<Array<SimpleTokenBalance>> = ref({ tokenBalances: [] })
     const transactionHistory = ref({ transactions: [] })
-    const error = ref(null) as Ref<Error | null>
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
     const route = useRoute()
+    const router = useRouter()
     const nativeToken = ref(null)
 
     const radix = Radix
@@ -122,12 +121,12 @@ export default defineComponent({
         )
         .add(subs)
     } else {
-      error.value = address.error
+      router.push({ path: '/404', query: { term: route.params.id } })
     }
 
     radix.ledger.nativeToken().subscribe((nativeTokenRes: Token) => { nativeToken.value = nativeTokenRes }).add(subs)
 
-    return { address, tokenBalances, transactionHistory, tokenBalanceIsValid, transactionHistoryIsValid, error, nativeToken }
+    return { address, tokenBalances, transactionHistory, tokenBalanceIsValid, transactionHistoryIsValid, nativeToken }
   },
 
   computed: {

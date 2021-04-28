@@ -14,6 +14,11 @@ const messages = {
       invalidPin: 'Your pin was not a match. Try again.',
       incorrectPassword: 'Your password is incorrect. Try again.'
     },
+    404: {
+      title: 'We couldn\'t find',
+      contentOne: 'That\'s not a valid transaction or account ... did you just ... make it up?',
+      contentTwo: 'Try again, I guess?'
+    },
     home: {
       welcomeOne: 'Welcome to the Radix Betanet.',
       welcomeTwo: 'Decentralized finance applications are currently being built on protocols that were not designed to meet the needs and requirements of DeFi services.',

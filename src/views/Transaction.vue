@@ -46,7 +46,6 @@
   </template>
   <template v-else>
     <h1 class="text-red-400">Error fetching transaction: {{ $route.params.id }}</h1>
-    <pre class="bg-gray-100 p-4 rounded text-xs mt-4">{{ error }}</pre>
   </template>
 </template>
 
@@ -55,7 +54,7 @@ import { defineComponent, Ref } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
 import { SimpleExecutedTransaction, Radix, TransactionIdentifier } from '@radixdlt/application'
 import { Subscription } from 'rxjs'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { DateTime } from 'luxon'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount from '@/components/BigAmount.vue'
@@ -71,9 +70,9 @@ export default defineComponent({
   },
   setup () {
     const transaction = ref(null)
-    const error = ref(null) as Ref<Error | null>
     const isValid = ref(false) as Ref<boolean>
     const route = useRoute()
+    const router = useRouter()
     const radix = Radix
       .create()
       .connect('https://betanet.radixdlt.com/rpc')
@@ -93,13 +92,13 @@ export default defineComponent({
           )
           .add(subs)
       } else {
-        error.value = identifier.error
+        router.push({ path: '/404', query: { term: route.params.id } })
       }
     } catch (error) {
-      error.value = error
+      router.push({ path: '/404', query: { term: route.params.id } })
     }
 
-    return { transaction, isValid, error }
+    return { transaction, isValid }
   },
 
   computed: {
