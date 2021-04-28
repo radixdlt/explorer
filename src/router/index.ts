@@ -2,6 +2,7 @@ import { createRouter, createWebHashHistory, RouteRecordRaw } from 'vue-router'
 import Home from '@/views/Home.vue'
 import Account from '@/views/Account.vue'
 import Transaction from '@/views/Transaction.vue'
+import NotFound from '@/views/404.vue'
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -18,6 +19,11 @@ const routes: Array<RouteRecordRaw> = [
     path: '/transactions/:id',
     name: 'Transaction',
     component: Transaction
+  },
+  {
+    path: '/404',
+    name: '404',
+    component: NotFound
   }
 ]
 

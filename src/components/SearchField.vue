@@ -1,51 +1,52 @@
 <template>
   <div>
     <form
-      class="mt-1 relative rounded-md shadow-sm"
+      class="mt-1 relative rounded-md"
       @submit.prevent="handleSubmit"
     >
+      <div class="absolute inset-y-0 right-0 flex items-center pointer-events-none">
+        <img src="../assets/search.svg" class="mr-2 lg:mr-4 h-6 lg:h-auto">
+      </div>
       <input
         type="text"
         name="price"
         id="price"
-        class="focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md"
-        placeholder="Search by address or transaction ID"
+        class="focus:ring-rGrayMed focus:border-rGrayMed block text-xs lg:text-base w-full pl-2 pr-12 py-2 lg:pl-4 lg:py-4 border-rGray rounded-md font-thin"
+        placeholder="Search by Address or Transaction ID"
         v-model="term"
       >
-      <div class="absolute inset-y-0 right-0 flex items-center">
-        <label for="searchType" class="sr-only">Search Type</label>
-        <select
-          id="searchType"
-          name="searchType"
-          class="focus:ring-indigo-500 focus:border-indigo-500 h-full py-0 pl-2 pr-7 border-transparent bg-transparent text-gray-500 sm:text-xs rounded-md"
-          v-model="type"
-        >
-          <option selected value="address">address</option>
-          <option value="txn-id">txn ID</option>
-        </select>
-      </div>
     </form>
   </div>
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue'
+import { safelyUnwrapAddress } from '@/helpers/validateRadixTypes'
+import { TransactionIdentifier } from '@radixdlt/application'
 
 export default defineComponent({
   data () {
     return {
-      term: '',
-      type: 'address'
+      term: ''
     }
   },
 
   methods: {
     handleSubmit () {
-      if (this.type === 'txn-id') {
-        this.$router.push({ path: `/transactions/${this.term}` })
-      } else if (this.type === 'address') {
+      if (safelyUnwrapAddress(this.term)) {
         this.$router.push({ path: `/accounts/${this.term}` })
+        return
       }
+      try {
+        const identifier = TransactionIdentifier.create(this.term)
+        if (identifier.isOk()) {
+          this.$router.push({ path: `/transactions/${this.term}` })
+          return
+        }
+      } catch {
+        // Error thrown while creating transaction identifier
+      }
+      this.$router.push({ path: '/404', query: { term: this.term } })
     }
   }
 })
