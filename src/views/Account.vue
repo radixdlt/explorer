@@ -5,39 +5,54 @@
   </template>
   <template v-if="tokenBalanceIsValid">
     <div class="max-w-4xl mx-auto">
-      <h1 class="my-8 flex justify-between">
+      <h1 class="my-10 flex justify-between">
         <span class="font-medium truncate">{{ address.value.toString() }}</span>
         <div class="flex text-rGrayDark text-xs items-center">
-          <click-to-copy :text="address.value.toString()" />
-          <span>{{ $t('wallet.copyAddress') }}</span>
+          <click-to-copy :text="address.value.toString()">
+            <span>{{ $t('wallet.copyAddress') }}</span>
+          </click-to-copy>
         </div>
       </h1>
       <div class="border border-rGray rounded-md flex flex-row mb-7">
         <img src="@/assets/token.svg" alt="token symbol" class="p-3 border-r border-rGray" />
         <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
-          <span class="text-sm text-rGrayDark">{{ $t('wallet.totalTokens') }}</span>
+          <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.totalTokens') }}</span>
           <div class="flex flex-row items-end">
-            <big-amount :amount="totalXRD" class="text-4xl font-light mr-4 text-rGreen" />
-            <div class="font-thin text-rGrayMark bg-rGrayLight border border-rGray py-0.5 px-1 rounded borderself-end">XRD</div>
+            <big-amount :amount="totalXRD" class="text-4xl font-thin mr-4 text-rGreen" />
+            <token-symbol>XRD</token-symbol>
           </div>
         </div>
         <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
-          <span class="text-sm text-rGrayDark">{{ $t('wallet.availableTokens') }}</span>
+          <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.availableTokens') }}</span>
           <div class="flex flex-row items-end">
-            <big-amount :amount="availableXRD" class="text-4xl font-light mr-4 text-rBlack" />
-            <div class="font-thin text-rGrayMark bg-rGrayLight border border-rGray py-0.5 px-1 rounded borderself-end">XRD</div>
+            <big-amount :amount="availableXRD" class="text-4xl font-thin mr-4 text-rBlack" />
+            <token-symbol>XRD</token-symbol>
           </div>
         </div>
         <div class="flex flex-col my-3 px-5 flex-1">
-          <span class="text-sm text-rGrayDark">{{ $t('wallet.stakedTokens') }}</span>
+          <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.stakedTokens') }}</span>
           <div class="flex flex-row items-end">
-            <big-amount :amount="totalStaked" class="text-4xl font-light mr-4 text-rBlack" />
-            <div class="font-thin text-rGrayMark bg-rGrayLight border border-rGray py-0.5 px-1 rounded borderself-end">XRD</div>
+            <big-amount :amount="totalStaked" class="text-4xl font-thin mr-4 text-rBlack" />
+            <token-symbol>XRD</token-symbol>
           </div>
         </div>
       </div>
     </div>
   </template>
+
+  <div class="max-w-4xl mx-auto mb-9">
+    <div class="flex flex-row -mx-5">
+      <div class="border border-rGray rounded-md p-5 mx-5 flex-1" v-if="tokenBalanceIsValid">
+        <h3 class="font-medium text-rBlack mb-6">{{ $t('wallet.additionalBalances') }}</h3>
+        <template v-if="tokenBalanceIsValid">
+          <div v-for="(bal, i) in otherBalances" :key="i" class="mb-5 flex flex-row items-center">
+            <big-amount :amount="bal.amount" class="text-4xl font-thin text- mr-4 text-rBlack" />
+            <token-symbol>{{ bal.tokenIdentifier.name }}</token-symbol>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
   <template v-if="transactionHistoryIsValid">
     <div class="max-w-4xl mx-auto">
       <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
@@ -49,7 +64,7 @@
 <script lang="ts">
 import { defineComponent, Ref } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { Radix, TokenBalance, Token, TokenAmount } from '@radixdlt/application'
+import { Radix, TokenBalance, Token, TokenAmount, TokenBalances, SimpleTokenBalances, SimpleTokenBalance } from '@radixdlt/application'
 import { Subscription } from 'rxjs'
 import { useRoute } from 'vue-router'
 import { AccountAddress } from '@radixdlt/account'
@@ -57,12 +72,19 @@ import { Amount, AmountT } from '@radixdlt/primitives'
 import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
+import TokenSymbol from '@/components/TokenSymbol.vue'
 // import { sumAmounts } from '@/helpers/arithmetic'
 
 export default defineComponent({
-  components: { PaginatedTransactions, BigAmount, ClickToCopy },
+  components: {
+    BigAmount,
+    ClickToCopy,
+    PaginatedTransactions,
+    TokenSymbol
+  },
+
   setup () {
-    const tokenBalances = ref({ tokenBalances: [] })
+    const tokenBalances: Ref<Array<SimpleTokenBalance>> = ref({ tokenBalances: [] })
     const transactionHistory = ref({ transactions: [] })
     const error = ref(null) as Ref<Error | null>
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
@@ -80,9 +102,10 @@ export default defineComponent({
     if (address.isOk()) {
       radix.ledger.tokenBalancesForAddress(address.value)
         .subscribe(
-          (tokenBalancesRes) => {
+          (tokenBalancesRes: SimpleTokenBalances) => {
             tokenBalances.value = tokenBalancesRes.tokenBalances
             tokenBalanceIsValid.value = true
+            console.log('tb', tokenBalancesRes)
           },
           (e: Error) => console.warn(e)
         )
@@ -113,7 +136,7 @@ export default defineComponent({
   computed: {
     totalXRD (): AmountT {
       if (!this.nativeToken) return Amount.fromUnsafe(0)._unsafeUnwrap()
-      const xrdTokenBalance = this.tokenBalances.find((balance: TokenAmount) => {
+      const xrdTokenBalance = this.tokenBalances.find((balance: SimpleTokenBalance) => {
         return balance.tokenIdentifier.equals(this.nativeToken?.rri)
       })
       if (!xrdTokenBalance) return Amount.fromUnsafe(0)._unsafeUnwrap()
@@ -138,9 +161,9 @@ export default defineComponent({
       //   // else return Amount.fromUnsafe(0)._unsafeUnwrap()
       // }
     },
-    otherTokenBalances (): TokenBalance[] {
+    otherBalances (): SimpleTokenBalance[] {
       return this.tokenBalances
-        ? this.tokenBalances.filter((balance: TokenAmount) => balance.tokenIdentifier.equals(this.nativeToken?.rri))
+        ? this.tokenBalances.filter((balance: SimpleTokenBalance) => !balance.tokenIdentifier.equals(this.nativeToken?.rri))
         : []
     }
   }

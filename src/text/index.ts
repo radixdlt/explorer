@@ -71,7 +71,8 @@ const messages = {
       navTransaction: 'Send Tokens',
       navStake: 'Stake & Unstake',
       navSettings: 'Wallet Settings',
-      recentTransactions: 'Recent Transactions'
+      recentTransactions: 'Recent Transactions',
+      additionalBalances: 'Additional Balances'
     },
     history: {
       historyHeading: 'History',
