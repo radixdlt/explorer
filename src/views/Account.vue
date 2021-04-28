@@ -4,7 +4,7 @@
     <pre class="bg-gray-100 p-4 rounded text-xs mt-4">{{ error }}</pre>
   </template>
   <template v-if="tokenBalanceIsValid">
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-4xl mx-auto px-5">
       <h1 class="my-10 flex justify-between">
         <span class="font-medium truncate">{{ address.value.toString() }}</span>
         <div class="flex text-rGrayDark text-xs items-center">
@@ -13,7 +13,7 @@
           </click-to-copy>
         </div>
       </h1>
-      <div class="border border-rGray rounded-md flex flex-row mb-7">
+      <div class="border border-rGray rounded-md flex flex-row mb-7 overflow-x-scroll">
         <img src="@/assets/token.svg" alt="token symbol" class="p-3 border-r border-rGray" />
         <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
           <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.totalTokens') }}</span>
@@ -40,9 +40,9 @@
     </div>
   </template>
 
-  <div class="max-w-4xl mx-auto mb-9">
+  <div class="max-w-4xl mx-auto mb-9 px-5">
     <div class="flex flex-row -mx-5">
-      <div class="border border-rGray rounded-md p-5 mx-5 flex-1" v-if="tokenBalanceIsValid">
+      <div class="border border-rGray rounded-md p-5 mx-5 flex-1 overflow-x-scroll" v-if="tokenBalanceIsValid">
         <h3 class="font-medium text-rBlack mb-6">{{ $t('wallet.additionalBalances') }}</h3>
         <template v-if="tokenBalanceIsValid">
           <div v-for="(bal, i) in otherBalances" :key="i" class="mb-5 flex flex-row items-center">
@@ -54,7 +54,7 @@
     </div>
   </div>
   <template v-if="transactionHistoryIsValid">
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-4xl mx-auto px-5 mb-10">
       <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
       <paginated-transactions :transactions="transactionHistory.transactions" />
     </div>

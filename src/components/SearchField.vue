@@ -11,7 +11,7 @@
         type="text"
         name="price"
         id="price"
-        class="focus:ring-rGrayMed focus:border-rGrayMed block text-xs lg:text-base w-full pl-2 pr-12 py-2 lg:pl-4 lg:py-4 border-rGray rounded-md"
+        class="focus:ring-rGrayMed focus:border-rGrayMed block text-xs lg:text-base w-full pl-2 pr-12 py-2 lg:pl-4 lg:py-4 border-rGray rounded-md font-thin"
         placeholder="Search by Address or Transaction ID"
         v-model="term"
       >
