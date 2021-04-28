@@ -86,20 +86,14 @@ const messages = {
       otherAction: 'Other'
     },
     transaction: {
-      transactionHeading: 'Send Tokens',
-      modalHeading: 'Confirm Transaction Details',
-      toLabel: 'To',
-      fromLabel: 'From',
-      amountLabel: 'Amount',
-      messageLabel: 'Message',
-      feeLabel: 'Fee',
-      cancelButton: 'Cancel',
-      confirmButton: 'Confirm',
-      sendButton: 'Send',
-      insufficientFunds: 'Sorry, but you don\'t have any tokens to send!',
-      recipientPlaceholder: 'enter address',
-      amountPlaceholder: 'Available balance ...',
-      messagePlaceholder: 'Add an optional message'
+      transactionIdLabel: 'Transaction ID:',
+      dateLabel: 'Date:',
+      feeLabel: 'Fee:',
+      typeLabel: 'Type:',
+      toLabel: 'To:',
+      fromLabel: 'From:',
+      amountLabel: 'Amount:',
+      validatorLabel: 'Validator:'
     },
     staking: {
       currentStakesHeading: 'Current Stakes',
