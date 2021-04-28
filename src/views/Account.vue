@@ -59,7 +59,9 @@
     <template v-if="transactionHistoryIsValid">
       <div class="max-w-4xl mx-auto px-5 mb-10">
         <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
-        <paginated-transactions :transactions="transactionHistory.transactions" />
+        <paginated-transactions
+        :transactions="transactionHistory.transactions"
+        :activeAddress="address"/>
       </div>
     </template>
   </template>

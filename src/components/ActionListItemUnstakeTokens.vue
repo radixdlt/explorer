@@ -7,7 +7,7 @@
       </div>
       <div><span class="text-rBlack">{{ action.amount.toString() }}</span> XRD</div>
     </div>
-    <div v-if="index === 0" class="flex flex-row min-w-0 text-right">
+    <div class="flex flex-row min-w-0 text-right">
       {{ $t('history.validatorLabel') }}: <span class="ml-2 w-32 truncate">{{ action.validator.toString() }}</span>
       <click-to-copy :text="action.validator.toString()" />
     </div>
