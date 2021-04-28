@@ -1,4 +1,4 @@
-import { createRouter, createWebHashHistory, RouteRecordRaw } from 'vue-router'
+import { createRouter, createWebHashHistory, RouteRecordRaw, RouterScrollBehavior } from 'vue-router'
 import Home from '@/views/Home.vue'
 import Account from '@/views/Account.vue'
 import Transaction from '@/views/Transaction.vue'
@@ -33,9 +33,15 @@ const routes: Array<RouteRecordRaw> = [
   }
 ]
 
+const scrollBehavior: RouterScrollBehavior = (to, from, savedPosition) => {
+  if (savedPosition) { return savedPosition }
+  return { top: 0, left: 0 }
+}
+
 const router = createRouter({
   history: createWebHashHistory(),
-  routes
+  routes,
+  scrollBehavior
 })
 
 export default router
