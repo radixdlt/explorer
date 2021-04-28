@@ -55,10 +55,10 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, Ref, onUnmounted } from 'vue'
+import { defineComponent, Ref, onUnmounted, watch } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { SimpleExecutedTransaction, Radix, TransactionIdentifier } from '@radixdlt/application'
-import { Subscription } from 'rxjs'
+import { SimpleExecutedTransaction, Radix, TransactionIdentifier, TransactionIdentifierT } from '@radixdlt/application'
+import { ReplaySubject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
 import { DateTime } from 'luxon'
 import ClickToCopy from '@/components/ClickToCopy.vue'
@@ -66,6 +66,7 @@ import BigAmount from '@/components/BigAmount.vue'
 import ActionExpandedListItemStakeTokens from '@/components/ActionExpandedListItemStakeTokens.vue'
 import ActionExpandedListItemTransferTokens from '@/components/ActionExpandedListItemTransferTokens.vue'
 import LoadingIcon from '@/components/LoadingIcon.vue'
+import { mergeMap } from 'rxjs/operators'
 
 export default defineComponent({
   components: {
@@ -75,7 +76,15 @@ export default defineComponent({
     ClickToCopy,
     LoadingIcon
   },
-  setup () {
+
+  props: {
+    transactionId: {
+      type: String,
+      required: true
+    }
+  },
+
+  setup (props) {
     const transaction = ref(null)
     const error: Ref<Error | null> = ref(null)
     const loading: Ref<boolean> = ref(true)
@@ -86,27 +95,41 @@ export default defineComponent({
       .connect('https://betanet.radixdlt.com/rpc')
 
     const subs = new Subscription()
+    const identifier = new ReplaySubject<TransactionIdentifierT>()
 
     try {
       // Wrap this in a try/catch because .create will throw an error with an invalid hex string
-      const identifier = TransactionIdentifier.create(route.params.id.toString())
-      if (identifier.isOk()) {
-        radix.ledger.lookupTransaction(identifier.value)
-          .subscribe((txs: SimpleExecutedTransaction) => {
-            transaction.value = txs
-            loading.value = false
-          },
-          (e: Error) => {
-            error.value = e
-          }
-          )
-          .add(subs)
-      } else {
-        router.push({ path: '/404', query: { term: route.params.id } })
-      }
+      const initialIdentifier = TransactionIdentifier.create(props.transactionId.toString())
+      if (initialIdentifier.isOk()) {
+        identifier.next(initialIdentifier.value)
+        loading.value = true
+      } else router.push({ path: '/404', query: { term: props.transactionId } })
+
+      // Update account and address values if the url params change
+      watch(() => props.transactionId, (id) => {
+        const newIdentifier = TransactionIdentifier.create(id.toString())
+        if (newIdentifier.isOk()) {
+          identifier.next(newIdentifier.value)
+          loading.value = true
+        } else router.push({ path: '/404', query: { term: route.params.id } })
+      })
     } catch (error) {
-      router.push({ path: '/404', query: { term: route.params.id } })
+      router.push({ path: '/404', query: { term: props.transactionId } })
     }
+
+    identifier
+      .pipe((mergeMap((identifier: TransactionIdentifierT) =>
+        radix.ledger.lookupTransaction(identifier)
+      )))
+      .subscribe((txs: SimpleExecutedTransaction) => {
+        transaction.value = txs
+        loading.value = false
+      },
+      (e: Error) => {
+        error.value = e
+      }
+      )
+      .add(subs)
 
     onUnmounted(() => subs.unsubscribe())
 

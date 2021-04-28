@@ -21,7 +21,10 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/transactions/:id',
     name: 'Transaction',
-    component: Transaction
+    component: Transaction,
+    props: route => ({
+      transactionId: route.params.id
+    })
   },
   {
     path: '/404',
