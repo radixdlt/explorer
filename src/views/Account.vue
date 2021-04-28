@@ -72,7 +72,7 @@ export default defineComponent({
 
     const radix = Radix
       .create()
-      .connect('https://releasenet.radixdlt.com/rpc')
+      .connect('https://betanet.radixdlt.com/rpc')
 
     const subs = new Subscription()
 

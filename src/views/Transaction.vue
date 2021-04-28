@@ -146,7 +146,7 @@ export default defineComponent({
     const route = useRoute()
     const radix = Radix
       .create()
-      .connect('https://releasenet.radixdlt.com/rpc')
+      .connect('https://betanet.radixdlt.com/rpc')
 
     const subs = new Subscription()
 
