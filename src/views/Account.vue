@@ -1,13 +1,13 @@
 <template>
-  <template v-if="!tokenBalanceIsValid || !transactionHistoryIsValid">
+  <template v-if="!tokenBalanceIsValid || !transactionHistoryIsValid && address">
     <h1 class="text-red-400">Error fetching account: {{ $route.params.id }}</h1>
   </template>
   <template v-if="tokenBalanceIsValid">
     <div class="max-w-4xl mx-auto px-5">
       <h1 class="my-10 flex justify-between">
-        <span class="font-medium truncate">{{ address.value.toString() }}</span>
+        <span class="font-medium truncate">{{ address.toString() }}</span>
         <div class="flex text-rGrayDark text-xs items-center">
-          <click-to-copy :text="address.value.toString()">
+          <click-to-copy :text="address.toString()">
             <span>{{ $t('wallet.copyAddress') }}</span>
           </click-to-copy>
         </div>
@@ -61,17 +61,18 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, Ref } from 'vue'
+import { defineComponent, Ref, watch, onUnmounted } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
 import { Radix, Token, SimpleTokenBalances, SimpleTokenBalance } from '@radixdlt/application'
-import { Subscription } from 'rxjs'
+import { ReplaySubject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
-import { AccountAddress } from '@radixdlt/account'
+import { AccountAddress, AccountAddressT } from '@radixdlt/account'
 import { Amount, AmountT } from '@radixdlt/primitives'
 import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import TokenSymbol from '@/components/TokenSymbol.vue'
+import { mergeMap } from 'rxjs/operators'
 
 export default defineComponent({
   components: {
@@ -81,11 +82,19 @@ export default defineComponent({
     TokenSymbol
   },
 
-  setup () {
+  props: {
+    accountId: {
+      type: String,
+      required: true
+    }
+  },
+
+  setup (props) {
     const tokenBalances: Ref<Array<SimpleTokenBalance>> = ref({ tokenBalances: [] })
     const transactionHistory = ref({ transactions: [] })
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
+    const address: Ref<AccountAddressT | null> = ref(null)
     const route = useRoute()
     const router = useRouter()
     const nativeToken = ref(null)
@@ -95,36 +104,56 @@ export default defineComponent({
       .connect('https://betanet.radixdlt.com/rpc')
 
     const subs = new Subscription()
+    const account = new ReplaySubject<AccountAddressT>()
 
-    const address = AccountAddress.fromUnsafe(route.params.id.toString())
-    if (address.isOk()) {
-      radix.ledger.tokenBalancesForAddress(address.value)
-        .subscribe(
-          (tokenBalancesRes: SimpleTokenBalances) => {
-            tokenBalances.value = tokenBalancesRes.tokenBalances
-            tokenBalanceIsValid.value = true
-          },
-          (e: Error) => console.warn(e)
-        )
-        .add(subs)
+    // Unwrap address, update observable, and fire off subscriptions that are listening for a new accountId
+    const initialAddress = AccountAddress.fromUnsafe(props.accountId)
+    if (initialAddress.isOk()) {
+      account.next(initialAddress.value)
+      address.value = initialAddress.value
+    } else router.push({ path: '/404', query: { term: route.params.id } })
 
-      radix.ledger.transactionHistory({
-        address: address.value,
-        size: 50
-      })
-        .subscribe(
-          (transactionHistoryRes) => {
-            transactionHistory.value = transactionHistoryRes
-            transactionHistoryIsValid.value = true
-          },
-          (e: Error) => console.warn(e)
-        )
-        .add(subs)
-    } else {
-      router.push({ path: '/404', query: { term: route.params.id } })
-    }
+    // Update account and address values if the url params change
+    watch(() => props.accountId, (id) => {
+      const newAddress = AccountAddress.fromUnsafe(id.toString())
+      if (newAddress.isOk()) {
+        account.next(newAddress.value)
+        address.value = newAddress.value
+      } else router.push({ path: '/404', query: { term: route.params.id } })
+    })
+
+    account
+      .pipe(mergeMap((account: AccountAddressT) =>
+        radix.ledger.tokenBalancesForAddress(account)
+      ))
+      .subscribe(
+        (tokenBalancesRes: SimpleTokenBalances) => {
+          tokenBalances.value = tokenBalancesRes.tokenBalances
+          tokenBalanceIsValid.value = true
+        },
+        (e: Error) => console.warn(e)
+      )
+      .add(subs)
+
+    account
+      .pipe(mergeMap((account: AccountAddressT) =>
+        radix.ledger.transactionHistory({
+          address: account,
+          size: 50
+        })
+      ))
+      .subscribe(
+        (transactionHistoryRes) => {
+          transactionHistory.value = transactionHistoryRes
+          transactionHistoryIsValid.value = true
+        },
+        (e: Error) => console.warn(e)
+      )
+      .add(subs)
 
     radix.ledger.nativeToken().subscribe((nativeTokenRes: Token) => { nativeToken.value = nativeTokenRes }).add(subs)
+
+    onUnmounted(() => subs.unsubscribe())
 
     return { address, tokenBalances, transactionHistory, tokenBalanceIsValid, transactionHistoryIsValid, nativeToken }
   },

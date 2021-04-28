@@ -13,7 +13,10 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/accounts/:id',
     name: 'Account',
-    component: Account
+    component: Account,
+    props: route => ({
+      accountId: route.params.id
+    })
   },
   {
     path: '/transactions/:id',
