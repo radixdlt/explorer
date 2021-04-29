@@ -13,11 +13,11 @@
     </div>
     <div class="flex flex-col items-end">
       <div v-if="!isRecipient" class="flex flex-row flex-1 min-w-0">
-        <span>{{ $t('history.toLabel') }}:</span> <router-link :to="toAddress" class="text-rBlue ml-2 w-32 truncate min-w-0">{{ action.to.toString() }}</router-link>
+        <span>{{ $t('history.toLabel') }}:</span> <router-link :to="toAddress" class="text-rBlue ml-2 w-32 truncate min-w-0">{{ shortenedAddress(action.to.toString()) }}</router-link>
         <click-to-copy :text="action.to.toString()" />
       </div>
       <div v-if="isRecipient" class="flex flex-row flex-1 min-w-0">
-        <span>{{ $t('history.fromLabel') }}:</span> <router-link :to="fromAddress" class="text-rBlue ml-2 w-32 truncate min-w-0">{{ action.from.toString() }}</router-link>
+        <span>{{ $t('history.fromLabel') }}:</span> <router-link :to="fromAddress" class="text-rBlue ml-2 w-32 truncate min-w-0">{{ shortenedAddress(action.from.toString()) }}</router-link>
         <click-to-copy :text="action.from.toString()" />
       </div>
     </div>
@@ -58,13 +58,18 @@ const ActionListItemTransferTokens = defineComponent({
     },
 
     isRecipient (): boolean {
-      console.log(this.activeAddress)
       if (!this.activeAddress) return false
       return this.action.to.toString() === this.activeAddress.toString()
     },
 
     fromAddress (): string {
       return `/accounts/${this.action.from.toString()}`
+    }
+  },
+
+  methods: {
+    shortenedAddress (address: string): string {
+      return `${address.slice(0, 6)}...${address.slice(-5)}`
     }
   }
 })

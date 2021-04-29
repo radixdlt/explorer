@@ -8,7 +8,7 @@
       <div><span class="text-rBlack">{{ action.amount.toString() }}</span> XRD</div>
     </div>
     <div class="flex flex-row min-w-0 text-right">
-      {{ $t('history.validatorLabel') }}: <span class="ml-2 w-32 truncate">{{ action.validator.toString() }}</span>
+      {{ $t('history.validatorLabel') }}: <span class="ml-2 w-32 truncate">{{ shortenedAddress(action.validator.toString()) }}</span>
       <click-to-copy :text="action.validator.toString()" />
     </div>
   </div>
@@ -32,6 +32,12 @@ const ActionListItemUnstakeTokens = defineComponent({
     index: {
       type: Number,
       required: true
+    }
+  },
+
+  methods: {
+    shortenedAddress (address: string): string {
+      return `${address.slice(0, 6)}...${address.slice(-5)}`
     }
   }
 })
