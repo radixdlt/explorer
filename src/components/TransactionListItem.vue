@@ -25,6 +25,7 @@
           <action-list-item-transfer-tokens
             v-else-if="action.type === 'TokenTransfer'"
             :action="action"
+            :activeAddress=activeAddress
             :index="i"
           />
           <action-list-item-other
@@ -47,6 +48,7 @@ import ActionListItemUnstakeTokens from '@/components/ActionListItemUnstakeToken
 import ActionListItemTransferTokens from '@/components/ActionListItemTransferTokens.vue'
 import ActionListItemOther from '@/components/ActionListItemOther.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
+import { AccountAddressT } from '@radixdlt/account'
 
 export default defineComponent({
   components: {
@@ -65,6 +67,10 @@ export default defineComponent({
     index: {
       type: Number,
       required: true
+    },
+    activeAddress: {
+      type: Object as PropType<AccountAddressT>,
+      required: false
     }
   },
 

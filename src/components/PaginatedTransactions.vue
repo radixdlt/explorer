@@ -4,6 +4,7 @@
       v-for="(txn, i) in transactions"
       :key="i"
       :transaction="txn"
+      :activeAddress="activeAddress"
       :index="i"
     />
   </div>
@@ -13,6 +14,7 @@
 import { defineComponent, PropType } from 'vue'
 import { ExecutedTransaction } from '@radixdlt/application'
 import TransactionListItem from '@/components/TransactionListItem.vue'
+import { AccountAddressT } from '@radixdlt/account'
 
 export default defineComponent({
   components: {
@@ -23,6 +25,10 @@ export default defineComponent({
       type: Array as PropType<Array<ExecutedTransaction>>,
       required: true,
       default: []
+    },
+    activeAddress: {
+      type: Object as PropType<AccountAddressT>,
+      required: false
     }
   }
 })
