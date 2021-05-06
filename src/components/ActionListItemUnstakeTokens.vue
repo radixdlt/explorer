@@ -5,7 +5,7 @@
         <img src="@/assets/unstakeTokens.svg" alt="receive tokens" />
         <span class="ml-2 text-sm">{{ $t('history.unstakeAction') }}</span>
       </div>
-      <div><span class="text-rBlack">{{ action.amount.toString() }}</span> XRD</div>
+      <div><big-amount :amount="action.amount" class="text-rBlack"/> XRD</div>
     </div>
     <div class="flex flex-row min-w-0 text-right">
       {{ $t('history.validatorLabel') }}: <span class="ml-2 w-32 truncate">{{ shortenedAddress(action.validator.toString()) }}</span>
@@ -18,10 +18,12 @@
 import { defineComponent, PropType } from 'vue'
 import { ExecutedUnstakeTokensAction } from '@radixdlt/application'
 import ClickToCopy from '@/components/ClickToCopy.vue'
+import BigAmount from '@/components/BigAmount.vue'
 
 const ActionListItemUnstakeTokens = defineComponent({
   components: {
-    ClickToCopy
+    ClickToCopy,
+    BigAmount
   },
 
   props: {
