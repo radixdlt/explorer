@@ -18,9 +18,9 @@ const messages = {
       default: 'There was an error fetching you data. Try again'
     },
     404: {
-      title: 'We couldn\'t find',
-      contentOne: 'That\'s not a valid transaction or account ... did you just ... make it up?',
-      contentTwo: 'Try again, I guess?'
+      title: 'We couldn\'t find a matching transaction or account for',
+      contentOne: 'We couldn\'t find a matching transaction or account for ',
+      contentTwo: 'Please try again'
     },
     home: {
       welcomeOne: 'Welcome to the Radix Betanet.',
