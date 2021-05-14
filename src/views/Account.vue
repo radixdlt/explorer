@@ -1,5 +1,5 @@
 <template>
-  <template v-if="error">
+  <template v-if="accountError">
     {{ $t('error.default') }}
   </template>
   <template v-else-if="loading">
@@ -56,12 +56,17 @@
         </div>
       </div>
     </div>
-    <template v-if="transactionHistoryIsValid">
+    <template v-if="transactionHistoryIsValid && !transactionError">
       <div class="max-w-4xl mx-auto px-5 mb-10">
         <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
         <paginated-transactions
         :transactions="transactionHistory.transactions"
         :activeAddress="address"/>
+      </div>
+    </template>
+    <template v-else>
+      <div class="max-w-4xl mx-auto px-5 mb-10">
+        <h1 class="mb-8">{{ $t('wallet.transactionsError')}}</h1>
       </div>
     </template>
   </template>
@@ -110,7 +115,8 @@ export default defineComponent({
     const route = useRoute()
     const router = useRouter()
     const nativeToken = ref(null)
-    const error: Ref<Error | null> = ref(null)
+    const accountError: Ref<Error | null> = ref(null)
+    const transactionError: Ref<Error | null> = ref(null)
 
     const radix = Radix
       .create({
@@ -178,7 +184,7 @@ export default defineComponent({
           tokenBalanceIsValid.value = true
         },
         (e: Error) => {
-          error.value = e
+          accountError.value = e
         }
       ))
 
@@ -196,7 +202,8 @@ export default defineComponent({
           transactionHistoryIsValid.value = true
         },
         (e: Error) => {
-          error.value = e
+          transactionError.value = e
+          transactionHistoryIsValid.value = true
         }
       ))
 
@@ -213,7 +220,8 @@ export default defineComponent({
       tokenBalanceIsValid,
       transactionHistoryIsValid,
       nativeToken,
-      error
+      transactionError,
+      accountError
     }
   },
 
