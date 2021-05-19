@@ -24,7 +24,7 @@ export default defineComponent({
     transactions: {
       type: Array as PropType<Array<ExecutedTransaction>>,
       required: true,
-      default: []
+      default: () => []
     },
     activeAddress: {
       type: Object as PropType<AccountAddressT>,

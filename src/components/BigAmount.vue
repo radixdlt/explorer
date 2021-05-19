@@ -47,7 +47,7 @@ const formattBigNumber = (x: BigNumber) => {
   return x.toFormat()
 }
 
-export const asBigNumber = (amount: AmountT) => {
+export const asBigNumber = (amount: AmountT): string => {
   const bigNumber = new BigNumber(amount.toString())
   const shiftedAmount = bigNumber.shiftedBy(-18) // Atto
 
