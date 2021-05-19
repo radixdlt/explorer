@@ -2,6 +2,7 @@ import { createRouter, createWebHashHistory, RouteRecordRaw, RouterScrollBehavio
 import Home from '@/views/Home.vue'
 import Account from '@/views/Account.vue'
 import Transaction from '@/views/Transaction.vue'
+import Validators from '@/views/Validators.vue'
 import NotFound from '@/views/404.vue'
 
 const routes: Array<RouteRecordRaw> = [
@@ -25,6 +26,11 @@ const routes: Array<RouteRecordRaw> = [
     props: route => ({
       transactionId: route.params.id
     })
+  },
+  {
+    path: '/validators',
+    name: 'Validators',
+    component: Validators
   },
   {
     path: '/404',

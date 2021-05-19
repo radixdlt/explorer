@@ -1,8 +1,10 @@
 <template>
-  <NavBar />
-  <main>
-    <router-view/>
-  </main>
+  <div class="antialiased">
+    <NavBar />
+    <main>
+      <router-view/>
+    </main>
+  </div>
 </template>
 
 <script lang="ts">
