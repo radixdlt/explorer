@@ -22,6 +22,9 @@ const messages = {
       contentOne: 'We couldn\'t find a matching transaction or account for ',
       contentTwo: 'Please try again'
     },
+    navigation: {
+      validators: 'Validators'
+    },
     home: {
       welcomeOne: 'Welcome to the Radix Betanet.',
       welcomeTwo: 'Decentralized finance applications are currently being built on protocols that were not designed to meet the needs and requirements of DeFi services.',
@@ -134,6 +137,12 @@ const messages = {
       mnemonicModalHeading: 'Enter your pin to access your mnemonic',
       accessMnemonicButton: 'Access Mnemonic',
       resetPasswordDisclaimer: 'WRITE  COPY Maecenas malesuada tortor turpis, vitae mollis magna elementunas malesuada tortor turpis, vitae mollisdignissim vel.'
+    },
+    validators: {
+      validatorLabel: 'Validator',
+      stakeLabel: 'Stake',
+      ownerStakeLabel: 'Owner Stake',
+      addressLabel: 'Address'
     }
   }
 }
