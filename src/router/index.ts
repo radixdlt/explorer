@@ -4,6 +4,7 @@ import Account from '@/views/Account.vue'
 import Transaction from '@/views/Transaction.vue'
 import Validators from '@/views/Validators.vue'
 import NotFound from '@/views/404.vue'
+import Validator from '@/views/Validator.vue'
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -26,6 +27,11 @@ const routes: Array<RouteRecordRaw> = [
     props: route => ({
       transactionId: route.params.id
     })
+  },
+  {
+    path: '/validators/:id',
+    name: 'Validator',
+    component: Validator
   },
   {
     path: '/validators',
