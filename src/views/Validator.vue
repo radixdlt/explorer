@@ -22,6 +22,7 @@
             <a v-if="validator.infoURL" :href="validator.infoURL" target="__blank" class="text-rBlue">
               {{validator.infoURL.toString()}}
             </a>
+            <span v-else> - </span>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -45,16 +46,19 @@
           <dt class="text-sm font-light text-rGrayDark text-right">
             {{ $t('validator.stakePercentLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
+          <dd v-if="showStakePercentage" class="font-light text-sm text-rBlack mt-0 col-span-3">
             {{ stakePercentage }}%
+          </dd>
+          <dd v-else class="font-light text-sm text-rBlack mt-0 col-span-3">
+            Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake.
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
           <dt class="text-sm font-light text-rGrayDark text-right">
             {{ $t('validator.ownerDelegationLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
-            -
+          <dd class="font-light italic text-sm text-rGrayDark mt-0 col-span-3">
+            Coming Soon
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -117,7 +121,8 @@ export default defineComponent({
   },
 
   setup (props) {
-    const validator: Ref<Validator | null> = ref(null)
+    const validator: Ref<Validator> = ref(null)
+    const validators: Ref<Array<Validator>> = ref([])
     const totalStaked = ref(0) as Ref<UInt256>
     const isValidatorLoading: Ref<boolean> = ref(true)
     const isValidatorsLoading: Ref<boolean> = ref(true)
@@ -139,12 +144,13 @@ export default defineComponent({
       subs
         .add(radix.ledger.validators({ size: 100 })
           .subscribe((validatorsRes: Validators) => {
+            validators.value = validatorsRes.validators
             isValidatorsLoading.value = false
             totalStaked.value = validatorsRes.validators.reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
           }))
     } else router.push({ path: '/404', query: { term: route.params.id } })
 
-    return { validator, isValidatorsLoading, isValidatorLoading, totalStaked }
+    return { validator, validators, isValidatorsLoading, isValidatorLoading, totalStaked }
   },
 
   computed: {
@@ -181,6 +187,13 @@ export default defineComponent({
       } else {
         return '0'
       }
+    },
+    showStakePercentage (): boolean {
+      if (this.validators && this.validator) {
+        const maybeVal = this.validators.find(v => v.address.toString() === this.validator.address.toString())
+        return maybeVal !== undefined
+      }
+      return false
     },
     stakePercentage ():string {
       if (this.validator) {
