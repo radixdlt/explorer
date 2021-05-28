@@ -31,7 +31,10 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/validators/:id',
     name: 'Validator',
-    component: Validator
+    component: Validator,
+    props: route => ({
+      validatorId: route.params.id
+    })
   },
   {
     path: '/validators',

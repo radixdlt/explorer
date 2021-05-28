@@ -21,8 +21,9 @@
     <div class="px-4 py-4 whitespace-nowrap text-sm text-rBlack text-center w-1/6">
       -
     </div>
-    <div class="px-4 py-4 whitespace-nowrap text-sm text-rBlack flex items-center justify-end w-5/12">
-      <span class="w-52 ">{{ validatorAddress }}</span>
+    <div class="px-4 py-4 whitespace-nowrap text-sm text-rBlack flex items-center justify-end w-1/3">
+
+      <a :href="validatorURL" class="w-52 text-rBlue"> {{ validatorAddress }}</a>
       <click-to-copy :text="validator.address.toString()" />
       <svg v-if="validator.isExternalStakeAccepted" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="ml-4">
         <circle cx="7" cy="7" r="6.5" transform="rotate(90 7 7)" fill="#00C389" stroke="#00C389"/>
@@ -33,6 +34,14 @@
         <rect x="4" y="5" width="1" height="7" transform="rotate(-45 4 5)" fill="white"/>
         <rect x="8.94971" y="4.29289" width="1" height="7" transform="rotate(45 8.94971 4.29289)" fill="white"/>
       </svg>
+    </div>
+    <div class="px-4 py-5 whitespace-nowrap text-sm text-rBlack flex items-center justify-end bg-rOffwhite">
+      <a :href="validatorURL">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3.66797 3.60429H10.9101V10.8464" stroke="#7A99AC" stroke-miterlimit="10"/>
+          <path d="M10.9096 3.60429L3.60449 10.9095" stroke="#7A99AC" stroke-miterlimit="10"/>
+        </svg>
+      </a>
     </div>
   </div>
 </template>
@@ -67,6 +76,9 @@ export default defineComponent({
     validatorAddress (): string {
       const address = this.validator.address.toString()
       return `${address.slice(0, 11)}...${address.slice(-11)}`
+    },
+    validatorURL (): string {
+      return `/#/validators/${this.validator.address.toString()}`
     },
     displayAmount (): string {
       const bigNumber = new BigNumber(this.validator.totalDelegatedStake.toString())
