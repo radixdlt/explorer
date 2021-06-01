@@ -50,7 +50,7 @@
             {{ stakePercentage }}%
           </dd>
           <dd v-else class="font-light text-sm text-rBlack mt-0 col-span-3">
-            Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake.
+            Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -65,9 +65,8 @@
           <dt class="text-sm font-light text-rGrayDark text-right">
             {{ $t('validator.ownerAddressLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlue mt-0 col-span-3 flex">
-            <a :href="ownerAddressURL"> {{ validator.ownerAddress.toString() }} </a>
-            <click-to-copy :text="validator.ownerAddress.toString()" class="ml-1"/>
+          <dd class="font-light text-sm text-rGrayDark italic mt-0 col-span-3 flex">
+            Coming Soon
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">

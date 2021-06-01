@@ -24,7 +24,7 @@
         <rect x="8.94971" y="4.29289" width="1" height="7" transform="rotate(45 8.94971 4.29289)" fill="white"/>
       </svg>
     </div>
-    <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center w-1/6">
+    <div class="px-4 py-4 h-14 pl-16 whitespace-nowrap text-sm text-rBlack text-center w-1/6">
       -
     </div>
     <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack flex items-center justify-end w-1/3">

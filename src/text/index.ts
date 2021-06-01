@@ -143,7 +143,8 @@ const messages = {
       stakeLabel: 'Stake',
       ownerStakeLabel: 'Owner Stake',
       addressLabel: 'Address',
-      websiteLabel: 'Website'
+      websiteLabel: 'Website',
+      adsLabel: 'ADS'
     },
     validator: {
       validatorAddressLabel: 'Validator Address',
