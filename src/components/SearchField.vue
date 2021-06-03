@@ -21,7 +21,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
-import { safelyUnwrapAddress } from '@/helpers/validateRadixTypes'
+import { safelyUnwrapAddress, safelyUnwrapValidator } from '@/helpers/validateRadixTypes'
 import { TransactionIdentifier } from '@radixdlt/application'
 
 export default defineComponent({
@@ -35,6 +35,9 @@ export default defineComponent({
     handleSubmit () {
       if (safelyUnwrapAddress(this.term)) {
         this.$router.push({ path: `/accounts/${this.term}` })
+        return
+      } else if (safelyUnwrapValidator(this.term)) {
+        this.$router.push({ path: `/validators/${this.term}` })
         return
       }
       try {

@@ -1,0 +1,208 @@
+<template>
+  <div v-if="isValidatorLoading && isValidatorsLoading" class="flex justify-center my-12">
+    <loading-icon class="text-rGrayDark" />I
+  </div>
+
+  <div v-else class="flex flex-col max-w-5xl mx-auto py-8 px-5">
+    <div class="lg:flex pb-8">
+      <div v-if="validator.name" class="text-left text-xl lg:w-1/2">
+        {{ validatorName }}
+      </div>
+      <div v-else class="text-left text-xl lg:w-1/2">
+        {{ $t('validator.noNameProvided') }}
+      </div>
+    </div>
+    <div class="bg-rOffwhite border border-rGray rounded-md p-0">
+      <dl class="divide-y divide-gray-200">
+        <div class="py-5 grid grid-cols-4 gap-4">
+          <dt class="text-sm font-light text-rGrayDark text-right">
+            {{ $t('validator.validatorUrlLabel') }}
+          </dt>
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-scroll">
+            <a v-if="validator.infoURL" :href="validator.infoURL" target="__blank" class="text-rBlue">
+              {{validator.infoURL.toString()}}
+            </a>
+            <span v-else> - </span>
+          </dd>
+        </div>
+        <div class="py-5 grid grid-cols-4 gap-4">
+          <dt class="text-sm font-light text-rGrayDark text-right">
+            {{ $t('validator.validatorAddressLabel') }}
+          </dt>
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-scroll">
+            {{validator.address.toString()}}
+            <click-to-copy :text="validator.address.toString()" class="text-rGrayDark flex-row-reverse justify-end ml-1"/>
+          </dd>
+        </div>
+        <div class="py-5 grid grid-cols-4 gap-4">
+          <dt class="text-sm font-light text-rGrayDark text-right">
+            {{ $t('validator.delegatedStakeLabel') }}
+          </dt>
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
+            {{ displayAmount }}
+          </dd>
+        </div>
+        <div class="py-5 grid grid-cols-4 gap-4">
+          <dt class="text-sm font-light text-rGrayDark text-right">
+            {{ $t('validator.stakePercentLabel') }}
+          </dt>
+          <dd v-if="showStakePercentage" class="font-light text-sm text-rBlack mt-0 col-span-3">
+            {{ stakePercentage }}%
+          </dd>
+          <dd v-else class="font-light text-sm text-rBlack mt-0 col-span-3">
+            Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake
+          </dd>
+        </div>
+        <div class="py-5 grid grid-cols-4 gap-4">
+          <dt class="text-sm font-light text-rGrayDark text-right">
+            {{ $t('validator.ownerDelegationLabel') }}
+          </dt>
+          <dd class="font-light italic text-sm text-rGrayDark mt-0 col-span-3">
+            Coming Soon
+          </dd>
+        </div>
+        <div class="py-5 grid grid-cols-4 gap-4">
+          <dt class="text-sm font-light text-rGrayDark text-right">
+            {{ $t('validator.ownerAddressLabel') }}
+          </dt>
+          <dd class="font-light text-sm text-rGrayDark italic mt-0 col-span-3 flex">
+            Coming Soon
+          </dd>
+        </div>
+        <div class="py-5 grid grid-cols-4 gap-4">
+          <dt class="text-sm font-light text-rGrayDark text-right">
+            {{ $t('validator.acceptsStakeLabel') }}
+          </dt>
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 -mt-1">
+            <svg v-if="validator.isExternalStakeAccepted" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="16" r="15.5" transform="rotate(90 16 16)" fill="#00C389" stroke="#00C389"/>
+              <path d="M13.7157 23.801L8 18.085L9.6968 16.3881L13.5813 20.2721L22.7352 9.60025L24.557 11.1628L13.7157 23.801Z" fill="white"/>
+            </svg>
+            <svg v-else width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="16" r="15.5" transform="rotate(90 16 16)" fill="#EF4136" stroke="#EF4136"/>
+              <rect x="9.14307" y="11.4286" width="2.28571" height="16" transform="rotate(-45 9.14307 11.4286)" fill="white"/>
+              <rect x="20.457" y="9.81244" width="2.28571" height="16" transform="rotate(45 20.457 9.81244)" fill="white"/>
+            </svg>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</template>
+
+<script lang="ts">
+import { defineComponent } from 'vue'
+import { Radix, Validator, ValidatorAddress, Validators } from '@radixdlt/application'
+import { ref, Ref } from '@nopr3d/vue-next-rx'
+import { Subscription } from 'rxjs'
+import LoadingIcon from '@/components/LoadingIcon.vue'
+import BigNumber from 'bignumber.js'
+import { useRoute, useRouter } from 'vue-router'
+import ClickToCopy from '@/components/ClickToCopy.vue'
+import { UInt256, U256 } from '@radixdlt/uint256'
+
+BigNumber.set({
+  ROUNDING_MODE: BigNumber.ROUND_FLOOR,
+  EXPONENTIAL_AT: [-30, 30]
+})
+
+export default defineComponent({
+  components: {
+    LoadingIcon,
+    ClickToCopy
+  },
+
+  props: {
+    validatorId: {
+      type: String,
+      required: true
+    }
+  },
+
+  setup (props) {
+    const validator: Ref<Validator> = ref(null)
+    const validators: Ref<Array<Validator>> = ref([])
+    const totalStaked = ref(0) as Ref<UInt256>
+    const isValidatorLoading: Ref<boolean> = ref(true)
+    const isValidatorsLoading: Ref<boolean> = ref(true)
+    const subs = new Subscription()
+    const route = useRoute()
+    const router = useRouter()
+    const radix = Radix
+      .create()
+      .connect('https://betanet.radixdlt.com/rpc')
+
+    const initialValidator = ValidatorAddress.fromUnsafe(props.validatorId)
+    if (initialValidator.isOk()) {
+      subs
+        .add(radix.ledger.lookupValidator(initialValidator.value)
+          .subscribe((validatorRes: Validator) => {
+            validator.value = validatorRes
+            isValidatorLoading.value = false
+          }))
+      subs
+        .add(radix.ledger.validators({ size: 100 })
+          .subscribe((validatorsRes: Validators) => {
+            validators.value = validatorsRes.validators
+            isValidatorsLoading.value = false
+            totalStaked.value = validatorsRes.validators.reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
+          }))
+    } else router.push({ path: '/404', query: { term: route.params.id } })
+
+    return { validator, validators, isValidatorsLoading, isValidatorLoading, totalStaked }
+  },
+
+  computed: {
+    validatorName (): string {
+      if (this.validator && this.validator.name) return this.validator.name
+      return 'No name provided'
+    },
+    validatorAddress (): string {
+      if (this.validator) {
+        const address = this.validator.address.toString()
+        return `${address.slice(0, 11)}...${address.slice(-11)}`
+      }
+      return ''
+    },
+    ownerAddressURL (): string {
+      if (this.validator) {
+        return `/#/accounts/${this.validator.ownerAddress.toString()}`
+      }
+      return ''
+    },
+    displayAmount (): string {
+      if (this.validator) {
+        const bigNumber = new BigNumber(this.validator.totalDelegatedStake.toString())
+        const shiftedAmount = bigNumber.shiftedBy(-18) // Atto
+        const bigOne = new BigNumber(1)
+        const bigZero = new BigNumber(0)
+        if (shiftedAmount.isGreaterThan(bigOne)) {
+          return shiftedAmount.toFormat(0)
+        } else if (shiftedAmount.isGreaterThan(bigZero)) {
+          return '< 1'
+        } else {
+          return '0'
+        }
+      } else {
+        return '0'
+      }
+    },
+    showStakePercentage (): boolean {
+      if (this.validators && this.validator) {
+        const maybeVal = this.validators.find(v => v.address.toString() === this.validator.address.toString())
+        return maybeVal !== undefined
+      }
+      return false
+    },
+    stakePercentage ():string {
+      if (this.validator) {
+        const bigVS = new BigNumber(this.validator.totalDelegatedStake.toString())
+        const bigTS = new BigNumber(this.totalStaked.toString())
+        return bigVS.dividedBy(bigTS).multipliedBy(100).toFixed(2)
+      } else {
+        return '0'
+      }
+    }
+  }
+})
+</script>

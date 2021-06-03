@@ -142,7 +142,19 @@ const messages = {
       validatorLabel: 'Validator',
       stakeLabel: 'Stake',
       ownerStakeLabel: 'Owner Stake',
-      addressLabel: 'Address'
+      addressLabel: 'Address',
+      websiteLabel: 'Website',
+      adsLabel: 'ADS'
+    },
+    validator: {
+      validatorAddressLabel: 'Validator Address',
+      delegatedStakeLabel: 'Delegated Stake',
+      stakePercentLabel: 'Stake Percent',
+      ownerDelegationLabel: 'Owner Delegation',
+      validatorUrlLabel: 'Validator Info URL',
+      ownerAddressLabel: 'Owner Address',
+      noNameProvided: 'No name provided',
+      acceptsStakeLabel: 'Accepts Delegated Stake'
     }
   }
 }
