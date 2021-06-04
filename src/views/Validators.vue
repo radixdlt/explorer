@@ -4,6 +4,9 @@
   </div>
 
   <div v-else class="flex flex-col max-w-5xl mx-auto py-8 px-5">
+    <div class="text-lg font-bold bg-rBlue text-white text-center mb-12 border border-rBlue rounded-md p-2 py-4 w-full">
+       This is a betanet explorer only. Staking currently is only for test purposes and the amounts have no meaning.
+    </div>
     <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
       <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
         <div class="overflow-hidden sm:rounded-lg border-b border-solid border-rGrayLight">
