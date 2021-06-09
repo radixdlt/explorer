@@ -142,6 +142,7 @@ const messages = {
       validatorLabel: 'Validator',
       stakeLabel: 'Stake',
       ownerStakeLabel: 'Owner Stake',
+      recentUptimeLabel: 'Recent Uptime',
       addressLabel: 'Address',
       websiteLabel: 'Website',
       adsLabel: 'ADS'

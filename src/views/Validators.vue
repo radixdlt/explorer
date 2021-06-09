@@ -21,8 +21,11 @@
               <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
                 {{ $t('validators.adsLabel') }}
               </div>
-              <div class="px-4 py-3 text-xs font-medium text-white text-center w-2/12">
+              <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
                 {{ $t('validators.ownerStakeLabel') }}
+              </div>
+              <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
+                {{ $t('validators.recentUptimeLabel') }}
               </div>
               <div class="px-4 py-3 text-xs font-medium text-white text-center w-3/12">
                 {{ $t('validators.addressLabel') }}

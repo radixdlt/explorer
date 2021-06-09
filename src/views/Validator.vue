@@ -71,6 +71,14 @@
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
           <dt class="text-sm font-light text-rGrayDark text-right">
+            {{ $t('validators.recentUptimeLabel') }}
+          </dt>
+          <dd class="font-light text-sm text-rGrayDark italic mt-0 col-span-3 flex">
+            Coming Soon
+          </dd>
+        </div>
+        <div class="py-5 grid grid-cols-4 gap-4">
+          <dt class="text-sm font-light text-rGrayDark text-right">
             {{ $t('validator.acceptsStakeLabel') }}
           </dt>
           <dd class="font-light text-sm text-rBlack mt-0 col-span-3 -mt-1">
