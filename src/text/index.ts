@@ -87,7 +87,7 @@ const messages = {
     },
     history: {
       historyHeading: 'History',
-      unstakeAction: 'Unstake',
+      unstakeAction: 'Request Unstake',
       validatorLabel: 'Validator',
       receivedAction: 'Received',
       sentAction: 'Sent',
