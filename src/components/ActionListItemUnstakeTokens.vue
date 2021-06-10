@@ -1,14 +1,14 @@
 <template>
   <div class="flex flex-row text-rGrayMed">
     <div class="flex flex-row flex-1 min-w-0">
-      <div class="flex flex-row items-center w-24">
+      <div class="flex flex-row items-center w-36 mr-1">
         <img src="@/assets/unstakeTokens.svg" alt="receive tokens" />
         <span class="ml-2 text-sm">{{ $t('history.unstakeAction') }}</span>
       </div>
       <div><big-amount :amount="action.amount" class="text-rBlack"/> XRD</div>
     </div>
-    <div class="flex flex-row min-w-0 text-right">
-      {{ $t('history.validatorLabel') }}: <span class="ml-2 w-32 truncate">{{ shortenedAddress(action.validator.toString()) }}</span>
+    <div class="flex flex-row min-w-0 text-right items-center">
+      {{ $t('history.validatorLabel') }}: <span class="w-32 truncate mr-4">{{ shortenedAddress(action.validator.toString()) }}</span>
       <click-to-copy :text="action.validator.toString()" />
     </div>
   </div>
