@@ -25,8 +25,14 @@ module.exports = {
       borderColor: theme => ({
         ...theme('colors'),
         DEFAULT: theme('colors.rGray', 'currentColor')
-      })
-
+      }),
+      width: {
+        '1/24': '4.166666667%',
+        '2/24': '8.333333333%',
+        '3/24': '12.5%',
+        '4/24': '16.6666666667%',
+        '5/24': '20.8333333333%'
+      }
     },
     fontFamily: {
       sans: ['IBM Plex Sans', 'sans-serif']

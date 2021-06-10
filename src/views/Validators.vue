@@ -12,13 +12,13 @@
         <div class="overflow-hidden sm:rounded-lg border-b border-solid border-rGrayLight">
           <div class="min-w-full divide-y divide-rGrayLight">
             <div class="bg-rBlue flex items-center">
-              <div class="px-4 py-3 text-left text-xs font-medium text-center text-white w-2/12">
+              <div class="px-4 py-3 text-xs font-medium text-center text-white w-5/24">
                 {{ $t('validators.validatorLabel') }}
               </div>
-              <div class="px-4 py-3 pl-24 text-xs font-medium text-white text-center w-3/12">
+              <div class="px-4 py-3 text-xs font-medium text-white text-center w-3/12">
                 {{ $t('validators.stakeLabel') }}
               </div>
-              <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
+              <div class="py-3 text-xs font-medium text-white text-center w-1/24">
                 {{ $t('validators.adsLabel') }}
               </div>
               <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
@@ -30,7 +30,7 @@
               <div class="px-4 py-3 text-xs font-medium text-white text-center w-3/12">
                 {{ $t('validators.addressLabel') }}
               </div>
-              <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
+              <div class="py-3 text-xs font-medium text-white text-center w-1/12">
                 {{ $t('validators.websiteLabel') }}
               </div>
             </div>
