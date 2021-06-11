@@ -22,14 +22,14 @@
         <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
           <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.totalTokens') }}</span>
           <div class="flex flex-row items-end">
-            <big-amount :amount="totalXRD" class="text-4xl font-thin mr-4 text-rGreen" />
+            <big-amount :amount="availablePlusStakedXRD" class="text-4xl font-thin mr-4 text-rGreen" />
             <token-symbol>XRD</token-symbol>
           </div>
         </div>
         <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
           <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.availableTokens') }}</span>
           <div class="flex flex-row items-end">
-            <big-amount :amount="availableXRD" class="text-4xl font-thin mr-4 text-rBlack" />
+            <big-amount :amount="totalXRD" class="text-4xl font-thin mr-4 text-rBlack" />
             <token-symbol>XRD</token-symbol>
           </div>
         </div>
@@ -70,7 +70,7 @@
 <script lang="ts">
 import { defineComponent, Ref, watch, onUnmounted } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { Radix, Token, SimpleTokenBalances, SimpleTokenBalance } from '@radixdlt/application'
+import { Radix, Token, SimpleTokenBalances, SimpleTokenBalance, StakePositions, StakePosition } from '@radixdlt/application'
 import { ReplaySubject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
 import { AccountAddress, AccountAddressT } from '@radixdlt/account'
@@ -81,6 +81,7 @@ import ClickToCopy from '@/components/ClickToCopy.vue'
 import TokenSymbol from '@/components/TokenSymbol.vue'
 import { mergeMap } from 'rxjs/operators'
 import LoadingIcon from '@/components/LoadingIcon.vue'
+import { add, sumAmounts } from '@/helpers/arithmetic'
 
 export default defineComponent({
   components: {
@@ -101,6 +102,7 @@ export default defineComponent({
   setup (props) {
     const tokenBalances: Ref<Array<SimpleTokenBalance>> = ref({ tokenBalances: [] })
     const transactionHistory = ref({ transactions: [] })
+    const activeStakes: Ref<StakePositions | null> = ref(null)
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
     const address: Ref<AccountAddressT | null> = ref(null)
@@ -134,7 +136,23 @@ export default defineComponent({
       } else router.push({ path: '/404', query: { term: route.params.id } })
     })
 
-    account
+    // Get active stakes for account
+    subs.add(account
+      .pipe(mergeMap((account: AccountAddressT) =>
+        radix.ledger.stakesForAddress(account)
+      ))
+      .subscribe(
+        (stakeRes: StakePositions) => {
+          console.log('stakes', stakeRes)
+          activeStakes.value = stakeRes
+        },
+        (e: Error) => {
+          error.value = e
+        }
+      ))
+
+    // Get token balances for account
+    subs.add(account
       .pipe(mergeMap((account: AccountAddressT) =>
         radix.ledger.tokenBalancesForAddress(account)
       ))
@@ -146,10 +164,10 @@ export default defineComponent({
         (e: Error) => {
           error.value = e
         }
-      )
-      .add(subs)
+      ))
 
-    account
+    // Get transaction history for account
+    subs.add(account
       .pipe(mergeMap((account: AccountAddressT) =>
         radix.ledger.transactionHistory({
           address: account,
@@ -164,15 +182,15 @@ export default defineComponent({
         (e: Error) => {
           error.value = e
         }
-      )
-      .add(subs)
+      ))
 
-    radix.ledger.nativeToken().subscribe((nativeTokenRes: Token) => { nativeToken.value = nativeTokenRes }).add(subs)
+    subs.add(radix.ledger.nativeToken().subscribe((nativeTokenRes: Token) => { nativeToken.value = nativeTokenRes }))
 
     onUnmounted(() => subs.unsubscribe())
 
     return {
       address,
+      activeStakes,
       tokenBalances,
       transactionHistory,
       tokenBalanceIsValid,
@@ -196,22 +214,17 @@ export default defineComponent({
       return xrdAmount.isErr() ? Amount.fromUnsafe(0)._unsafeUnwrap() : xrdAmount.value
     },
     totalStaked (): AmountT {
-      return Amount.fromUnsafe(0)._unsafeUnwrap()
-      // return sumAmounts(this.activeStakes.flatMap((item: StakePosition) => item.amount)) || Amount.fromUnsafe(0)._unsafeUnwrap()
+      if (!this.activeStakes) return Amount.fromUnsafe(0)._unsafeUnwrap()
+      return sumAmounts(this.activeStakes.flatMap((item: StakePosition) => item.amount)) || Amount.fromUnsafe(0)._unsafeUnwrap()
     },
-    availableXRD (): AmountT {
-      // TODO: remove this when staking is implemented
-      return this.totalXRD
-
-      // if (!this.totalStaked) return this.totalXRD
-      // if (!this.totalXRD) return Amount.fromUnsafe(0)._unsafeUnwrap()
-      // else {
-      //   const totalXRD: AmountT = this.totalXRD
-      //   const totalStaked: AmountT = this.totalStaked
-      //   return subtract(totalXRD, totalStaked)
-      //   // if (res.isOk()) return res.value
-      //   // else return Amount.fromUnsafe(0)._unsafeUnwrap()
-      // }
+    availablePlusStakedXRD (): AmountT {
+      if (!this.totalStaked) return this.totalXRD
+      if (!this.totalXRD) return Amount.fromUnsafe(0)._unsafeUnwrap()
+      else {
+        const totalXRD: AmountT = this.totalXRD
+        const totalStaked: AmountT = this.totalStaked
+        return add(totalXRD, totalStaked)
+      }
     },
     otherBalances (): SimpleTokenBalance[] {
       return this.tokenBalances
