@@ -49,6 +49,14 @@
           v-else-if="action.type === 'StakeTokens'"
           :action="action"
         />
+        <action-expanded-list-item-unstake-tokens
+          v-else-if="action.type === 'UnstakeTokens'"
+          :action="action"
+        />
+        <action-expanded-list-item-other
+          v-else-if="action.type === 'Other'"
+          :action="action"
+        />
       </div>
     </div>
   </template>
@@ -64,14 +72,18 @@ import { DateTime } from 'luxon'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import ActionExpandedListItemStakeTokens from '@/components/ActionExpandedListItemStakeTokens.vue'
+import ActionExpandedListItemUnstakeTokens from '@/components/ActionExpandedListItemUnstakeTokens.vue'
 import ActionExpandedListItemTransferTokens from '@/components/ActionExpandedListItemTransferTokens.vue'
+import ActionExpandedListItemOther from '@/components/ActionExpandedListItemOther.vue'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import { mergeMap } from 'rxjs/operators'
 
 export default defineComponent({
   components: {
     ActionExpandedListItemStakeTokens,
+    ActionExpandedListItemUnstakeTokens,
     ActionExpandedListItemTransferTokens,
+    ActionExpandedListItemOther,
     BigAmount,
     ClickToCopy,
     LoadingIcon
