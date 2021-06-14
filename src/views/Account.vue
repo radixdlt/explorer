@@ -70,7 +70,7 @@
 <script lang="ts">
 import { defineComponent, Ref, watch, onUnmounted } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { Radix, Token, SimpleTokenBalances, SimpleTokenBalance, StakePositions, StakePosition } from '@radixdlt/application'
+import { Radix, Token, SimpleTokenBalances, SimpleTokenBalance, StakePositions, StakePosition, UnstakePositions } from '@radixdlt/application'
 import { ReplaySubject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
 import { AccountAddress, AccountAddressT } from '@radixdlt/account'
@@ -102,7 +102,8 @@ export default defineComponent({
   setup (props) {
     const tokenBalances: Ref<Array<SimpleTokenBalance>> = ref({ tokenBalances: [] })
     const transactionHistory = ref({ transactions: [] })
-    const activeStakes: Ref<StakePositions | null> = ref(null)
+    const activeStakes: Ref<StakePositions> = ref([])
+    const activeUnstakes: Ref<UnstakePositions> = ref([])
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
     const address: Ref<AccountAddressT | null> = ref(null)
@@ -143,8 +144,21 @@ export default defineComponent({
       ))
       .subscribe(
         (stakeRes: StakePositions) => {
-          console.log('stakes', stakeRes)
           activeStakes.value = stakeRes
+        },
+        (e: Error) => {
+          error.value = e
+        }
+      ))
+
+    // Get active unstakes for account
+    subs.add(account
+      .pipe(mergeMap((account: AccountAddressT) =>
+        radix.ledger.unstakesForAddress(account)
+      ))
+      .subscribe(
+        (unstakeRes: UnstakePositions) => {
+          activeUnstakes.value = unstakeRes
         },
         (e: Error) => {
           error.value = e
@@ -191,6 +205,7 @@ export default defineComponent({
     return {
       address,
       activeStakes,
+      activeUnstakes,
       tokenBalances,
       transactionHistory,
       tokenBalanceIsValid,
@@ -214,8 +229,9 @@ export default defineComponent({
       return xrdAmount.isErr() ? Amount.fromUnsafe(0)._unsafeUnwrap() : xrdAmount.value
     },
     totalStaked (): AmountT {
-      if (!this.activeStakes) return Amount.fromUnsafe(0)._unsafeUnwrap()
-      return sumAmounts(this.activeStakes.flatMap((item: StakePosition) => item.amount)) || Amount.fromUnsafe(0)._unsafeUnwrap()
+      const totalStakedAndUnstaked = sumAmounts(this.activeStakes.flatMap((item: StakePosition) => item.amount)) || Amount.fromUnsafe(0)._unsafeUnwrap()
+      const totalUnstaked = sumAmounts(this.activeUnstakes.flatMap((item: StakePosition) => item.amount)) || Amount.fromUnsafe(0)._unsafeUnwrap()
+      return sumAmounts([totalStakedAndUnstaked, totalUnstaked]) || Amount.fromUnsafe(0)._unsafeUnwrap()
     },
     availablePlusStakedXRD (): AmountT {
       if (!this.totalStaked) return this.totalXRD
