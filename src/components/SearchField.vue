@@ -33,23 +33,24 @@ export default defineComponent({
 
   methods: {
     handleSubmit () {
-      if (safelyUnwrapAddress(this.term)) {
-        this.$router.push({ path: `/accounts/${this.term}` })
+      const term = this.term.trim()
+      if (safelyUnwrapAddress(term)) {
+        this.$router.push({ path: `/accounts/${term}` })
         return
-      } else if (safelyUnwrapValidator(this.term)) {
-        this.$router.push({ path: `/validators/${this.term}` })
+      } else if (safelyUnwrapValidator(term)) {
+        this.$router.push({ path: `/validators/${term}` })
         return
       }
       try {
-        const identifier = TransactionIdentifier.create(this.term)
+        const identifier = TransactionIdentifier.create(term)
         if (identifier.isOk()) {
-          this.$router.push({ path: `/transactions/${this.term}` })
+          this.$router.push({ path: `/transactions/${term}` })
           return
         }
       } catch {
         // Error thrown while creating transaction identifier
       }
-      this.$router.push({ path: '/404', query: { term: this.term } })
+      this.$router.push({ path: '/404', query: { term: term } })
     }
   }
 })
