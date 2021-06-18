@@ -7,6 +7,7 @@ module.exports = {
         rBlue: '#052CC0',
         rBlack: '#003057',
         rGreen: '#00C389',
+        rGreenDark: '#00AB84',
         rRed: '#EF4136',
         rOffwhite: '#F8F8FD',
         rGrayLightest: '#F7F7FD',
