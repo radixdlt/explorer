@@ -76,7 +76,7 @@ const messages = {
       copyAddress: 'Copy Address',
       totalTokens: 'Total',
       availableTokens: 'Available',
-      stakedTokens: 'Staked',
+      stakedTokens: 'Staked or Unstaking',
       navBalances: 'Balances',
       navHistory: 'History',
       navTransaction: 'Send Tokens',
