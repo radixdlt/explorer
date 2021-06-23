@@ -102,7 +102,7 @@ export default defineComponent({
     const subs = new Subscription()
     const radix = Radix
       .create()
-      .connect('https://betanet.radixdlt.com/rpc')
+      .connect(process.env.VUE_APP_API || '')
 
     const stakePercentage = (validaterStake: UInt256):number => {
       const bigVS = new BigNumber(validaterStake.toString())
