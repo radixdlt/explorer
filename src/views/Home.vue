@@ -17,7 +17,7 @@ export default defineComponent({
 
     const radix = Radix
       .create()
-      .connect('https://releasenet.radixdlt.com/rpc')
+      .connect(process.env.VUE_APP_API || '')
 
     const subs = new Subscription()
 

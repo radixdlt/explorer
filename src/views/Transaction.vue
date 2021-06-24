@@ -104,7 +104,7 @@ export default defineComponent({
     const router = useRouter()
     const radix = Radix
       .create()
-      .connect('https://betanet.radixdlt.com/rpc')
+      .connect(process.env.VUE_APP_API || '')
 
     const subs = new Subscription()
     const identifier = new ReplaySubject<TransactionIdentifierT>()

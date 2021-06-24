@@ -138,7 +138,7 @@ export default defineComponent({
     const router = useRouter()
     const radix = Radix
       .create()
-      .connect('https://betanet.radixdlt.com/rpc')
+      .connect(process.env.VUE_APP_API || '')
 
     const initialValidator = ValidatorAddress.fromUnsafe(props.validatorId)
     if (initialValidator.isOk()) {

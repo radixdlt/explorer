@@ -5,6 +5,8 @@
 yarn install
 ```
 
+Run `cp .envrc.sample .envrc` to allow [direnv](https://direnv.net/) to manage environment variables
+
 ### Compiles and hot-reloads for development
 ```
 yarn serve
