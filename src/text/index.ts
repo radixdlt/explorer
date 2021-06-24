@@ -147,7 +147,8 @@ const messages = {
       recentUptimeLabel: 'Recent Uptime',
       addressLabel: 'Address',
       websiteLabel: 'Website',
-      adsLabel: 'ADS'
+      adsLabel: 'ADS',
+      validatorTooltip: 'Name specified by the validator node-runner'
     },
     validator: {
       validatorAddressLabel: 'Validator Address',

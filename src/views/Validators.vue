@@ -7,15 +7,17 @@
     <div v-if="showTestnetWarning" class="text-lg font-bold bg-rBlue text-white text-center mb-12 border border-rBlue rounded-md p-2 py-4 w-full">
        This is a betanet explorer only. Staking currently is only for test purposes and the amounts have no meaning.
     </div>
-    <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+    <div class="-my-2 sm:-mx-6 lg:-mx-8">
       <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
-        <div class="overflow-hidden sm:rounded-lg border-b border-solid border-rGrayLight">
+        <div class="sm:rounded-lg border-b border-solid border-rGrayLight">
           <div class="min-w-full divide-y divide-rGrayLight">
             <div class="bg-rBlue flex items-center">
-              <div class="px-4 py-3 text-xs font-medium text-center text-white w-5/24">
-                {{ $t('validators.validatorLabel') }}
+              <div class="px-4 py-3 text-xs font-medium text-center text-white w-5/24 cursor-default">
+                <Tooltip textKey="validators.validatorTooltip">
+                  {{ $t('validators.validatorLabel') }}
+                </Tooltip>
               </div>
-              <div class="px-4 py-3 text-xs font-medium text-white text-center w-3/12">
+              <div v-tooltip="'Here is a tooltip'" class="px-4 py-3 text-xs font-medium text-white text-center w-3/12">
                 {{ $t('validators.stakeLabel') }}
               </div>
               <div class="py-3 text-xs font-medium text-white text-center w-1/24">
@@ -80,6 +82,7 @@ import LoadingIcon from '@/components/LoadingIcon.vue'
 import ValidatorListItem from '@/components/ValidatorListItem.vue'
 import { UInt256, U256 } from '@radixdlt/uint256'
 import BigNumber from 'bignumber.js'
+import Tooltip from '@/components/Tooltip.vue'
 
 BigNumber.set({
   ROUNDING_MODE: BigNumber.ROUND_FLOOR,
@@ -89,7 +92,8 @@ BigNumber.set({
 export default defineComponent({
   components: {
     LoadingIcon,
-    ValidatorListItem
+    ValidatorListItem,
+    Tooltip
   },
 
   setup () {
