@@ -11,7 +11,7 @@
     </div>
     <div class="flex-1">
       <div class="py-3.5 px-3">
-        <div v-for="(action, i) in transaction.actions" :key="i">
+        <div v-for="(action, i) in relatedActions" :key="i">
           <action-list-item-stake-tokens
             v-if="action.type === 'StakeTokens'"
             :action="action"
@@ -41,7 +41,7 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from 'vue'
-import { ExecutedTransaction } from '@radixdlt/application'
+import { ExecutedTransaction, ExecutedAction, ActionType } from '@radixdlt/application'
 import { DateTime } from 'luxon'
 import ActionListItemStakeTokens from '@/components/ActionListItemStakeTokens.vue'
 import ActionListItemUnstakeTokens from '@/components/ActionListItemUnstakeTokens.vue'
@@ -90,6 +90,27 @@ export default defineComponent({
     shortenedTransactionID (): string {
       const id = this.transaction.txID.toString()
       return `${id.slice(0, 6)}...${id.slice(-5)}`
+    },
+
+    relatedActions (): ExecutedAction[] {
+      if (!this.activeAddress) return this.transaction.actions
+
+      return this.transaction.actions.filter((action: ExecutedAction) => {
+        let related
+        switch (action.type) {
+          case ActionType.TOKEN_TRANSFER:
+            related = this.activeAddress ? action.to.equals(this.activeAddress) || action.from.equals(this.activeAddress) : false
+            break
+          case ActionType.STAKE_TOKENS:
+          case ActionType.UNSTAKE_TOKENS:
+            related = this.activeAddress ? action.from.equals(this.activeAddress) : false
+            break
+          case ActionType.OTHER:
+            related = false
+            break
+        }
+        return related
+      })
     }
   }
 })
