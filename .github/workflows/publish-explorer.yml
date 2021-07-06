@@ -29,8 +29,8 @@ jobs:
               local network=$1
               case "$network" in
                   stokenet)
-                      export AWS_ACCESS_KEY_ID: ${{ secrets.STOKENET_EXPLORER_AWS_KEY_ID }}
-                      export AWS_SECRET_ACCESS_KEY: ${{ secrets.STOKENET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
+                      export AWS_ACCESS_KEY_ID=${{ secrets.STOKENET_EXPLORER_AWS_KEY_ID }}
+                      export AWS_SECRET_ACCESS_KEY=${{ secrets.STOKENET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
                       export BUCKET_NAME="rpnv1-$network-explorer"
                   ;;
               *)
