@@ -12,6 +12,8 @@ jobs:
     steps:
     - name: Install build essentials
       run: sudo apt-get -y install build-essential
+    - name: Checkout
+      uses: actions/checkout@v2
     - name: Build the distribution
       run: |
         export TARGET="${{github.event.inputs.network_name}}.radixdlt.com"
