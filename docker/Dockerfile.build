@@ -5,7 +5,7 @@ COPY package*.json ./
 RUN yarn install
 COPY . .
 
-ENV TARGET_ENV=$TARGET
+ENV VUE_APP_API=$TARGET
 RUN yarn build
 
 FROM scratch AS export-stage
