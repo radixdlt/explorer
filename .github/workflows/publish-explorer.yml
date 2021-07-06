@@ -14,7 +14,7 @@ jobs:
       run: sudo apt-get -y install build-essential
     - name: Build the distribution
       run: |
-        echo "${{github.event.inputs.network_name}}.radixdlt.com" >> $TARGET
+        export TARGET="${{github.event.inputs.network_name}}.radixdlt.com"
         TARGET=$TARGET make dist
     - id: install-aws-cli
       uses: unfor19/install-aws-cli-action@v1
