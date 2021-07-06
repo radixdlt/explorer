@@ -6,6 +6,12 @@ on:
         description: 'Network name'     
         required: true
         default: 'rcnet'
+#   workflow_dispatch:
+#     inputs:
+#       network_name:
+#         description: 'Network name'     
+#         required: true
+#         default: 'rcnet'
 name: Deploy explorer
 jobs:
   deploy_explorer:
