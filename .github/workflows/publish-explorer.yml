@@ -46,5 +46,5 @@ jobs:
 
           export AWS_DEFAULT_REGION=eu-west-1
           set_AWS_params ${{github.event.inputs.network_name}}
-          aws s3 sync  ./ s3://${BUCKET_NAME}/ --delete
+          aws s3 sync  ./dist s3://${BUCKET_NAME}/ --delete
       if: ${{ github.event_name == 'workflow_dispatch' }}
