@@ -16,7 +16,7 @@ jobs:
       uses: actions/checkout@v2
     - name: Build the distribution
       run: |
-        export TARGET="${{github.event.inputs.network_name}}.radixdlt.com"
+        export TARGET="https://${{github.event.inputs.network_name}}.radixdlt.com"
         TARGET=$TARGET make dist
     - id: install-aws-cli
       uses: unfor19/install-aws-cli-action@v1
