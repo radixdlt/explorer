@@ -1,11 +1,8 @@
-ARG TARGET
 FROM node:15.7.0 AS build-stage
 WORKDIR /usr/src/app
 COPY package*.json ./
 RUN yarn install
 COPY . .
-
-ENV VUE_APP_API=$TARGET
 RUN yarn build
 
 FROM scratch AS export-stage
