@@ -100,7 +100,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
-import { Radix, Validator, ValidatorAddress, Validators } from '@radixdlt/application'
+import { Network, Radix, Validator, ValidatorAddress, Validators } from '@radixdlt/application'
 import { ref, Ref } from '@nopr3d/vue-next-rx'
 import { Subscription } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
@@ -137,8 +137,10 @@ export default defineComponent({
     const route = useRoute()
     const router = useRouter()
     const radix = Radix
-      .create()
-      .connect(process.env.VUE_APP_API || '')
+      .create({
+        network: Network.STOKENET
+      })
+      .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
 
     const initialValidator = ValidatorAddress.fromUnsafe(props.validatorId)
     if (initialValidator.isOk()) {

@@ -65,7 +65,7 @@
 <script lang="ts">
 import { defineComponent, Ref, onUnmounted, watch } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { SimpleExecutedTransaction, Radix, TransactionIdentifier, TransactionIdentifierT } from '@radixdlt/application'
+import { SimpleExecutedTransaction, Radix, TransactionIdentifier, TransactionIdentifierT, Network } from '@radixdlt/application'
 import { ReplaySubject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
 import { DateTime } from 'luxon'
@@ -103,8 +103,10 @@ export default defineComponent({
     const route = useRoute()
     const router = useRouter()
     const radix = Radix
-      .create()
-      .connect(process.env.VUE_APP_API || '')
+      .create({
+        network: Network.STOKENET
+      })
+      .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
 
     const subs = new Subscription()
     const identifier = new ReplaySubject<TransactionIdentifierT>()
