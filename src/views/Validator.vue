@@ -1,6 +1,6 @@
 <template>
   <div v-if="isValidatorLoading && isValidatorsLoading" class="flex justify-center my-12">
-    <loading-icon class="text-rGrayDark" />I
+    <loading-icon class="text-rGrayDark" />
   </div>
 
   <div v-else class="flex flex-col max-w-5xl mx-auto py-8 px-5">
