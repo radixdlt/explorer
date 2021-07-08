@@ -13,11 +13,11 @@
     </div>
     <div class="flex flex-col items-end">
       <div v-if="!isRecipient" class="flex flex-row flex-1 min-w-0">
-        <span>{{ $t('history.toLabel') }}:</span> <router-link :to="toAddress" class="text-rBlue ml-2 w-32 truncate min-w-0">{{ shortenedAddress(action.to.toString()) }}</router-link>
+        <span>{{ $t('history.toLabel') }}:</span> <router-link :to="toAddress" class="text-rBlue ml-2 w-32 truncate min-w-0 font-mono">{{ shortenedAddress(action.to.toString()) }}</router-link>
         <click-to-copy :text="action.to.toString()" />
       </div>
       <div v-if="isRecipient" class="flex flex-row flex-1 min-w-0">
-        <span>{{ $t('history.fromLabel') }}:</span> <router-link :to="fromAddress" class="text-rBlue ml-2 w-32 truncate min-w-0">{{ shortenedAddress(action.from.toString()) }}</router-link>
+        <span>{{ $t('history.fromLabel') }}:</span> <router-link :to="fromAddress" class="text-rBlue ml-2 w-32 truncate min-w-0 font-mono">{{ shortenedAddress(action.from.toString()) }}</router-link>
         <click-to-copy :text="action.from.toString()" />
       </div>
     </div>

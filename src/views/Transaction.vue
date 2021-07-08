@@ -15,7 +15,7 @@
             <dt class="text-sm font-light text-rGrayDarker text-right">
               {{ $t('transaction.transactionIdLabel') }}
             </dt>
-            <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto">
+            <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto font-mono">
               <click-to-copy :text="transaction.txID.toString()" class="text-rGrayDark flex-row-reverse justify-end">
                 {{transaction.txID.toString()}}
               </click-to-copy>

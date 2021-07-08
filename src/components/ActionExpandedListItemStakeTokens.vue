@@ -13,7 +13,7 @@
         {{ $t('transaction.fromLabel') }}
       </dt>
       <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto">
-        <router-link class="text-rBlue" :to="`/accounts/${action.from.toString()}`">{{ action.from.toString() }}</router-link>
+        <router-link class="text-rBlue font-mono" :to="`/accounts/${action.from.toString()}`">{{ action.from.toString() }}</router-link>
         <click-to-copy :text="action.from.toString()" />
       </dd>
     </div>
@@ -21,7 +21,7 @@
       <dt class="py-5 text-sm font-light text-rGrayDarker text-right">
         {{ $t('transaction.validatorLabel') }}
       </dt>
-      <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto">
+      <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto font-mono">
         {{ action.validator.toString() }}
         <click-to-copy :text="action.validator.toString()" />
       </dd>

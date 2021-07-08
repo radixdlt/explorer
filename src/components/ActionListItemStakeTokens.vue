@@ -8,7 +8,7 @@
       <div><big-amount :amount="action.amount" class="text-rBlack"/> XRD</div>
     </div>
     <div class="flex flex-row min-w-0 text-left items-center">
-      <span>{{ $t('history.validatorLabel') }}:</span> <router-link :to="validatorURL" class="text-rBlue ml-2 w-32 truncate min-w-0">{{ shortenedAddress(action.validator.toString()) }}</router-link>
+      <span>{{ $t('history.validatorLabel') }}:</span> <router-link :to="validatorURL" class="text-rBlue ml-2 w-32 truncate min-w-0 font-mono">{{ shortenedAddress(action.validator.toString()) }}</router-link>
       <click-to-copy :text="action.validator.toString()" />
     </div>
   </div>
