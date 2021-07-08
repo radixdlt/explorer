@@ -15,10 +15,10 @@
     <div class="bg-rOffwhite border border-rGray rounded-md p-0">
       <dl class="divide-y divide-gray-200">
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDark text-right">
+          <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.validatorUrlLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-scroll">
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto">
             <a v-if="validator.infoURL" :href="validator.infoURL" target="__blank" class="text-rBlue">
               {{validator.infoURL.toString()}}
             </a>
@@ -26,16 +26,16 @@
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDark text-right">
+          <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.validatorAddressLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-scroll">
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto">
             {{validator.address.toString()}}
             <click-to-copy :text="validator.address.toString()" class="text-rGrayDark flex-row-reverse justify-end ml-1"/>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDark text-right">
+          <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.delegatedStakeLabel') }}
           </dt>
           <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
@@ -43,7 +43,7 @@
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDark text-right">
+          <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.stakePercentLabel') }}
           </dt>
           <dd v-if="showStakePercentage" class="font-light text-sm text-rBlack mt-0 col-span-3">
@@ -54,7 +54,7 @@
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDark text-right">
+          <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.ownerDelegationLabel') }}
           </dt>
           <dd class="font-light italic text-sm text-rGrayDark mt-0 col-span-3">
@@ -62,7 +62,7 @@
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDark text-right">
+          <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.ownerAddressLabel') }}
           </dt>
           <dd class="font-light text-sm text-rGrayDark italic mt-0 col-span-3 flex">
@@ -70,15 +70,15 @@
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDark text-right">
+          <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validators.recentUptimeLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rGrayDark italic mt-0 col-span-3 flex">
+          <dd class="font-light text-sm text-rGrayDarker italic mt-0 col-span-3 flex">
             Coming Soon
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDark text-right">
+          <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.acceptsStakeLabel') }}
           </dt>
           <dd class="font-light text-sm text-rBlack mt-0 col-span-3 -mt-1">

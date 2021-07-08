@@ -1,7 +1,7 @@
 <template>
   <dl class="border border-rGray rounded-md bg-white mb-5">
     <div class="grid grid-cols-4 gap-4">
-      <dt class="py-5 text-sm font-light text-rGrayDark text-right">
+      <dt class="py-5 text-sm font-light text-rGrayDarker text-right">
         {{ $t('transaction.typeLabel') }}
       </dt>
       <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 inline-flex items-center">
@@ -12,7 +12,7 @@
       <dt class="py-5  text-sm font-light text-rGrayDark text-right">
         {{ $t('transaction.toLabel') }}
       </dt>
-      <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-scroll">
+      <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto">
         <router-link class="text-rBlue" :to="`/accounts/${action.to.toString()}`">{{ action.to.toString() }}</router-link>
         <click-to-copy :text="action.to.toString()" />
       </dd>
@@ -21,16 +21,16 @@
       <dt class="py-5  text-sm font-light text-rGrayDark text-right">
         {{ $t('transaction.fromLabel') }}
       </dt>
-      <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-scroll">
+      <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto">
         <router-link class="text-rBlue" :to="`/accounts/${action.from.toString()}`">{{ action.from.toString() }}</router-link>
         <click-to-copy :text="action.from.toString()" />
       </dd>
     </div>
     <div class="grid grid-cols-4 gap-4">
-      <dt class="py-5 text-sm font-light text-rGrayDark flex flex-row items-center justify-end">
+      <dt class="py-5 text-sm font-light text-rGrayDarker flex flex-row items-center justify-end">
         {{ $t('transaction.amountLabel') }}
       </dt>
-      <dd class="py-5  font-light text-sm text-rBlack mt-0 col-span-3 flex flex-row items-center overflow-x-scroll">
+      <dd class="py-5  font-light text-sm text-rBlack mt-0 col-span-3 flex flex-row items-center overflow-x-auto">
         <big-amount :amount="action.amount" class="text-2xl mr-4 font-thin" />
         <token-symbol>{{ action.rri.name }}</token-symbol>
       </dd>

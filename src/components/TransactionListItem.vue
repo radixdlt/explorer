@@ -1,5 +1,5 @@
 <template>
-  <div class="border border-rGray rounded-md flex flex-row mb-2 overflow-x-scroll">
+  <div class="border border-rGray rounded-md flex flex-row mb-2 overflow-x-auto">
     <div class="bg-rGrayLightest text-rGrayDark text-sm pl-3 w-44 flex flex-col space-y-2 justify-center items-start">
       <div class="inline-flex">
         <router-link :to="transactionAddress" class="text-rBlue">

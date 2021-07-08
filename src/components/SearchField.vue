@@ -43,7 +43,6 @@
           lg:py-4
           border-rGray
           rounded-md
-          font-thin
         "
         placeholder="Search by Address, Transaction ID, or Validator ID"
         v-model="term"

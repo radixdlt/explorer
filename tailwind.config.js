@@ -15,6 +15,8 @@ module.exports = {
         rGray: '#DDE5ED',
         rGrayMed: '#4F758B',
         rGrayDark: '#7A99AC',
+        rGrayDarker: '#4F758B',
+        rGrayDarkest: '#425563',
         translucent: {
           black: 'rgba(0, 0, 0, 0.1)',
           gray: 'rgba(242, 242, 252, 0.3)'
