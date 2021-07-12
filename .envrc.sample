@@ -1,1 +1,1 @@
-export VUE_APP_API=https://sandpitnet.radixdlt.com
+export VUE_APP_API=https://stokenet.radixdlt.com

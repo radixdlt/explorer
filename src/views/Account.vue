@@ -74,7 +74,7 @@ import { Radix, Token, SimpleTokenBalances, SimpleTokenBalance, StakePositions, 
 import { ReplaySubject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
 import { AccountAddress, AccountAddressT } from '@radixdlt/account'
-import { Amount, AmountT } from '@radixdlt/primitives'
+import { Amount, AmountT, Network } from '@radixdlt/primitives'
 import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
@@ -113,8 +113,10 @@ export default defineComponent({
     const error: Ref<Error | null> = ref(null)
 
     const radix = Radix
-      .create()
-      .connect(process.env.VUE_APP_API || '')
+      .create({
+        network: Network.STOKENET
+      })
+      .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
 
     const subs = new Subscription()
     const account = new ReplaySubject<AccountAddressT>()

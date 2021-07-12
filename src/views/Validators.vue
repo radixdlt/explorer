@@ -73,7 +73,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
-import { Radix, Validators, Validator } from '@radixdlt/application'
+import { Radix, Validators, Validator, Network } from '@radixdlt/application'
 import { ref, Ref } from '@nopr3d/vue-next-rx'
 import { Subscription } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
@@ -101,8 +101,10 @@ export default defineComponent({
     const totalStaked = ref(0) as Ref<UInt256>
     const subs = new Subscription()
     const radix = Radix
-      .create()
-      .connect(process.env.VUE_APP_API || '')
+      .create({
+        network: Network.STOKENET
+      })
+      .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
 
     const stakePercentage = (validaterStake: UInt256):number => {
       const bigVS = new BigNumber(validaterStake.toString())
