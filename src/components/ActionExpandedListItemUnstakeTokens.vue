@@ -12,7 +12,7 @@
       <dt class="py-4 py-5  text-sm font-light text-rGrayDark text-right">
         {{ $t('transaction.fromLabel') }}
       </dt>
-      <dd class="py-4 py-5 font-light mt-1 border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-scroll">
+      <dd class="py-4 py-5 font-light mt-1 border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto">
         <router-link class="text-rBlue" :to="`/accounts/${action.from.toString()}`">{{ action.from.toString() }}</router-link>
         <click-to-copy :text="action.from.toString()" />
       </dd>
@@ -21,7 +21,7 @@
       <dt class="py-4 py-5  text-sm font-light text-rGrayDark text-right">
         {{ $t('transaction.validatorLabel') }}
       </dt>
-      <dd class="py-4 py-5 font-light mt-1 border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-scroll">
+      <dd class="py-4 py-5 font-light mt-1 border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto">
         {{ action.validator.toString() }}
         <click-to-copy :text="action.validator.toString()" />
       </dd>
@@ -30,7 +30,7 @@
       <dt class="py-4 py-5 text-sm font-light text-rGrayDark flex flex-row items-center justify-end">
         {{ $t('transaction.amountLabel') }}
       </dt>
-      <dd class="py-4 py-5  font-light mt-1 text-sm text-rBlack mt-0 col-span-3 flex flex-row items-center overflow-x-scroll">
+      <dd class="py-4 py-5  font-light mt-1 text-sm text-rBlack mt-0 col-span-3 flex flex-row items-center overflow-x-auto">
         <big-amount :amount="action.amount" class="text-2xl mr-4 font-thin" />
         <token-symbol>XRD</token-symbol>
       </dd>

@@ -12,17 +12,17 @@
       <div class="bg-rOffwhite border border-rGray rounded-md py-5 p-0 mb-5">
         <dl class="divide-y divide-gray-200">
           <div class="py-5 grid grid-cols-4 gap-4">
-            <dt class="text-sm font-light text-rGrayDark text-right">
+            <dt class="text-sm font-light text-rGrayDarker text-right">
               {{ $t('transaction.transactionIdLabel') }}
             </dt>
-            <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-scroll">
+            <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto">
               <click-to-copy :text="transaction.txID.toString()" class="text-rGrayDark flex-row-reverse justify-end">
                 {{transaction.txID.toString()}}
               </click-to-copy>
             </dd>
           </div>
           <div class="py-5 grid grid-cols-4 gap-4">
-            <dt class="text-sm font-light text-rGrayDark text-right">
+            <dt class="text-sm font-light text-rGrayDarker text-right">
               {{ $t('transaction.dateLabel') }}
             </dt>
             <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
@@ -30,7 +30,7 @@
             </dd>
           </div>
           <div class="py-5 grid grid-cols-4 gap-4">
-            <dt class="text-sm font-light text-rGrayDark text-right">
+            <dt class="text-sm font-light text-rGrayDarker text-right">
               {{ $t('transaction.feeLabel') }}
             </dt>
             <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
