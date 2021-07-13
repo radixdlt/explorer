@@ -33,7 +33,7 @@
       -
     </div>
     <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack flex items-center justify-end w-3/12">
-      <router-link class="w-52 text-rBlue" :to="`/validators/${validator.address.toString()}`">{{ validatorAddress }}</router-link>
+      <router-link class="w-52 text-rBlue font-mono text-xs" :to="`/validators/${validator.address.toString()}`">{{ validatorAddress }}</router-link>
       <click-to-copy :text="validator.address.toString()" />
     </div>
     <div class="w-1/12 h-14 whitespace-nowrap text-sm text-rBlack flex items-center justify-center bg-rOffwhite">

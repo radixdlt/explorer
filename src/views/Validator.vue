@@ -29,7 +29,7 @@
           <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.validatorAddressLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto">
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto font-mono">
             {{validator.address.toString()}}
             <click-to-copy :text="validator.address.toString()" class="text-rGrayDark flex-row-reverse justify-end ml-1"/>
           </dd>

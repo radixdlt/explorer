@@ -13,7 +13,7 @@
         {{ $t('transaction.toLabel') }}
       </dt>
       <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto">
-        <router-link class="text-rBlue" :to="`/accounts/${action.to.toString()}`">{{ action.to.toString() }}</router-link>
+        <router-link class="text-rBlue font-mono" :to="`/accounts/${action.to.toString()}`">{{ action.to.toString() }}</router-link>
         <click-to-copy :text="action.to.toString()" />
       </dd>
     </div>
@@ -22,7 +22,7 @@
         {{ $t('transaction.fromLabel') }}
       </dt>
       <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto">
-        <router-link class="text-rBlue" :to="`/accounts/${action.from.toString()}`">{{ action.from.toString() }}</router-link>
+        <router-link class="text-rBlue font-mono" :to="`/accounts/${action.from.toString()}`">{{ action.from.toString() }}</router-link>
         <click-to-copy :text="action.from.toString()" />
       </dd>
     </div>

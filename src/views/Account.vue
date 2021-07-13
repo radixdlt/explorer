@@ -10,7 +10,7 @@
   <template v-else>
     <div class="max-w-4xl mx-auto px-5">
       <h1 class="my-10 flex justify-between">
-        <span class="font-medium truncate">{{ address.toString() }}</span>
+        <span class="font-medium truncate font-mono">{{ address.toString() }}</span>
         <div class="flex text-rGrayDark text-xs items-center">
           <click-to-copy :text="address.toString()">
             <span>{{ $t('wallet.copyAddress') }}</span>
