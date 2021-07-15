@@ -1,0 +1,50 @@
+on: 
+  workflow_dispatch:
+    inputs:
+      network_name:
+        description: 'Network name'     
+        required: true
+        default: 'rcnet'
+name: Deploy explorer
+jobs:
+  deploy_explorer:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Install build essentials
+      run: sudo apt-get -y install build-essential
+    - name: Checkout
+      uses: actions/checkout@v2
+    - name: Build the distribution
+      run: |
+        export TARGET="https://${{github.event.inputs.network_name}}.radixdlt.com"
+        TARGET=$TARGET make dist
+    - id: install-aws-cli
+      uses: unfor19/install-aws-cli-action@v1
+      with:
+        version: 2
+    - name: Upload the distribution files onto s3 bucket
+      run: |
+          set_AWS_params(){
+              # $1 testnetwork name
+              local network=$1
+              case "$network" in
+                  stokenet)
+                      export AWS_ACCESS_KEY_ID=${{ secrets.STOKENET_EXPLORER_AWS_KEY_ID }}
+                      export AWS_SECRET_ACCESS_KEY=${{ secrets.STOKENET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
+                      export BUCKET_NAME="rpnv1-stokenet-explorer"
+                  ;;
+                  sandpitnet)
+                      export AWS_ACCESS_KEY_ID=${{ secrets.SANDPITNET_EXPLORER_AWS_KEY_ID }}
+                      export AWS_SECRET_ACCESS_KEY=${{ secrets.SANDPITNET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
+                      export BUCKET_NAME="rpnv1-sandpitnet-explorer"
+                  ;;
+              *)
+                  echo "Invalid network name $network"
+              esac    
+
+          }
+
+          export AWS_DEFAULT_REGION=eu-west-1
+          set_AWS_params ${{github.event.inputs.network_name}}
+          aws s3 sync  ./dist s3://${BUCKET_NAME}/ --delete
+      if: ${{ github.event_name == 'workflow_dispatch' }}
