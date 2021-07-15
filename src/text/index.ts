@@ -15,7 +15,7 @@ const messages = {
       incorrectPassword: 'Your password is incorrect. Try again.'
     },
     error: {
-      default: 'There was an error fetching you data. Try again'
+      default: 'There was an error fetching your data. Try again.'
     },
     404: {
       title: 'We couldn\'t find a matching transaction or account for',
