@@ -1,5 +1,8 @@
 <template>
-  <div v-if="isValidatorLoading && isValidatorsLoading" class="flex justify-center my-12">
+  <template v-if="error">
+    {{ $t('error.default') }}
+  </template>
+  <div v-else-if="isValidatorLoading && isValidatorsLoading" class="flex justify-center my-12">
     <loading-icon class="text-rGrayDark" />
   </div>
 
@@ -12,7 +15,7 @@
         {{ $t('validator.noNameProvided') }}
       </div>
     </div>
-    <div class="bg-rOffwhite border border-rGray rounded-md p-0">
+    <div class="bg-rOffwhite border border-rGray rounded-md p-0" v-if="validator">
       <dl class="divide-y divide-gray-200">
         <div class="py-5 grid grid-cols-4 gap-4">
           <dt class="text-sm font-light text-rGrayDarker text-right">
@@ -99,15 +102,16 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue'
-import { Network, Radix, Validator, ValidatorAddress, Validators } from '@radixdlt/application'
+import { defineComponent, watch, onUnmounted } from 'vue'
+import { Network, Radix, Validator, ValidatorAddress, ValidatorAddressT, Validators } from '@radixdlt/application'
 import { ref, Ref } from '@nopr3d/vue-next-rx'
-import { Subscription } from 'rxjs'
+import { ReplaySubject, Subscription } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import BigNumber from 'bignumber.js'
 import { useRoute, useRouter } from 'vue-router'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import { UInt256, U256 } from '@radixdlt/uint256'
+import { mergeMap } from 'rxjs/operators'
 
 BigNumber.set({
   ROUNDING_MODE: BigNumber.ROUND_FLOOR,
@@ -128,38 +132,69 @@ export default defineComponent({
   },
 
   setup (props) {
+    const route = useRoute()
+    const router = useRouter()
+    const id = new ReplaySubject<ValidatorAddressT>()
     const validator: Ref<Validator> = ref(null)
     const validators: Ref<Array<Validator>> = ref([])
     const totalStaked = ref(0) as Ref<UInt256>
     const isValidatorLoading: Ref<boolean> = ref(true)
     const isValidatorsLoading: Ref<boolean> = ref(true)
+    const error: Ref<Error | null> = ref(null)
+
     const subs = new Subscription()
-    const route = useRoute()
-    const router = useRouter()
+
     const radix = Radix
       .create({
         network: Network.STOKENET
       })
       .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
 
-    const initialValidator = ValidatorAddress.fromUnsafe(props.validatorId)
-    if (initialValidator.isOk()) {
-      subs
-        .add(radix.ledger.lookupValidator(initialValidator.value)
-          .subscribe((validatorRes: Validator) => {
-            validator.value = validatorRes
-            isValidatorLoading.value = false
-          }))
-      subs
-        .add(radix.ledger.validators({ size: 100 })
-          .subscribe((validatorsRes: Validators) => {
-            validators.value = validatorsRes.validators
-            isValidatorsLoading.value = false
-            totalStaked.value = validatorsRes.validators.reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
-          }))
-    } else router.push({ path: '/404', query: { term: route.params.id } })
+    const initialId = ValidatorAddress.fromUnsafe(props.validatorId)
+    if (initialId.isOk()) {
+      id.next(initialId.value)
+    } else router.push({ path: '/404', query: { term: route.params.validatorId } })
 
-    return { validator, validators, isValidatorsLoading, isValidatorLoading, totalStaked }
+    watch(() => props.validatorId, (newId: string) => {
+      const newValidatorId = ValidatorAddress.fromUnsafe(newId)
+      if (newValidatorId.isOk()) {
+        id.next(newValidatorId.value)
+        isValidatorLoading.value = true
+      } else router.push({ path: '/404', query: { term: route.params.validatorId } })
+    })
+
+    subs.add(id
+      .pipe(
+        mergeMap((id: ValidatorAddressT) =>
+          radix.ledger.lookupValidator(id)
+        ))
+      .subscribe(
+        (validatorRes: Validator) => {
+          validator.value = validatorRes
+          isValidatorLoading.value = false
+        },
+        (e: Error) => {
+          error.value = e
+        }
+      ))
+
+    subs.add(id
+      .pipe(
+        mergeMap(() => radix.ledger.validators({ size: 100 })
+        ))
+      .subscribe(
+        (validatorsRes: Validators) => {
+          validators.value = validatorsRes.validators
+          isValidatorsLoading.value = false
+          totalStaked.value = validatorsRes.validators.reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
+        },
+        (e: Error) => {
+          error.value = e
+        }))
+
+    onUnmounted(() => subs.unsubscribe())
+
+    return { validator, validators, isValidatorsLoading, isValidatorLoading, totalStaked, error }
   },
 
   computed: {
