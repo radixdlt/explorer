@@ -11,13 +11,13 @@
       </div>
       <div><big-amount :amount="action.amount" class="text-rBlack"/> {{ this.action.rri.name.toUpperCase() }}</div>
     </div>
-    <div class="flex flex-col items-end">
+    <div class="flex flex-col items-end text-sm">
       <div v-if="!isRecipient" class="flex flex-row flex-1 min-w-0">
-        <span>{{ $t('history.toLabel') }}:</span> <router-link :to="toAddress" class="text-rBlue ml-2 w-32 truncate min-w-0 font-mono">{{ shortenedAddress(action.to.toString()) }}</router-link>
+        <span>{{ $t('history.toLabel') }}:</span> <router-link :to="toAddress" class="text-rBlue ml-2 min-w-0 w-32 font-mono">{{ shortenedAddress(action.to) }}</router-link>
         <click-to-copy :text="action.to.toString()" />
       </div>
       <div v-if="isRecipient" class="flex flex-row flex-1 min-w-0">
-        <span>{{ $t('history.fromLabel') }}:</span> <router-link :to="fromAddress" class="text-rBlue ml-2 w-32 truncate min-w-0 font-mono">{{ shortenedAddress(action.from.toString()) }}</router-link>
+        <span>{{ $t('history.fromLabel') }}:</span> <router-link :to="fromAddress" class="text-rBlue ml-2 min-w-0 w-32 font-mono">{{ shortenedAddress(action.from) }}</router-link>
         <click-to-copy :text="action.from.toString()" />
       </div>
     </div>
@@ -30,6 +30,7 @@ import { ExecutedTransferTokensAction } from '@radixdlt/application'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import { AccountAddressT } from '@radixdlt/account'
+import { formatWalletAddressForDisplay } from '@/helpers/formatter'
 
 const ActionListItemTransferTokens = defineComponent({
   components: {
@@ -68,8 +69,8 @@ const ActionListItemTransferTokens = defineComponent({
   },
 
   methods: {
-    shortenedAddress (address: string): string {
-      return `${address.slice(0, 6)}...${address.slice(-5)}`
+    shortenedAddress (address: AccountAddressT): string {
+      return formatWalletAddressForDisplay(address)
     }
   }
 })

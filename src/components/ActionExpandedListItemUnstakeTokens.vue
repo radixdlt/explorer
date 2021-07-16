@@ -22,7 +22,7 @@
         {{ $t('transaction.validatorLabel') }}
       </dt>
       <dd class="py-4 py-5 font-light mt-1 border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto font-mono">
-        {{ action.validator.toString() }}
+        <router-link class="text-rBlue font-mono" :to="`/validators/${action.validator.toString()}`">{{ action.validator.toString() }}</router-link>
         <click-to-copy :text="action.validator.toString()" />
       </dd>
     </div>

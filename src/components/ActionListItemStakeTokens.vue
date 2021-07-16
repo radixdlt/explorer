@@ -7,8 +7,8 @@
       </div>
       <div><big-amount :amount="action.amount" class="text-rBlack"/> XRD</div>
     </div>
-    <div class="flex flex-row min-w-0 text-left items-center">
-      <span>{{ $t('history.validatorLabel') }}:</span> <router-link :to="validatorURL" class="text-rBlue ml-2 w-32 truncate min-w-0 font-mono">{{ shortenedAddress(action.validator.toString()) }}</router-link>
+    <div class="flex flex-row min-w-0 text-left items-center text-sm">
+      <span>{{ $t('history.validatorLabel') }}:</span> <router-link :to="validatorURL" class="text-rBlue ml-2 w-32 min-w-0 font-mono">{{ shortenedAddress(action.validator.toString()) }}</router-link>
       <click-to-copy :text="action.validator.toString()" />
     </div>
   </div>
@@ -16,9 +16,10 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from 'vue'
-import { ExecutedStakeTokensAction } from '@radixdlt/application'
+import { ExecutedStakeTokensAction, ValidatorAddressT } from '@radixdlt/application'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount from '@/components/BigAmount.vue'
+import { formatValidatorAddressForDisplay } from '@/helpers/formatter'
 
 const ActionListItemStakeTokens = defineComponent({
   components: {
@@ -38,8 +39,8 @@ const ActionListItemStakeTokens = defineComponent({
   },
 
   methods: {
-    shortenedAddress (address: string): string {
-      return `${address.slice(0, 6)}...${address.slice(-5)}`
+    shortenedAddress (address: ValidatorAddressT): string {
+      return formatValidatorAddressForDisplay(address)
     }
   },
 

@@ -7,8 +7,8 @@
       </div>
       <div><big-amount :amount="action.amount" class="text-rBlack"/> XRD</div>
     </div>
-    <div class="flex flex-row min-w-0 text-left items-center">
-      <span>{{ $t('history.validatorLabel') }}:</span> <router-link :to="validatorURL" class="text-rBlue ml-2 w-32 truncate min-w-0 font-mono">{{ shortenedAddress(action.validator.toString()) }}</router-link>
+    <div class="flex flex-row min-w-0 text-left items-center text-sm">
+      <span>{{ $t('history.validatorLabel') }}:</span> <router-link :to="validatorURL" class="text-rBlue ml-2 w-32 min-w-0 font-mono">{{ shortenedAddress }}</router-link>
       <click-to-copy :text="action.validator.toString()" />
     </div>
   </div>
@@ -19,6 +19,7 @@ import { defineComponent, PropType } from 'vue'
 import { ExecutedUnstakeTokensAction } from '@radixdlt/application'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount from '@/components/BigAmount.vue'
+import { formatValidatorAddressForDisplay } from '@/helpers/formatter'
 
 const ActionListItemUnstakeTokens = defineComponent({
   components: {
@@ -37,15 +38,13 @@ const ActionListItemUnstakeTokens = defineComponent({
     }
   },
 
-  methods: {
-    shortenedAddress (address: string): string {
-      return `${address.slice(0, 6)}...${address.slice(-5)}`
-    }
-  },
-
   computed: {
     validatorURL (): string {
       return `/validators/${this.action.validator.toString()}`
+    },
+
+    shortenedAddress (): string {
+      return formatValidatorAddressForDisplay(this.action.validator)
     }
   }
 })
