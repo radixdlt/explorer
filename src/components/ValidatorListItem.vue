@@ -32,8 +32,8 @@
     <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center w-1/12">
       -
     </div>
-    <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack flex items-center justify-end w-3/12">
-      <router-link class="w-52 text-rBlue font-mono text-xs" :to="`/validators/${validator.address.toString()}`">{{ validatorAddress }}</router-link>
+    <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack flex items-center justify-center w-3/12">
+      <router-link class="text-rBlue font-mono text-xs" :to="`/validators/${validator.address.toString()}`">{{ validatorAddress }}</router-link>
       <click-to-copy :text="validator.address.toString()" />
     </div>
     <div class="w-1/12 h-14 whitespace-nowrap text-sm text-rBlack flex items-center justify-center bg-rOffwhite">
@@ -52,6 +52,7 @@ import { defineComponent, PropType } from 'vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import { Validator } from '@radixdlt/application'
 import BigNumber from 'bignumber.js'
+import { formatValidatorAddressForDisplay } from '@/helpers/formatter'
 
 export default defineComponent({
   components: {
@@ -75,8 +76,7 @@ export default defineComponent({
       return 'No name provided'
     },
     validatorAddress (): string {
-      const address = this.validator.address.toString()
-      return `${address.slice(0, 11)}...${address.slice(-11)}`
+      return formatValidatorAddressForDisplay(this.validator.address)
     },
     validatorURL (): string {
       return `/#/validators/${this.validator.address.toString()}`

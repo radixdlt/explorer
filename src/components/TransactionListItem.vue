@@ -49,6 +49,7 @@ import ActionListItemTransferTokens from '@/components/ActionListItemTransferTok
 import ActionListItemOther from '@/components/ActionListItemOther.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import { AccountAddressT } from '@radixdlt/account'
+import { formatTransactionAddressForDisplay } from '@/helpers/formatter'
 
 export default defineComponent({
   components: {
@@ -88,8 +89,7 @@ export default defineComponent({
     },
 
     shortenedTransactionID (): string {
-      const id = this.transaction.txID.toString()
-      return `${id.slice(0, 6)}...${id.slice(-5)}`
+      return formatTransactionAddressForDisplay(this.transaction.txID)
     },
 
     relatedActions (): ExecutedAction[] {
