@@ -9,7 +9,7 @@
   </template>
   <template v-else>
     <div class="max-w-4xl mx-auto py-8 px-5">
-      <div class="bg-rOffwhite border border-rGray rounded-md py-5 p-0 mb-5">
+      <div class="bg-rOffwhite border border-rGray rounded-md mb-5">
         <dl class="divide-y divide-gray-200">
           <div class="py-5 grid grid-cols-4 gap-4">
             <dt class="text-sm font-light text-rGrayDarker text-right">
@@ -29,6 +29,16 @@
               {{ sentAt }}
             </dd>
           </div>
+          <div v-if="messageState" class="py-5 grid grid-cols-4 gap-4">
+            <dt class="text-sm font-light text-rGrayDarker text-right">
+              {{ $t('transaction.messageLabel') }}
+            </dt>
+            <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
+              <span v-if="messageState == 'plaintext'">{{ transaction.message }}</span>
+              <span v-if="messageState == 'encrypted'" class="text-rGrayDarker italic">Encrypted message</span>
+            </dd>
+          </div>
+
           <div class="py-5 grid grid-cols-4 gap-4">
             <dt class="text-sm font-light text-rGrayDarker text-right">
               {{ $t('transaction.feeLabel') }}
@@ -39,7 +49,6 @@
           </div>
         </dl>
       </div>
-
       <div v-for="(action, i) in transaction.actions" :key="i">
         <action-expanded-list-item-transfer-tokens
           v-if="action.type === 'TokenTransfer'"
@@ -65,7 +74,7 @@
 <script lang="ts">
 import { defineComponent, Ref, onUnmounted, watch } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { SimpleExecutedTransaction, Radix, TransactionIdentifier, TransactionIdentifierT, Network } from '@radixdlt/application'
+import { SimpleExecutedTransaction, Radix, TransactionIdentifier, TransactionIdentifierT, Network, Message } from '@radixdlt/application'
 import { ReplaySubject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
 import { DateTime } from 'luxon'
@@ -153,6 +162,16 @@ export default defineComponent({
   computed: {
     sentAt (): string {
       return DateTime.fromJSDate(this.transaction.sentAt).toLocaleString(DateTime.DATETIME_SHORT)
+    },
+
+    messageState (): string | null {
+      if (!this.transaction.message) { return null }
+      if (Message.isEncrypted(this.transaction.message)) { return 'encrypted' }
+      return 'plaintext'
+    },
+
+    showMessageLock (): boolean {
+      return this.messageState === 'encrypted'
     }
   }
 })

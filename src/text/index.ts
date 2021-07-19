@@ -104,7 +104,8 @@ const messages = {
       toLabel: 'To:',
       fromLabel: 'From:',
       amountLabel: 'Amount:',
-      validatorLabel: 'Validator:'
+      validatorLabel: 'Validator:',
+      messageLabel: 'Message:'
     },
     staking: {
       currentStakesHeading: 'Current Stakes',
