@@ -1397,10 +1397,10 @@
     prelude-ts "^1.0.2"
     rxjs "7.0.0"
 
-"@radixdlt/application@2.1.6":
-  version "2.1.6"
-  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-2.1.6.tgz#7802a98dabf64e13ff6f258e1544737b6c8bb180"
-  integrity sha512-B9Q283mbm1dcWpFm6AGcWp5TEwpGaRFPS1mnUJzEcwDFb51xhSpjRKTwumuhFve/XiluCLEg/INJFIMi77Crqg==
+"@radixdlt/application@2.1.7":
+  version "2.1.7"
+  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-2.1.7.tgz#5f75f1d4e47e0ad6731047b9b6e07c9442f7f631"
+  integrity sha512-LLtHAuayUCHNUzWnpm6nx7adarG6f6Y53geP33P6GK01a2DahzlNMbXuXvoZUPnSYWcnWP9XcsfIGE+DkVwBoQ==
   dependencies:
     "@open-rpc/mock-server" "1.7.2"
     "@open-rpc/schema-utils-js" "1.14.3"
