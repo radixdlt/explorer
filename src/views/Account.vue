@@ -155,7 +155,7 @@ export default defineComponent({
           activeStakes.value = stakeRes
         },
         (e: Error) => {
-          error.value = e
+          accountError.value = e
         }
       ))
 
@@ -169,7 +169,7 @@ export default defineComponent({
           activeUnstakes.value = unstakeRes
         },
         (e: Error) => {
-          error.value = e
+          accountError.value = e
         }
       ))
 
