@@ -1,1 +1,2 @@
 export VUE_APP_API=https://stokenet.radixdlt.com
+export SHOW_TESTNET_WARNINGS=false

@@ -4,7 +4,7 @@
   </div>
 
   <div v-else class="flex flex-col max-w-5xl mx-auto py-8 px-5">
-    <div class="text-lg font-bold bg-rBlue text-white text-center mb-12 border border-rBlue rounded-md p-2 py-4 w-full">
+    <div v-if="showTestnetWarning" class="text-lg font-bold bg-rBlue text-white text-center mb-12 border border-rBlue rounded-md p-2 py-4 w-full">
        This is a betanet explorer only. Staking currently is only for test purposes and the amounts have no meaning.
     </div>
     <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
@@ -99,6 +99,7 @@ export default defineComponent({
     const bottomValidators: Ref<Array<Validator>> = ref([])
     const isLoading: Ref<boolean> = ref(true)
     const totalStaked = ref(0) as Ref<UInt256>
+    const showTestnetWarning = process.env.VUE_APP_SHOW_TESTNET_WARNINGS === 'true'
     const subs = new Subscription()
     const radix = Radix
       .create({
@@ -106,7 +107,7 @@ export default defineComponent({
       })
       .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
 
-    const stakePercentage = (validaterStake: UInt256):number => {
+    const stakePercentage = (validaterStake: UInt256, totalStaked: UInt256):number => {
       const bigVS = new BigNumber(validaterStake.toString())
       const bigTS = new BigNumber(totalStaked.toString())
       return bigVS.dividedBy(bigTS).multipliedBy(100).toNumber()
@@ -119,13 +120,13 @@ export default defineComponent({
         isLoading.value = false
         totalStaked.value = validatorsRes.validators.slice(0, 100).reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
 
-        topValidators.value = validatorsRes.validators.filter(v => stakePercentage(v.totalDelegatedStake) >= 5)
+        topValidators.value = validatorsRes.validators.filter(v => stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 5)
         middleValidators.value = validatorsRes.validators.slice(topValidators.value.length, 100)
         bottomValidators.value = validatorsRes.validators.slice(101)
       })
       .add(subs)
 
-    return { validators, isLoading, totalStaked, topValidators, middleValidators, bottomValidators }
+    return { validators, isLoading, totalStaked, topValidators, middleValidators, bottomValidators, showTestnetWarning }
   },
 
   methods: {
