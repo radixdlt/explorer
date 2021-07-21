@@ -106,7 +106,7 @@ export default defineComponent({
       })
       .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
 
-    const stakePercentage = (validaterStake: UInt256):number => {
+    const stakePercentage = (validaterStake: UInt256, totalStaked: UInt256):number => {
       const bigVS = new BigNumber(validaterStake.toString())
       const bigTS = new BigNumber(totalStaked.toString())
       return bigVS.dividedBy(bigTS).multipliedBy(100).toNumber()
@@ -119,7 +119,7 @@ export default defineComponent({
         isLoading.value = false
         totalStaked.value = validatorsRes.validators.slice(0, 100).reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
 
-        topValidators.value = validatorsRes.validators.filter(v => stakePercentage(v.totalDelegatedStake) >= 5)
+        topValidators.value = validatorsRes.validators.filter(v => stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 5)
         middleValidators.value = validatorsRes.validators.slice(topValidators.value.length, 100)
         bottomValidators.value = validatorsRes.validators.slice(101)
       })
