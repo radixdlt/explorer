@@ -12,28 +12,40 @@
         <div class="sm:rounded-lg border-b border-solid border-rGrayLight">
           <div class="min-w-full divide-y divide-rGrayLight">
             <div class="bg-rBlue flex items-center">
-              <div class="px-4 py-3 text-xs font-medium text-center text-white w-5/24 cursor-default">
-                <Tooltip textKey="validators.validatorTooltip">
+              <div class="px-4 py-3 text-xs font-medium text-center text-white w-5/24">
+                <Tooltip textKey="validators.validatorTooltip" class="cursor-default">
                   {{ $t('validators.validatorLabel') }}
                 </Tooltip>
               </div>
-              <div v-tooltip="'Here is a tooltip'" class="px-4 py-3 text-xs font-medium text-white text-center w-3/12">
-                {{ $t('validators.stakeLabel') }}
+              <div class="px-4 py-3 text-xs font-medium text-white text-center w-3/12">
+                <Tooltip textKey="validators.stakeTooltip" class="cursor-default">
+                  {{ $t('validators.stakeLabel') }}
+                </Tooltip>
               </div>
               <div class="py-3 text-xs font-medium text-white text-center w-1/24">
-                {{ $t('validators.adsLabel') }}
+                <Tooltip textKey="validators.adsTooltip" class="cursor-default">
+                  {{ $t('validators.adsLabel') }}
+                </Tooltip>
               </div>
               <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
-                {{ $t('validators.ownerStakeLabel') }}
+                <Tooltip textKey="validators.ownerStakeTooltip" class="cursor-default">
+                  {{ $t('validators.ownerStakeLabel') }}
+                </Tooltip>
               </div>
               <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
-                {{ $t('validators.recentUptimeLabel') }}
+                <Tooltip textKey="validators.recentUptimeTooltip" class="cursor-default">
+                  {{ $t('validators.recentUptimeLabel') }}
+                </Tooltip>
               </div>
               <div class="px-4 py-3 text-xs font-medium text-white text-center w-3/12">
-                {{ $t('validators.addressLabel') }}
+                <Tooltip textKey="validators.addressTooltip" class="cursor-default">
+                  {{ $t('validators.addressLabel') }}
+                </Tooltip>
               </div>
               <div class="py-3 text-xs font-medium text-white text-center w-1/12">
-                {{ $t('validators.websiteLabel') }}
+                <Tooltip textKey="validators.websiteTooltip" class="cursor-default">
+                  {{ $t('validators.websiteLabel') }}
+                </Tooltip>
               </div>
             </div>
             <validator-list-item
