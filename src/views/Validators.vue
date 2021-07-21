@@ -126,10 +126,6 @@ export default defineComponent({
       })
       .add(subs)
 
-    console.log('SHOW TN ENV', process.env.VUE_APP_SHOW_TESTNET_WARNINGS)
-    console.log('OTHER', process.env.VUE_APP_API)
-    console.log('SHOW TN WARNINGS', showTestnetWarning)
-
     return { validators, isLoading, totalStaked, topValidators, middleValidators, bottomValidators, showTestnetWarning }
   },
 
