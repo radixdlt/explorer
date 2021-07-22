@@ -12,7 +12,7 @@
         <div class="sm:rounded-lg border-b border-solid border-rGrayLight">
           <div class="min-w-full divide-y divide-rGrayLight">
             <div class="bg-rBlue flex items-center">
-              <div class="px-4 py-3 text-xs font-medium text-center text-white w-5/24">
+              <div class="px-4 py-3 text-xs font-medium text-center text-white w-3/12">
                 <Tooltip textKey="validators.validatorTooltip" class="cursor-default">
                   {{ $t('validators.validatorLabel') }}
                 </Tooltip>
@@ -22,7 +22,7 @@
                   {{ $t('validators.stakeLabel') }}
                 </Tooltip>
               </div>
-              <div class="py-3 text-xs font-medium text-white text-center w-1/24">
+              <div class="py-3 text-xs font-medium text-white text-center w-1/12">
                 <Tooltip textKey="validators.adsTooltip" class="cursor-default">
                   {{ $t('validators.adsLabel') }}
                 </Tooltip>
@@ -30,6 +30,11 @@
               <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
                 <Tooltip textKey="validators.ownerStakeTooltip" class="cursor-default">
                   {{ $t('validators.ownerStakeLabel') }}
+                </Tooltip>
+              </div>
+              <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
+                <Tooltip textKey="validators.feePercentTooltip" class="cursor-default">
+                  {{ $t('validators.feePercentLabel') }}
                 </Tooltip>
               </div>
               <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
