@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@nopr3d/vue-next-rx": "^1.0.6",
-    "@radixdlt/application": "2.1.8",
+    "@radixdlt/application": "2.1.14",
     "@tailwindcss/forms": "^0.3.2",
     "@tailwindcss/postcss7-compat": "^2.0.2",
     "@types/luxon": "^1.26.4",
