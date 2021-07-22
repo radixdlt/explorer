@@ -15,7 +15,7 @@
       <span class="text-rBlack ml-2"> {{ displayAmount(validator.totalDelegatedStake) }} </span>
       <span v-if="percentStaked" class="text-rGrayDark ml-1"> ({{ percentStaked }}%) </span>
     </div>
-    <div class="py-4 h-14 whitespace-nowrap text-sm text-rBlack text-right w-1/12 flex items-center justify-center">
+    <div class="ml-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-right w-1/12 flex items-center justify-center">
       <Tooltip v-if="validator.isExternalStakeAccepted && validator.registered" textKey="validator.greenTooltip" class="cursor-default">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="7" cy="7" r="6.5" transform="rotate(90 7 7)" fill="#00C389" stroke="#00C389"/>
