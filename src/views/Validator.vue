@@ -42,7 +42,7 @@
             {{ $t('validator.delegatedStakeLabel') }}
           </dt>
           <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
-            {{ displayAmount }}
+            {{ displayAmount(validator.totalDelegatedStake) }}
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -60,24 +60,33 @@
           <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.ownerDelegationLabel') }}
           </dt>
-          <dd class="font-light italic text-sm text-rGrayDark mt-0 col-span-3">
-            Coming Soon
+          <dd class="text-sm text-rGrayDarker mt-0 col-span-3">
+            {{ displayAmount(validator.ownerDelegation) }}
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
           <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.ownerAddressLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rGrayDark italic mt-0 col-span-3 flex">
-            Coming Soon
+          <dd class="text-sm text-rGrayDarker mt-0 col-span-3 flex">
+           {{ validator.ownerAddress.toString() }}
+           <click-to-copy :text="validator.ownerAddress.toString()" class="text-rGrayDark flex-row-reverse justify-end ml-1"/>
+          </dd>
+        </div>
+        <div class="py-5 grid grid-cols-4 gap-4">
+          <dt class="text-sm font-light text-rGrayDarker text-right">
+            {{ $t('validators.feePercentLabel') }}
+          </dt>
+          <dd class="text-sm text-rGrayDarker mt-0 col-span-3 flex">
+            {{ validator.validatorFee }}%
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
           <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validators.recentUptimeLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rGrayDarker italic mt-0 col-span-3 flex">
-            Coming Soon
+          <dd class="text-sm text-rGrayDarker mt-0 col-span-3 flex">
+             {{ validator.uptimePercentage }}%
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -85,9 +94,13 @@
             {{ $t('validator.acceptsStakeLabel') }}
           </dt>
           <dd class="font-light text-sm text-rBlack mt-0 col-span-3 -mt-1">
-            <svg v-if="validator.isExternalStakeAccepted" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg v-if="validator.isExternalStakeAccepted && validator.registered" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="16" cy="16" r="15.5" transform="rotate(90 16 16)" fill="#00C389" stroke="#00C389"/>
               <path d="M13.7157 23.801L8 18.085L9.6968 16.3881L13.5813 20.2721L22.7352 9.60025L24.557 11.1628L13.7157 23.801Z" fill="white"/>
+            </svg>
+            <svg v-else-if="validator.regisered && !validator.isExternalStakeAccepted" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="16" r="15.5" transform="rotate(90 16 16)" fill="#F9D100"/>
+              <path d="M3 7H11" stroke="white" stroke-width="1.5"/>
             </svg>
             <svg v-else width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="16" cy="16" r="15.5" transform="rotate(90 16 16)" fill="#EF4136" stroke="#EF4136"/>
@@ -103,7 +116,7 @@
 
 <script lang="ts">
 import { defineComponent, watch, onUnmounted } from 'vue'
-import { Network, Radix, Validator, ValidatorAddress, ValidatorAddressT, Validators } from '@radixdlt/application'
+import { Network, Radix, Validator, ValidatorAddress, ValidatorAddressT, Validators, AmountT } from '@radixdlt/application'
 import { ref, Ref } from '@nopr3d/vue-next-rx'
 import { ReplaySubject, Subscription } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
@@ -215,23 +228,6 @@ export default defineComponent({
       }
       return ''
     },
-    displayAmount (): string {
-      if (this.validator) {
-        const bigNumber = new BigNumber(this.validator.totalDelegatedStake.toString())
-        const shiftedAmount = bigNumber.shiftedBy(-18) // Atto
-        const bigOne = new BigNumber(1)
-        const bigZero = new BigNumber(0)
-        if (shiftedAmount.isGreaterThan(bigOne)) {
-          return shiftedAmount.toFormat(0)
-        } else if (shiftedAmount.isGreaterThan(bigZero)) {
-          return '< 1'
-        } else {
-          return '0'
-        }
-      } else {
-        return '0'
-      }
-    },
     showStakePercentage (): boolean {
       if (this.validators && this.validator) {
         const maybeVal = this.validators.find(v => v.address.toString() === this.validator.address.toString())
@@ -244,6 +240,22 @@ export default defineComponent({
         const bigVS = new BigNumber(this.validator.totalDelegatedStake.toString())
         const bigTS = new BigNumber(this.totalStaked.toString())
         return bigVS.dividedBy(bigTS).multipliedBy(100).toFixed(2)
+      } else {
+        return '0'
+      }
+    }
+  },
+
+  methods: {
+    displayAmount (amount: AmountT): string {
+      const bigNumber = new BigNumber(amount.toString())
+      const shiftedAmount = bigNumber.shiftedBy(-18) // Atto
+      const bigOne = new BigNumber(1)
+      const bigZero = new BigNumber(0)
+      if (shiftedAmount.isGreaterThan(bigOne)) {
+        return shiftedAmount.toFormat(0)
+      } else if (shiftedAmount.isGreaterThan(bigZero)) {
+        return '< 1'
       } else {
         return '0'
       }

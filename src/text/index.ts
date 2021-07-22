@@ -147,7 +147,16 @@ const messages = {
       recentUptimeLabel: 'Recent Uptime',
       addressLabel: 'Address',
       websiteLabel: 'Website',
-      adsLabel: 'ADS'
+      adsLabel: 'ADS',
+      feePercentLabel: 'Fee %',
+      validatorTooltip: 'Name specified by the validator node-runner',
+      stakeTooltip: 'The total XRD token stake (and % of top-100 stake) delegated to the validator, effective next epoch',
+      adsTooltip: '"Accepts delegated stake" - a checkmark indicates that anyone may delegate stake to the validator',
+      ownerStakeTooltip: 'The amount of XRD tokens staked from a single specific account controlled by the validator node-runner',
+      recentUptimeTooltip: 'The % of consensus "proposals" successfully made by the validator over the past two weeks',
+      addressTooltip: 'The validator ID address used if you wish to delegate stake to this validator',
+      websiteTooltip: 'An unverified URL provided by the validator node-runner intended to provide information about their node',
+      feePercentTooltip: 'A percentage taken by the validator from the total XRD emissions otherwise due to the validator node’s stakers'
     },
     validator: {
       validatorAddressLabel: 'Validator Address',
@@ -157,7 +166,10 @@ const messages = {
       validatorUrlLabel: 'Validator Info URL',
       ownerAddressLabel: 'Owner Address',
       noNameProvided: 'No name provided',
-      acceptsStakeLabel: 'Accepts Delegated Stake'
+      acceptsStakeLabel: 'Accepts Delegated Stake',
+      greenTooltip: 'Accepting Stake',
+      yellowTooltip: 'Not Accepting Stake',
+      redTooltip: 'Unregistered'
     }
   }
 }

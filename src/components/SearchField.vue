@@ -71,15 +71,18 @@ export default defineComponent({
       const term = this.term.trim()
       if (safelyUnwrapAddress(term)) {
         this.$router.push({ path: `/accounts/${term}` })
+        this.term = ''
         return
       } else if (safelyUnwrapValidator(term)) {
         this.$router.push({ path: `/validators/${term}` })
+        this.term = ''
         return
       }
       try {
         const identifier = TransactionIdentifier.create(term)
         if (identifier.isOk()) {
           this.$router.push({ path: `/transactions/${term}` })
+          this.term = ''
           return
         }
       } catch {

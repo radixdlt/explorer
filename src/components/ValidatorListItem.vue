@@ -1,8 +1,8 @@
 <template>
   <div class="bg-white divide-y divide-gray-200 flex items-center border-l border-r border-solid border-rGrayLightest">
-    <router-link class="px-4 py-4 h-14 whitespace-nowrap bg-rGrayLight border-l border-r border-solid border-rGrayLight w-5/24" :to="`/validators/${validator.address.toString()}`">
-      <div v-if="this.validator.name" class="text-sm font-medium text-rBlue truncate">{{ validatorName }}</div>
-      <div v-else class="text-sm text-rBlue italic truncate">{{ validatorName }}</div>
+    <router-link class="px-4 py-4 h-14 whitespace-nowrap bg-rGrayLight border-l border-r border-solid border-rGrayLight w-3/12" :to="`/validators/${validator.address.toString()}`">
+      <div v-if="this.validator.name" class="text-sm font-medium text-rBlue w-40 truncate">{{ validatorName }}</div>
+      <div v-else class="text-sm text-rBlue italic w-40 truncate">{{ validatorName }}</div>
     </router-link>
     <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-right w-3/12 flex items-center">
       <svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -12,25 +12,38 @@
       <span class="text-rGrayDark ml-1">
         Stake
       </span>
-      <span class="text-rBlack ml-2"> {{ displayAmount }} </span>
+      <span class="text-rBlack ml-2"> {{ displayAmount(validator.totalDelegatedStake) }} </span>
       <span v-if="percentStaked" class="text-rGrayDark ml-1"> ({{ percentStaked }}%) </span>
     </div>
-    <div class="py-4 h-14 whitespace-nowrap text-sm text-rBlack text-right w-1/24 flex items-center justify-center">
-      <svg v-if="validator.isExternalStakeAccepted" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="7" cy="7" r="6.5" transform="rotate(90 7 7)" fill="#00C389" stroke="#00C389"/>
-        <path d="M6.00061 10.4128L3.5 7.9121L4.24235 7.16968L5.94181 8.86893L9.94665 4.2L10.7437 4.88362L6.00061 10.4128Z" fill="white"/>
-      </svg>
-      <svg v-else width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="7" cy="7" r="6.5" transform="rotate(90 7 7)" fill="#EF4136" stroke="#EF4136"/>
-        <rect x="4" y="5" width="1" height="7" transform="rotate(-45 4 5)" fill="white"/>
-        <rect x="8.94971" y="4.29289" width="1" height="7" transform="rotate(45 8.94971 4.29289)" fill="white"/>
-      </svg>
+    <div class="ml-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-right w-1/12 flex items-center justify-center">
+      <Tooltip v-if="validator.isExternalStakeAccepted && validator.registered" textKey="validator.greenTooltip" class="cursor-default">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7" cy="7" r="6.5" transform="rotate(90 7 7)" fill="#00C389" stroke="#00C389"/>
+          <path d="M6.00061 10.4128L3.5 7.9121L4.24235 7.16968L5.94181 8.86893L9.94665 4.2L10.7437 4.88362L6.00061 10.4128Z" fill="white"/>
+        </svg>
+      </Tooltip>
+      <Tooltip v-else-if="validator.regisered && !validator.isExternalStakeAccepted" textKey="validator.yellowTooltip" class="cursor-default">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7" cy="7" r="7" transform="rotate(90 7 7)" fill="#F9D100"/>
+          <path d="M3 7H11" stroke="white" stroke-width="1.5"/>
+        </svg>
+      </Tooltip>
+      <Tooltip v-else textKey="validator.redTooltip" class="cursor-default">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7" cy="7" r="6.5" transform="rotate(90 7 7)" fill="#EF4136" stroke="#EF4136"/>
+          <rect x="4" y="5" width="1" height="7" transform="rotate(-45 4 5)" fill="white"/>
+          <rect x="8.94971" y="4.29289" width="1" height="7" transform="rotate(45 8.94971 4.29289)" fill="white"/>
+        </svg>
+      </Tooltip>
+    </div>
+    <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center w-1/12 justify-center">
+      {{ displayAmount(validator.ownerDelegation) }}
     </div>
     <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center w-1/12">
-      -
+      {{ validator.validatorFee }}%
     </div>
     <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center w-1/12">
-      -
+      {{ validator.uptimePercentage }}%
     </div>
     <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack flex items-center justify-center w-3/12">
       <router-link class="text-rBlue font-mono text-xs" :to="`/validators/${validator.address.toString()}`">{{ validatorAddress }}</router-link>
@@ -50,13 +63,15 @@
 <script lang="ts">
 import { defineComponent, PropType } from 'vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
-import { Validator } from '@radixdlt/application'
+import { Validator, AmountT } from '@radixdlt/application'
 import BigNumber from 'bignumber.js'
 import { formatValidatorAddressForDisplay } from '@/helpers/formatter'
+import Tooltip from '@/components/Tooltip.vue'
 
 export default defineComponent({
   components: {
-    ClickToCopy
+    ClickToCopy,
+    Tooltip
   },
 
   props: {
@@ -80,9 +95,12 @@ export default defineComponent({
     },
     validatorURL (): string {
       return `/#/validators/${this.validator.address.toString()}`
-    },
-    displayAmount (): string {
-      const bigNumber = new BigNumber(this.validator.totalDelegatedStake.toString())
+    }
+  },
+
+  methods: {
+    displayAmount (amount: AmountT): string {
+      const bigNumber = new BigNumber(amount.toString())
       const shiftedAmount = bigNumber.shiftedBy(-18) // Atto
       const bigOne = new BigNumber(1)
       const bigZero = new BigNumber(0)
