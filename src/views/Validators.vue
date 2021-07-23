@@ -136,9 +136,9 @@ export default defineComponent({
     const subs = new Subscription()
     const radix = Radix
       .create({
-        network: Network.STOKENET
+        network: Network.MAINNET
       })
-      .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
+      .connect(process.env.VUE_APP_API || 'https://mainnet.radixdlt.com')
 
     const stakePercentage = (validaterStake: UInt256, totalStaked: UInt256):number => {
       const bigVS = new BigNumber(validaterStake.toString())

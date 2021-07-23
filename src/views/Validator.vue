@@ -168,9 +168,9 @@ export default defineComponent({
 
     const radix = Radix
       .create({
-        network: Network.STOKENET
+        network: Network.MAINNET
       })
-      .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
+      .connect(process.env.VUE_APP_API || 'https://mainnet.radixdlt.com')
 
     const initialId = ValidatorAddress.fromUnsafe(props.validatorId)
     if (initialId.isOk()) {
