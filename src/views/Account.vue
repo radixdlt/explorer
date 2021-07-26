@@ -219,10 +219,11 @@ export default defineComponent({
         (transactionHistoryRes) => {
           transactionHistory.value = transactionHistoryRes
           transactionHistoryIsValid.value = true
-          if (transactionHistoryRes.cursor && transactionHistoryRes.transactions.length === PAGE_SIZE)
+          if (transactionHistoryRes.cursor && transactionHistoryRes.transactions.length === PAGE_SIZE) {
             canGoNext.value = true
-          else
+          } else {
             canGoNext.value = false
+          }
         },
         (e: Error) => {
           transactionError.value = e
