@@ -95,7 +95,9 @@ const messages = {
       toLabel: 'To',
       fromLabel: 'From',
       stakeAction: 'Stake',
-      otherAction: 'Other'
+      otherAction: 'Other',
+      previous: 'Previous',
+      next: 'Next'
     },
     transaction: {
       transactionIdLabel: 'Transaction ID:',

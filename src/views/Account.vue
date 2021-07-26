@@ -60,8 +60,13 @@
       <div class="max-w-4xl mx-auto px-5 mb-10">
         <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
         <paginated-transactions
-        :transactions="transactionHistory.transactions"
-        :activeAddress="address"/>
+          :transactions="transactionHistory.transactions"
+          :activeAddress="address"
+          :canGoBack="cursorStack.length > 0"
+          :canGoNext="canGoNext"
+          @next="handleNextPage"
+          @previous="handlePreviousPage"
+        />
       </div>
     </template>
     <template v-else>
@@ -75,8 +80,8 @@
 <script lang="ts">
 import { defineComponent, Ref, watch, onUnmounted } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { Radix, Token, SimpleTokenBalances, SimpleTokenBalance, StakePositions, StakePosition, UnstakePositions } from '@radixdlt/application'
-import { ReplaySubject, Subscription } from 'rxjs'
+import { Radix, Token, SimpleTokenBalances, SimpleTokenBalance, StakePositions, StakePosition, UnstakePositions, TransactionHistoryOfKnownAddressRequestInput } from '@radixdlt/application'
+import { combineLatest, interval, ReplaySubject, Subject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
 import { AccountAddress, AccountAddressT } from '@radixdlt/account'
 import { Amount, AmountT, Network } from '@radixdlt/primitives'
@@ -87,6 +92,8 @@ import TokenSymbol from '@/components/TokenSymbol.vue'
 import { mergeMap } from 'rxjs/operators'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import { add, sumAmounts } from '@/helpers/arithmetic'
+
+const PAGE_SIZE = 50
 
 export default defineComponent({
   components: {
@@ -117,6 +124,9 @@ export default defineComponent({
     const nativeToken = ref(null)
     const accountError: Ref<Error | null> = ref(null)
     const transactionError: Ref<Error | null> = ref(null)
+    const canGoNext: Ref<boolean> = ref(false)
+    const cursorStack = ref([])
+    const historyPagination = new Subject<TransactionHistoryOfKnownAddressRequestInput>()
 
     const radix = Radix
       .create({
@@ -188,18 +198,31 @@ export default defineComponent({
         }
       ))
 
+    // Fetch history when user navigates to next page and every 5 seconds
+    const fetchTXHistoryTrigger = combineLatest<[TransactionHistoryOfKnownAddressRequestInput, AccountAddressT, number]>([
+      historyPagination.asObservable(),
+      account,
+      interval(5 * 1_000)
+    ])
+
     // Get transaction history for account
-    subs.add(account
-      .pipe(mergeMap((account: AccountAddressT) =>
-        radix.ledger.transactionHistory({
-          address: account,
-          size: 50
+    subs.add(fetchTXHistoryTrigger
+      .pipe(
+        mergeMap(([params, account]: [TransactionHistoryOfKnownAddressRequestInput, AccountAddressT, number]) => {
+          return radix.ledger.transactionHistory({
+            ...params,
+            address: account
+          })
         })
-      ))
+      )
       .subscribe(
         (transactionHistoryRes) => {
           transactionHistory.value = transactionHistoryRes
           transactionHistoryIsValid.value = true
+          if (transactionHistoryRes.cursor && transactionHistoryRes.transactions.length === PAGE_SIZE)
+            canGoNext.value = true
+          else
+            canGoNext.value = false
         },
         (e: Error) => {
           transactionError.value = e
@@ -207,7 +230,27 @@ export default defineComponent({
         }
       ))
 
+    const handleNextPage = () => {
+      transactionHistoryIsValid.value = false
+      cursorStack.value.push(transactionHistory.value.cursor)
+      historyPagination.next({
+        size: PAGE_SIZE,
+        cursor: cursorStack.value[cursorStack.value.length - 1]
+      })
+    }
+
+    const handlePreviousPage = () => {
+      transactionHistoryIsValid.value = false
+      cursorStack.value.pop()
+      historyPagination.next({
+        size: PAGE_SIZE,
+        cursor: cursorStack.value.length > 0 ? cursorStack.value[cursorStack.value.length - 1] : ''
+      })
+    }
+
     subs.add(radix.ledger.nativeToken().subscribe((nativeTokenRes: Token) => { nativeToken.value = nativeTokenRes }))
+
+    historyPagination.next({ size: PAGE_SIZE })
 
     onUnmounted(() => subs.unsubscribe())
 
@@ -217,11 +260,15 @@ export default defineComponent({
       activeUnstakes,
       tokenBalances,
       transactionHistory,
+      canGoNext,
       tokenBalanceIsValid,
       transactionHistoryIsValid,
       nativeToken,
       transactionError,
-      accountError
+      accountError,
+      handleNextPage,
+      handlePreviousPage,
+      cursorStack
     }
   },
 
