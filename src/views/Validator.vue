@@ -94,19 +94,28 @@
             {{ $t('validator.acceptsStakeLabel') }}
           </dt>
           <dd class="font-light text-sm text-rBlack mt-0 col-span-3 -mt-1">
-            <svg v-if="validator.isExternalStakeAccepted && validator.registered" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="16" cy="16" r="15.5" transform="rotate(90 16 16)" fill="#00C389" stroke="#00C389"/>
-              <path d="M13.7157 23.801L8 18.085L9.6968 16.3881L13.5813 20.2721L22.7352 9.60025L24.557 11.1628L13.7157 23.801Z" fill="white"/>
-            </svg>
-            <svg v-else-if="validator.regisered && !validator.isExternalStakeAccepted" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="16" cy="16" r="15.5" transform="rotate(90 16 16)" fill="#F9D100"/>
-              <path d="M3 7H11" stroke="white" stroke-width="1.5"/>
-            </svg>
-            <svg v-else width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="16" cy="16" r="15.5" transform="rotate(90 16 16)" fill="#EF4136" stroke="#EF4136"/>
-              <rect x="9.14307" y="11.4286" width="2.28571" height="16" transform="rotate(-45 9.14307 11.4286)" fill="white"/>
-              <rect x="20.457" y="9.81244" width="2.28571" height="16" transform="rotate(45 20.457 9.81244)" fill="white"/>
-            </svg>
+            <div v-if="validator.isExternalStakeAccepted && validator.registered" class="flex items-center">
+              <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 flex-grow-0  ">
+                <circle cx="7" cy="7" r="6.5" transform="rotate(90 7 7)" fill="#00C389" stroke="#00C389"/>
+                <path d="M6.00061 10.4128L3.5 7.91205L4.24235 7.16963L5.94181 8.86888L9.94665 4.19995L10.7437 4.88357L6.00061 10.4128Z" fill="white"/>
+              </svg>
+              <p class="ml-4">{{ $t('validator.greenTooltip') }}</p>
+            </div>
+            <div v-else-if="validator.registered && !validator.isExternalStakeAccepted" class="flex items-center">
+              <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 flex-grow-0">
+                <circle cx="7" cy="7" r="7" transform="rotate(90 7 7)" fill="#F9D100"/>
+                <path d="M3 7H11" stroke="white" stroke-width="1.5"/>
+              </svg>
+              <p class="ml-4">{{ $t('validator.yellowTooltip') }}</p>
+            </div>
+            <div v-else class="flex items-center">
+              <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 flex-grow-0">
+                <circle cx="7" cy="7" r="6.5" transform="rotate(90 7 7)" fill="#EF4136" stroke="#EF4136"/>
+                <rect x="4" y="5" width="1" height="7" transform="rotate(-45 4 5)" fill="white"/>
+                <rect x="8.94977" y="4.29285" width="1" height="7" transform="rotate(45 8.94977 4.29285)" fill="white"/>
+              </svg>
+              <p class="ml-4">{{ $t('validator.redTooltip') }}</p>
+            </div>
           </dd>
         </div>
       </dl>
