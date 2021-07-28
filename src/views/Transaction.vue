@@ -113,7 +113,7 @@ export default defineComponent({
     const router = useRouter()
     const radix = Radix
       .create({
-        network: Network.STOKENET
+        network: Network.MAINNET
       })
       .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
 
