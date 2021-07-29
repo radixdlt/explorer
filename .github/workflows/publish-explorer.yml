@@ -52,4 +52,8 @@ jobs:
           export AWS_DEFAULT_REGION=eu-west-1
           set_AWS_params ${{github.event.inputs.network_name}}
           aws s3 sync  ./dist s3://${BUCKET_NAME}/ --delete
+          curl -X POST "https://api.cloudflare.com/client/v4/zones/{{secrets.CLOUDFLARE_RADIXDLTCOM_ZONE_ID}}/purge_cache" \
+            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_TOKEN_CACHE_PURGER }}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}'
       if: ${{ github.event_name == 'workflow_dispatch' }}
