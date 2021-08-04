@@ -47,11 +47,11 @@ const formattBigNumber = (x: BigNumber) => {
   return x.toFormat()
 }
 
-export const asBigNumber = (amount: AmountT): string => {
+export const asBigNumber = (amount: AmountT, format = true): string => {
   const bigNumber = new BigNumber(amount.toString())
   const shiftedAmount = bigNumber.shiftedBy(-18) // Atto
 
-  return formattBigNumber(shiftedAmount)
+  return format ? formattBigNumber(shiftedAmount) : shiftedAmount.toString()
 }
 
 const BigAmount = defineComponent({
@@ -59,12 +59,17 @@ const BigAmount = defineComponent({
     amount: {
       type: Object as PropType<AmountT>,
       required: true
+    },
+    format: {
+      type: Boolean,
+      required: false,
+      default: true
     }
   },
 
   computed: {
     asBigNumber (): string {
-      return asBigNumber(this.amount)
+      return asBigNumber(this.amount, this.format)
     }
   }
 })

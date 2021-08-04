@@ -31,7 +31,7 @@
         {{ $t('transaction.amountLabel') }}
       </dt>
       <dd class="py-5  font-light text-sm text-rBlack mt-0 col-span-3 flex flex-row items-center overflow-x-auto">
-        <big-amount :amount="action.amount" class="text-2xl mr-4 font-thin" />
+        <big-amount :amount="action.amount" :format="false" class="text-2xl mr-4 font-thin" />
         <token-symbol>{{ action.rri.name }}</token-symbol>
       </dd>
     </div>
