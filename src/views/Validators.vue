@@ -143,7 +143,7 @@ export default defineComponent({
 
         topValidators.value = validatorsRes.validators.filter(v => stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 5)
         middleValidators.value = validatorsRes.validators.slice(topValidators.value.length, 100)
-        bottomValidators.value = validatorsRes.validators.slice(101)
+        bottomValidators.value = validatorsRes.validators.slice(100)
       })
       .add(subs)
 
