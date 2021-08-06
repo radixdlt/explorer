@@ -49,7 +49,22 @@ jobs:
 
           }
 
+          cache_purge(){
+            # $1 network name
+            prod_envs=("stokenet","mainnet")
+
+            # check if the network is in prod envs
+            if printf '%s\n' "${prod_envs[@]}" | grep -q $1; then
+              curl -X POST "https://api.cloudflare.com/client/v4/zones/{{secrets.CLOUDFLARE_RADIXDLTCOM_ZONE_ID}}/purge_cache" \
+                -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_TOKEN_CACHE_PURGER }}" \
+                -H "Content-Type: application/json" \
+                --data '{"purge_everything":true}'        
+            fi
+          }
+
           export AWS_DEFAULT_REGION=eu-west-1
           set_AWS_params ${{github.event.inputs.network_name}}
           aws s3 sync  ./dist s3://${BUCKET_NAME}/ --delete
+          cache_purge ${{github.event.inputs.network_name}}
+
       if: ${{ github.event_name == 'workflow_dispatch' }}
