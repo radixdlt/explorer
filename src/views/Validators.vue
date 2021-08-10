@@ -58,11 +58,21 @@
               :key="i"
               :validator="validator"
               :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
-              class="bg-white divide-y divide-gray-200"
+              class="bg-white divide-y divide-gray-200 opacity-30"
             />
-            <div v-if="topValidators.length > 0" class="bg-rBlue text-white text-center h-18 divide-y divide-gray-200 flex items-center justify-center border-l border-r border-solid border-rGrayLightest">
-              <div class='w-2/3 py-4'>
-                The above validators already have a high amount of stake.<span class="font-bold"> It is strongly recommended to stake to validators below this line.</span> Click <a href="https://learn.radixdlt.com/article/how-should-i-choose-validators-to-stake-to" class="underline"> here </a> for more information on responsible staking.
+            <div v-if="topValidators.length > 0" class="h-18 flex items-stretch justify-center">
+              <div class="w-5/24 bg-rGreenMuted border-b-4 border-solid border-rGreen font-bold text-white flex items-center justify-center">
+                <IconArrow class="transform rotate-180" />
+                <span class="px-2">Stake</span>
+                <IconArrow class="transform rotate-180" />
+              </div>
+              <div class='w-2/3 py-4 bg-rBlack text-white text-center h-18 divide-y text-sm'>
+                The above validators already have a high amount of stake.<span class="font-bold"> It is strongly recommended to stake to validators below this line.</span> Click <a href="https://learn.radixdlt.com/article/how-should-i-choose-validators-to-stake-to" class="border-none underline"> here</a> for more information on responsible staking.
+              </div>
+              <div class="w-5/24 bg-rRedMuted border-b-4 border-solid border-rRed font-bold text-white flex items-center justify-center">
+                <IconArrow />
+                <span class="px-2">Do Not Stake</span>
+                <IconArrow />
               </div>
             </div>
 
@@ -100,6 +110,7 @@ import ValidatorListItem from '@/components/ValidatorListItem.vue'
 import { UInt256, U256 } from '@radixdlt/uint256'
 import BigNumber from 'bignumber.js'
 import Tooltip from '@/components/Tooltip.vue'
+import IconArrow from '@/components/IconArrow.vue'
 
 BigNumber.set({
   ROUNDING_MODE: BigNumber.ROUND_FLOOR,
@@ -108,6 +119,7 @@ BigNumber.set({
 
 export default defineComponent({
   components: {
+    IconArrow,
     LoadingIcon,
     ValidatorListItem,
     Tooltip
