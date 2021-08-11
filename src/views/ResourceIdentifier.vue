@@ -9,11 +9,14 @@
   </template>
   <template v-else>
     <div class="max-w-4xl mx-auto py-8 px-5">
-      <div class="flex flex-row mb-4 items-center text-sm font-normal
-      text-rGrayDark">
-        <div class="text-2xl mr-4 text-rBlack">{{ resourceIdentifier.name }}</div>
-        <token-symbol>{{ resourceIdentifier.symbol}}</token-symbol>
-      </div>
+      <h1 class="my-10 flex justify-between">
+        <span class="font-medium truncate font-mono">{{ resourceIdentifier.rri.toString() }}</span>
+        <div class="flex text-rGrayDark text-xs items-center">
+          <click-to-copy :text="resourceIdentifier.rri.toString()">
+            <span>{{ $t('wallet.copyAddress') }}</span>
+          </click-to-copy>
+        </div>
+      </h1>
       <div class="bg-rOffwhite border border-rGray rounded-md mb-5">
         <dl class="divide-y divide-gray-200">
 
@@ -29,22 +32,27 @@
           </div>
 
           <div class="py-5 grid grid-cols-4 gap-4">
-            <dt class="text-sm font-light text-rGrayDarker flex flex-row
-            items-center justify-end">
-              {{ $t('resourceIdentifier.supply') }}
+            <dt class="text-sm font-light text-rGrayDarker text-right">
+              {{ $t('resourceIdentifier.name') }}
             </dt>
-            <dd class="font-light text-sm text-rBlack mt-0 col-span-3 flex
-            flex-row items-center">
-              <big-amount :amount="resourceIdentifier.currentSupply"
-              class="text-2xl mr-4 font-thin" />
-              <token-symbol>{{ resourceIdentifier.symbol}}</token-symbol>
+            <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto">
+              {{ resourceIdentifier.name }}
             </dd>
           </div>
 
           <div class="py-5 grid grid-cols-4 gap-4">
             <dt class="text-sm font-light text-rGrayDarker text-right">
+              {{ $t('resourceIdentifier.description') }}
+            </dt>
+            <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto">
+              {{ resourceIdentifier.description }}
+            </dd>
+          </div>
+          <div class="py-5 grid grid-cols-4 gap-4">
+            <dt class="text-sm font-light text-rGrayDarker text-right">
               {{ $t('resourceIdentifier.url') }}
             </dt>
+
             <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto">
               <a v-if="resourceIdentifier.tokenInfoURL"
               :href="resourceIdentifier.tokenInfoURL" target="__blank"
@@ -62,11 +70,15 @@
           </div>
 
           <div class="py-5 grid grid-cols-4 gap-4">
-            <dt class="text-sm font-light text-rGrayDarker text-right">
-              {{ $t('resourceIdentifier.description') }}
+            <dt class="text-sm font-light text-rGrayDarker flex flex-row
+            items-center justify-end">
+              {{ $t('resourceIdentifier.supply') }}
             </dt>
-            <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto">
-              {{ resourceIdentifier.description }}
+            <dd class="font-light text-sm text-rBlack mt-0 col-span-3 flex
+            flex-row items-center">
+              <big-amount :amount="resourceIdentifier.currentSupply"
+              class="text-2xl mr-4 font-thin" />
+              <token-symbol>{{ resourceIdentifier.symbol}}</token-symbol>
             </dd>
           </div>
 
@@ -105,6 +117,7 @@ import { ReplaySubject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
 import BigAmount from '@/components/BigAmount.vue'
 import TokenSymbol from '@/components/TokenSymbol.vue'
+import ClickToCopy from '@/components/ClickToCopy.vue'
 import { ref } from '@nopr3d/vue-next-rx'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import { mergeMap } from 'rxjs/operators'
@@ -113,6 +126,7 @@ export default defineComponent({
   components: {
     LoadingIcon,
     BigAmount,
+    ClickToCopy,
     TokenSymbol
   },
 
