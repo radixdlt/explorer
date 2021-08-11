@@ -179,7 +179,8 @@ const messages = {
       url: 'URL',
       creatorAddress: 'Creator Address',
       description: 'Description',
-      mutable: 'Mutable'
+      mutable: 'Mutable Supply',
+      name: 'Name'
     }
   }
 }
