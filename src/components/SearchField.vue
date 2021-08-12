@@ -44,7 +44,7 @@
           border-rGray
           rounded-md
         "
-        placeholder="Search by Address, Transaction ID, or Validator ID"
+        placeholder="Search by Address, RRI, Transaction ID, or Validator ID"
         v-model="term"
       />
     </form>
@@ -57,7 +57,7 @@ import {
   safelyUnwrapAddress,
   safelyUnwrapValidator
 } from '@/helpers/validateRadixTypes'
-import { TransactionIdentifier } from '@radixdlt/application'
+import { ResourceIdentifier, TransactionIdentifier } from '@radixdlt/application'
 
 export default defineComponent({
   data () {
@@ -75,6 +75,10 @@ export default defineComponent({
         return
       } else if (safelyUnwrapValidator(term)) {
         this.$router.push({ path: `/validators/${term}` })
+        this.term = ''
+        return
+      } else if (ResourceIdentifier.fromUnsafe(term)) {
+        this.$router.push({ path: `/tokens/${term}` })
         this.term = ''
         return
       }
