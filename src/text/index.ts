@@ -162,6 +162,7 @@ const messages = {
     },
     validator: {
       validatorAddressLabel: 'Validator Address',
+      validatorNameLabel: 'Validator Name',
       delegatedStakeLabel: 'Delegated Stake',
       stakePercentLabel: 'Stake Percent',
       ownerDelegationLabel: 'Owner Delegation',
