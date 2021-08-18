@@ -69,7 +69,7 @@
             {{ $t('validator.ownerAddressLabel') }}
           </dt>
           <dd class="text-sm text-rGrayDarker mt-0 col-span-3 flex">
-           {{ validator.ownerAddress.toString() }}
+           <router-link class="text-rBlue font-mono" :to="`/accounts/${validator.ownerAddress.toString()}`">{{ validator.ownerAddress.toString() }}</router-link>
            <click-to-copy :text="validator.ownerAddress.toString()" class="text-rGrayDark flex-row-reverse justify-end ml-1"/>
           </dd>
         </div>
