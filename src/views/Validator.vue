@@ -8,8 +8,15 @@
 
   <div v-else class="flex flex-col max-w-5xl mx-auto py-8 px-5">
     <div class="lg:flex pb-8">
-      <div v-if="validator.name" class="text-left text-xl lg:w-1/2">
-        {{ validatorName }}
+      <div v-if="validator.address" class="text-left lg:w-1/2 xl:w-full">
+        <h1 class=" flex justify-between">
+          <span class="font-medium font-mono truncate">{{ validator.address.toString() }}</span>
+          <div class="flex text-rGrayDark text-xs items-center">
+            <click-to-copy :text="validator.address.toString()">
+              <span>{{ $t('wallet.copyAddress') }}</span>
+            </click-to-copy>
+          </div>
+        </h1>
       </div>
       <div v-else class="text-left text-xl lg:w-1/2">
         {{ $t('validator.noNameProvided') }}
@@ -30,11 +37,15 @@
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
           <dt class="text-sm font-light text-rGrayDarker text-right">
-            {{ $t('validator.validatorAddressLabel') }}
+            {{ $t('validator.validatorNameLabel') }}
           </dt>
           <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto font-mono">
-            {{validator.address.toString()}}
-            <click-to-copy :text="validator.address.toString()" class="text-rGrayDark flex-row-reverse justify-end ml-1"/>
+            <span v-if="validator.name">
+              {{validator.name}}
+            </span>
+            <span v-else>
+              {{ $t('validator.noNameProvided') }}
+            </span>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
