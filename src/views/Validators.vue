@@ -9,92 +9,100 @@
     </div>
     <div class="-my-2 sm:-mx-6 lg:-mx-8">
       <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
-        <div class="sm:rounded-lg border-b border-solid border-rGrayLight">
-          <div class="min-w-full divide-y divide-rGrayLight">
-            <div class="bg-rBlue flex items-center">
-              <div class="px-4 py-3 text-xs font-medium text-center text-white w-3/12">
-                <Tooltip textKey="validators.validatorTooltip" class="cursor-default">
-                  {{ $t('validators.validatorLabel') }}
-                </Tooltip>
-              </div>
-              <div class="px-4 py-3 text-xs font-medium text-white text-center w-3/12">
-                <Tooltip textKey="validators.stakeTooltip" class="cursor-default">
-                  {{ $t('validators.stakeLabel') }}
-                </Tooltip>
-              </div>
-              <div class="py-3 text-xs font-medium text-white text-center w-1/12">
-                <Tooltip textKey="validators.adsTooltip" class="cursor-default">
-                  {{ $t('validators.adsLabel') }}
-                </Tooltip>
-              </div>
-              <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
-                <Tooltip textKey="validators.ownerStakeTooltip" class="cursor-default">
-                  {{ $t('validators.ownerStakeLabel') }}
-                </Tooltip>
-              </div>
-              <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
-                <Tooltip textKey="validators.feePercentTooltip" class="cursor-default">
-                  {{ $t('validators.feePercentLabel') }}
-                </Tooltip>
-              </div>
-              <div class="px-4 py-3 text-xs font-medium text-white text-center w-1/12">
-                <Tooltip textKey="validators.recentUptimeTooltip" class="cursor-default">
-                  {{ $t('validators.recentUptimeLabel') }}
-                </Tooltip>
-              </div>
-              <div class="px-4 py-3 text-xs font-medium text-white text-center w-3/12">
-                <Tooltip textKey="validators.addressTooltip" class="cursor-default">
-                  {{ $t('validators.addressLabel') }}
-                </Tooltip>
-              </div>
-              <div class="py-3 text-xs font-medium text-white text-center w-1/12">
-                <Tooltip textKey="validators.websiteTooltip" class="cursor-default">
-                  {{ $t('validators.websiteLabel') }}
-                </Tooltip>
-              </div>
-            </div>
-            <validator-list-item
-              v-for="(validator, i) in topValidators"
-              :key="i"
-              :validator="validator"
-              :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
-              class="bg-white divide-y divide-gray-200 opacity-30"
-            />
-            <div v-if="topValidators.length > 0" class="h-18 flex items-stretch justify-center">
-              <div class="w-5/24 bg-rGreenMuted border-b-4 border-solid border-rGreen font-bold text-white flex items-center justify-center">
+        <table class="min-w-full">
+          <tr class="bg-rBlue border-l border-r border-rBlue border-solid h-16">
+            <th class="px-4 py-3 text-xs font-medium text-center text-white">
+              <Tooltip textKey="validators.validatorTooltip" class="cursor-default">
+                {{ $t('validators.validatorLabel') }}
+              </Tooltip>
+            </th>
+            <th class="px-4 py-3 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.stakeTooltip" class="cursor-default">
+                {{ $t('validators.stakeLabel') }}
+              </Tooltip>
+            </th>
+            <th class="py-3 md:px-2 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.adsTooltip" class="cursor-default">
+                {{ $t('validators.adsLabel') }}
+              </Tooltip>
+            </th>
+            <th class="px-4 py-3 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.ownerStakeTooltip" class="cursor-default">
+                {{ $t('validators.ownerStakeLabel') }}
+              </Tooltip>
+            </th>
+            <th class="px-4 py-3 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.feePercentTooltip" class="cursor-default">
+                {{ $t('validators.feePercentLabel') }}
+              </Tooltip>
+            </th>
+            <th class="px-4 py-3 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.recentUptimeTooltip" class="cursor-default">
+                {{ $t('validators.recentUptimeLabel') }}
+              </Tooltip>
+            </th>
+            <th class="px-4 py-3 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.addressTooltip" class="cursor-default">
+                {{ $t('validators.addressLabel') }}
+              </Tooltip>
+            </th>
+            <th class="px-2 py-3 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.websiteTooltip" class="cursor-default">
+                {{ $t('validators.websiteLabel') }}
+              </Tooltip>
+            </th>
+          </tr>
+
+          <validator-list-item
+            v-for="(validator, i) in topValidators"
+            :key="i"
+            :validator="validator"
+            :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
+            class="bg-white opacity-30"
+          />
+
+          <tr v-if="topValidators.length > 0" class="h-16 text-center border-l
+          border-solid border-rGreenMuted">
+            <td colspan="1" class="bg-rGreenMuted border-b-4 border-l-0 border-solid border-rGreen
+            font-bold text-white">
+              <div class="flex flex-row items-center justify-center">
                 <IconArrow class="transform rotate-180" />
                 <span class="px-2">Stake</span>
                 <IconArrow class="transform rotate-180" />
               </div>
-              <div class='w-2/3 py-4 bg-rBlack text-white text-center h-18 divide-y text-sm'>
-                The above validators already have a high amount of stake.<span class="font-bold"> It is strongly recommended to stake to validators below this line.</span> Click <a href="https://learn.radixdlt.com/article/how-should-i-choose-validators-to-stake-to" class="border-none underline"> here</a> for more information on responsible staking.
-              </div>
-              <div class="w-5/24 bg-rRedMuted border-b-4 border-solid border-rRed font-bold text-white flex items-center justify-center">
+            </td>
+            <td class='py-4 bg-rBlack text-white text-center h-16 divide-y
+            text-sm border-b-4 border-solid border-rBlack' colspan="5">
+              The above validators already have a high amount of stake.<span class="font-bold"> It is strongly recommended to stake to validators below this line.</span> Click <a href="https://learn.radixdlt.com/article/how-should-i-choose-validators-to-stake-to" class="border-none underline"> here</a> for more information on responsible staking.
+            </td>
+            <td class="bg-rRedMuted border-b-4 border-solid border-rRed
+            font-bold text-white text-center" colspan="2">
+              <div class="flex flex-row items-center justify-center">
                 <IconArrow />
                 <span class="px-2">Do Not Stake</span>
                 <IconArrow />
               </div>
-            </div>
+            </td>
+          </tr>
 
-            <validator-list-item
-              v-for="(validator, i) in middleValidators"
-              :key="i"
-              :validator="validator"
-              :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
-              class="bg-white divide-y divide-gray-200"
-            />
+          <validator-list-item
+            v-for="(validator, i) in middleValidators"
+            :key="i"
+            :validator="validator"
+            :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
+            class="bg-white"
+          />
 
-            <div class="bg-rOffwhite text-rGrayDark text-center h-12 divide-y divide-gray-200 flex items-center justify-center border-l border-r border-solid border-rGrayLightest">
-              Above are the active validators as of the next epoch.
-            </div>
-            <validator-list-item
-              v-for="(validator, i) in bottomValidators"
-              :key="i"
-              :validator="validator"
-              class="bg-white divide-y divide-gray-200"
-            />
-          </div>
-        </div>
+          <tr class="bg-rOffwhite text-rGrayDark text-center h-12 border-l border-r border-solid border-rGrayLightest">
+            <td colspan="8">Above are the active validators as of the next epoch.</td>
+          </tr>
+          <validator-list-item
+            v-for="(validator, i) in bottomValidators"
+            :key="i"
+            :validator="validator"
+            class="bg-white"
+          />
+        </table>
       </div>
     </div>
   </div>

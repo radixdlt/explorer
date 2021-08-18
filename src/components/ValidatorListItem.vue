@@ -1,10 +1,15 @@
 <template>
-  <div class="bg-white divide-y divide-gray-200 flex items-center border-l border-r border-solid border-rGrayLightest">
-    <router-link class="px-4 py-4 h-14 whitespace-nowrap bg-rGrayLight border-l border-r border-solid border-rGrayLight w-3/12" :to="`/validators/${validator.address.toString()}`">
-      <div v-if="this.validator.name" class="text-sm font-medium text-rBlue w-40 truncate">{{ validatorName }}</div>
-      <div v-else class="text-sm text-rBlue italic w-40 truncate">{{ validatorName }}</div>
-    </router-link>
-    <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-right w-3/12 flex items-center">
+  <tr class="bg-white border-l border-r border-solid
+  border-rGrayLightest text-left">
+    <td class="px-4 py-4 h-14 bg-rGrayLight border-l border-r border-solid
+    border-rGrayLight">
+      <router-link class="whitespace-nowrap" :to="`/validators/${validator.address.toString()}`">
+        <div v-if="this.validator.name" class="text-sm font-medium text-rBlue w-40 truncate">{{ validatorName }}</div>
+        <div v-else class="text-sm text-rBlue italic w-40 truncate">{{ validatorName }}</div>
+      </router-link>
+    </td>
+    <td class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center
+    flex items-center justify-start">
       <svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M2.04883 4.93512V3.79987C2.04883 2.25355 3.30238 1 4.8487 1C6.39502 1 7.64857 2.25355 7.64857 3.79987V4.93512" stroke="#7A99AC" stroke-width="1.5" stroke-miterlimit="10"/>
         <path d="M1 11.3997V4.84432H2.13447H7.58739H8.72185V11.0552H2.60558" stroke="#7A99AC" stroke-width="1.5" stroke-miterlimit="10"/>
@@ -12,8 +17,8 @@
       <span class="text-rGrayDark ml-1">Stake</span>
       <span class="text-rBlack ml-2"> {{ displayAmount(validator.totalDelegatedStake) }} </span>
       <span v-if="percentStaked" class="text-rGrayDark ml-1"> ({{ percentStaked }}%) </span>
-    </div>
-    <div class="ml-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-right w-1/12 flex items-center justify-center">
+    </td>
+    <td class="py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center">
       <Tooltip v-if="validator.isExternalStakeAccepted" textKey="validator.greenTooltip" class="cursor-default">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="7" cy="7" r="6.5" transform="rotate(90 7 7)" fill="#00C389" stroke="#00C389"/>
@@ -26,29 +31,37 @@
           <path d="M3 7H11" stroke="white" stroke-width="1.5"/>
         </svg>
       </Tooltip>
-    </div>
-    <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center w-1/12 justify-center">
+    </td>
+    <td class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center justify-center">
       {{ displayAmount(validator.ownerDelegation) }}
-    </div>
-    <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center w-1/12">
+    </td>
+    <td class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center">
       {{ validator.validatorFee }}%
-    </div>
-    <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center w-1/12">
+    </td>
+    <td class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center">
       {{ validator.uptimePercentage }}%
-    </div>
-    <div class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack flex items-center justify-center w-3/12">
+    </td>
+    <td class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center
+    flex items-center justify-center">
       <router-link class="text-rBlue font-mono text-xs" :to="`/validators/${validator.address.toString()}`">{{ validatorAddress }}</router-link>
       <click-to-copy :text="validator.address.toString()" />
-    </div>
-    <div class="w-1/12 h-14 whitespace-nowrap text-sm text-rBlack flex items-center justify-center bg-rOffwhite">
+    </td>
+    <td class="h-14 whitespace-nowrap text-sm text-rBlack bg-rOffwhite
+    text-center">
       <a v-if="this.validator.infoURL" :href="this.validator.infoURL" target="__blank">
-        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"
+        xmlns="http://www.w3.org/2000/svg" class="m-auto">
           <path d="M3.66797 3.60429H10.9101V10.8464" stroke="#7A99AC" stroke-miterlimit="10"/>
           <path d="M10.9096 3.60429L3.60449 10.9095" stroke="#7A99AC" stroke-miterlimit="10"/>
         </svg>
       </a>
-    </div>
-  </div>
+    </td>
+  </tr>
+  <tr class="p-0">
+    <td colspan="1" class="h-px bg-rGrayLight p-0"></td>
+    <td colspan="7" class="h-px bg-gray-200 p-0 border-r border-solid
+    border-rGrayLightest"></td>
+  </tr>
 </template>
 
 <script lang="ts">
