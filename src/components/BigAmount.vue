@@ -1,6 +1,7 @@
 <template>
   <span class="relative group cursor-pointer">
-    <span>{{ displayNumber }}</span>
+    <span v-if="overrideDisplayNumber">{{ overrideDisplayNumber }}</span>
+    <span v-else>{{ displayNumber }}</span>
     <div class="absolute invisible group-hover:visible -mt-full bg-rGrayLightest text-rBlack bottom-full  text-xs p-1 rounded-sm shadow border border-solid border-rGrayLight">
       {{ fullNumber }}
     </div>
@@ -51,7 +52,7 @@ const formattBigNumber = (x: BigNumber, showFull = false, format: BigNumber.Form
   */
 
   // Scenario where we're wanting to just show the full number properly formatted
-  if (showFull) {
+  if (showFull === true) {
     var internallyFormatted = x.toFormat(internalFormat)
     const z = new BigNumber(internallyFormatted)
     return z.toFormat(format)
@@ -99,10 +100,16 @@ const BigAmount = defineComponent({
       type: Object as PropType<AmountT>,
       required: true
     },
+    
     format: {
       type: Boolean,
       required: false,
       default: true
+    },
+
+    overrideDisplayNumber: {
+      type: String,
+      required: false
     }
   },
 
