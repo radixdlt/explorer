@@ -1,6 +1,9 @@
 <template>
-  <span>
-    {{ asBigNumber }}
+  <span class="relative group cursor-pointer">
+    <span>{{ displayNumber }}</span>
+    <div class="absolute invisible group-hover:visible -mt-full bg-rGrayLightest text-rBlack bottom-full  text-xs p-1 rounded-sm shadow border border-solid border-rGrayLight">
+      {{ fullNumber }}
+    </div>
   </span>
 </template>
 
@@ -53,7 +56,7 @@ const formattBigNumber = (x: BigNumber, showFull = false, format: BigNumber.Form
     const z = new BigNumber(internallyFormatted)
     return z.toFormat(format)
   }
-  
+
   const maxPlaces = 12
   const integerPart = x.integerValue()
   const decimalPart = x.minus(integerPart)
@@ -78,11 +81,16 @@ const formattBigNumber = (x: BigNumber, showFull = false, format: BigNumber.Form
   return x.toFormat()
 }
 
-export const asBigNumber = (amount: AmountT, format = true): string => {
+export const asBigNumber = (amount: AmountT, showFull = false, format = true): string => {
   const bigNumber = new BigNumber(amount.toString())
   const shiftedAmount = bigNumber.shiftedBy(-18) // Atto
 
-  return format ? formattBigNumber(shiftedAmount) : shiftedAmount.toString()
+  // Catch for Transaction specific page.
+  if (showFull == false){
+    return format ? formattBigNumber(shiftedAmount) : shiftedAmount.toString()
+  }
+  // showFull is only for overriding w/ a specific display value.
+  return formattBigNumber(shiftedAmount, showFull)
 }
 
 const BigAmount = defineComponent({
@@ -100,7 +108,15 @@ const BigAmount = defineComponent({
 
   computed: {
     asBigNumber (): string {
-      return asBigNumber(this.amount, this.format)
+      return asBigNumber(this.amount, false, this.format)
+    },
+
+    displayNumber (): string {
+      return asBigNumber(this.amount, false)
+    },
+
+    fullNumber (): string {
+      return asBigNumber(this.amount, true)
     }
   }
 })

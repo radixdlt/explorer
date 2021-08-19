@@ -53,12 +53,7 @@
             {{ $t('validator.delegatedStakeLabel') }}
           </dt>
           <dd class="relative font-light text-sm text-rBlack mt-0 col-span-3">
-            <span class="group relative cursor-pointer">
-              <span>{{ displayAmount(validator.totalDelegatedStake) }}</span>
-              <div class="absolute invisible group-hover:visible -mt-full bg-rGrayLightest text-rBlack bottom-full  text-xs p-1 rounded-sm shadow border border-solid border-rGrayLight">
-                {{ validator.totalDelegatedStake.toString() }}
-              </div>
-            </span>
+            <big-amount :amount="validator.totalDelegatedStake"/>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -146,6 +141,7 @@ import { ref, Ref } from '@nopr3d/vue-next-rx'
 import { ReplaySubject, Subscription } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import BigNumber from 'bignumber.js'
+import BigAmount from '@/components/BigAmount.vue'
 import { useRoute, useRouter } from 'vue-router'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import { UInt256, U256 } from '@radixdlt/uint256'
@@ -159,7 +155,8 @@ BigNumber.set({
 export default defineComponent({
   components: {
     LoadingIcon,
-    ClickToCopy
+    ClickToCopy,
+    BigAmount
   },
 
   props: {
