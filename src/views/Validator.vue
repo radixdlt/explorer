@@ -139,7 +139,7 @@
 
 <script lang="ts">
 import { defineComponent, watch, onUnmounted } from 'vue'
-import { Network, Radix, Validator, ValidatorAddress, ValidatorAddressT, Validators, AmountT } from '@radixdlt/application'
+import { Validator, ValidatorAddress, ValidatorAddressT, Validators, AmountT } from '@radixdlt/application'
 import { ref, Ref } from '@nopr3d/vue-next-rx'
 import { ReplaySubject, Subscription } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
@@ -149,6 +149,7 @@ import { useRoute, useRouter } from 'vue-router'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import { UInt256, U256 } from '@radixdlt/uint256'
 import { mergeMap } from 'rxjs/operators'
+import useRadix from '@/composables/useRadix'
 
 BigNumber.set({
   ROUNDING_MODE: BigNumber.ROUND_FLOOR,
@@ -182,11 +183,7 @@ export default defineComponent({
 
     const subs = new Subscription()
 
-    const radix = Radix
-      .create({
-        network: Network.STOKENET
-      })
-      .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
+    const { radix } = useRadix()
 
     const initialId = ValidatorAddress.fromUnsafe(props.validatorId)
     if (initialId.isOk()) {
@@ -203,9 +200,8 @@ export default defineComponent({
 
     subs.add(id
       .pipe(
-        mergeMap((id: ValidatorAddressT) =>
-          radix.ledger.lookupValidator(id)
-        ))
+        mergeMap((id: ValidatorAddressT) => radix.ledger.lookupValidator(id))
+      )
       .subscribe(
         (validatorRes: Validator) => {
           validator.value = validatorRes

@@ -75,7 +75,7 @@
 <script lang="ts">
 import { defineComponent, Ref, onUnmounted, watch } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { SimpleExecutedTransaction, Radix, TransactionIdentifier, TransactionIdentifierT, Network, Message } from '@radixdlt/application'
+import { SimpleExecutedTransaction, TransactionIdentifier, TransactionIdentifierT, Message } from '@radixdlt/application'
 import { ReplaySubject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
 import { DateTime } from 'luxon'
@@ -87,6 +87,7 @@ import ActionExpandedListItemTransferTokens from '@/components/ActionExpandedLis
 import ActionExpandedListItemOther from '@/components/ActionExpandedListItemOther.vue'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import { mergeMap } from 'rxjs/operators'
+import useRadix from '@/composables/useRadix'
 
 export default defineComponent({
   components: {
@@ -112,11 +113,7 @@ export default defineComponent({
     const loading: Ref<boolean> = ref(true)
     const route = useRoute()
     const router = useRouter()
-    const radix = Radix
-      .create({
-        network: Network.STOKENET
-      })
-      .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
+    const { radix } = useRadix()
 
     const subs = new Subscription()
     const identifier = new ReplaySubject<TransactionIdentifierT>()
@@ -127,7 +124,7 @@ export default defineComponent({
       if (initialIdentifier.isOk()) {
         identifier.next(initialIdentifier.value)
         loading.value = true
-      } else router.push({ path: '/404', query: { term: props.transactionId } })
+      }
 
       // Update account and address values if the url params change
       watch(() => props.transactionId, (id) => {
@@ -135,25 +132,28 @@ export default defineComponent({
         if (newIdentifier.isOk()) {
           identifier.next(newIdentifier.value)
           loading.value = true
-        } else router.push({ path: '/404', query: { term: route.params.id } })
+        }
       })
-    } catch (error) {
-      router.push({ path: '/404', query: { term: props.transactionId } })
+    } catch (caughtError) {
+      error.value = caughtError
     }
 
     identifier
       .pipe((mergeMap((identifier: TransactionIdentifierT) =>
         radix.ledger.lookupTransaction(identifier)
       )))
-      .subscribe((txs: SimpleExecutedTransaction) => {
-        transaction.value = txs
-        loading.value = false
-      },
-      (e: Error) => {
-        error.value = e
-      }
+      .subscribe(
+        (txs: SimpleExecutedTransaction) => {
+          transaction.value = txs
+          loading.value = false
+        },
+        (e: Error) => { error.value = e }
       )
       .add(subs)
+
+    watch(() => error.value, () => {
+      router.push({ path: '/404', query: { term: props.transactionId } })
+    })
 
     onUnmounted(() => subs.unsubscribe())
 

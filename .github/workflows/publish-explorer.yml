@@ -4,7 +4,7 @@ on:
       network_name:
         description: 'Network name'     
         required: true
-        default: 'rcnet'
+        default: 'stokenet'
 name: Deploy explorer
 jobs:
   deploy_explorer:
@@ -16,8 +16,8 @@ jobs:
       uses: actions/checkout@v2
     - name: Build the distribution
       run: |
-        export TARGET="https://${{github.event.inputs.network_name}}.radixdlt.com"
-        TARGET=$TARGET make dist
+        export NETWORK="${{github.event.inputs.network_name}}"
+        NETWORK=$NETWORK make dist
     - id: install-aws-cli
       uses: unfor19/install-aws-cli-action@v1
       with:

@@ -1,8 +1,8 @@
-TARGET ?= https://sandpitnet.radixdlt.com
+TARGET ?= sandpitnet
 
 .PHONY: set-env
 set-env:
-	echo "export VUE_APP_API=$(TARGET)" > .envrc
+	echo "VUE_APP_API=$(NETWORK)" > .env.production
 
 .PHONY: dist
 dist:set-env

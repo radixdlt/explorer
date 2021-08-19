@@ -1378,15 +1378,15 @@
     node-ipc "^9.1.1"
     ws "^7.3.1"
 
-"@radixdlt/account@^2.1.6":
-  version "2.1.6"
-  resolved "https://registry.yarnpkg.com/@radixdlt/account/-/account-2.1.6.tgz#36d600edc84969ef1fc531d6e370a7fddd098a57"
-  integrity sha512-veXhZWWYxRNQNYKmgXp/8SE+uANXh4YdOnZwkVmpwrrGFgKe68zb6FCKtAFm10WEP9bA85U0t1CH9KcSHHav7A==
+"@radixdlt/account@^3.0.0":
+  version "3.0.0"
+  resolved "https://registry.yarnpkg.com/@radixdlt/account/-/account-3.0.0.tgz#8e966395b5585ca575102372c41f339926c23738"
+  integrity sha512-lNFOGTTaABE8PRyQc4/COFVhvV4ZcqkyindiQi80omcpmY5Ug6t1/frju05AZmYItTRFlaUDcLZ5tisF66+8mQ==
   dependencies:
-    "@radixdlt/crypto" "^2.1.3"
+    "@radixdlt/crypto" "^2.1.4"
     "@radixdlt/data-formats" "1.0.30"
-    "@radixdlt/hardware-wallet" "^2.1.6"
-    "@radixdlt/primitives" "^2.1.3"
+    "@radixdlt/hardware-wallet" "^2.1.7"
+    "@radixdlt/primitives" "^3.0.0"
     "@radixdlt/uint256" "1.1.0"
     "@radixdlt/util" "1.0.29"
     bech32 "^2.0.0"
@@ -1397,19 +1397,19 @@
     prelude-ts "^1.0.2"
     rxjs "7.0.0"
 
-"@radixdlt/application@2.1.15":
-  version "2.1.15"
-  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-2.1.15.tgz#c63db8e0ffc269f44d90686a00f1452a4b519001"
-  integrity sha512-WauhZEOP9nfkFWeKvwLztvBeqiST5kqTYwcOukIbR15rqxuvG0QAGUx47YA8dq78qJrAch5Rr1Nr8UI2CSFpaQ==
+"@radixdlt/application@^3.0.0":
+  version "3.0.5"
+  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-3.0.5.tgz#4e00a8dbf26b228dc4e86c3f234167130246cf37"
+  integrity sha512-Pamw6khmdzhO8Gsf1sFt7qEZN1jOvHUwJljzBMEPYg+dlHgEIir8Qz0KezCVyJr4mNdi3+xCXYZRDjay+IDJLA==
   dependencies:
     "@open-rpc/mock-server" "1.7.2"
     "@open-rpc/schema-utils-js" "1.14.3"
-    "@radixdlt/account" "^2.1.6"
-    "@radixdlt/crypto" "^2.1.3"
+    "@radixdlt/account" "^3.0.0"
+    "@radixdlt/crypto" "^2.1.4"
     "@radixdlt/data-formats" "1.0.30"
     "@radixdlt/networking" "^2.1.4"
     "@radixdlt/open-rpc-spec" "^1.0.19"
-    "@radixdlt/primitives" "^2.1.3"
+    "@radixdlt/primitives" "^3.0.0"
     "@radixdlt/util" "1.0.29"
     jest "^26.6.3"
     json-schema-faker "^0.5.0-rcv.34"
@@ -1418,13 +1418,13 @@
     ramda "^0.27.1"
     rxjs "7.0.0"
 
-"@radixdlt/crypto@^2.1.3":
-  version "2.1.3"
-  resolved "https://registry.yarnpkg.com/@radixdlt/crypto/-/crypto-2.1.3.tgz#93412cc495326d96fceca0bba12601b0db5cd256"
-  integrity sha512-K9P+W6OWnobxhl2SQa6ns8ncdblIeOUbm2z51qXovqJOm3wlJcN7wA8bXEcDtQh+UJUUwEagsk99t1w5CFX8Pg==
+"@radixdlt/crypto@^2.1.4":
+  version "2.1.4"
+  resolved "https://registry.yarnpkg.com/@radixdlt/crypto/-/crypto-2.1.4.tgz#2fd2e01d865e0dacb3e381e9b8f25df33dea97cb"
+  integrity sha512-zlH5C/VQWmrzpF2GuWMO95X3h2cxZIGh9uDBt48K7DKXHvMlapjJLTJlnrhW0dZ6PfFnK2FbvUB5eCOXh67BJg==
   dependencies:
     "@radixdlt/data-formats" "1.0.30"
-    "@radixdlt/primitives" "^2.1.3"
+    "@radixdlt/primitives" "^3.0.0"
     "@radixdlt/uint256" "1.1.0"
     "@radixdlt/util" "1.0.29"
     base-x "^3.0.8"
@@ -1443,13 +1443,13 @@
     neverthrow "^4.0.1"
     ramda "^0.27.1"
 
-"@radixdlt/hardware-wallet@^2.1.6":
-  version "2.1.6"
-  resolved "https://registry.yarnpkg.com/@radixdlt/hardware-wallet/-/hardware-wallet-2.1.6.tgz#f2bf7e8f2614196a2487770d965313d44111b6f0"
-  integrity sha512-2CXvX3VYaJpFWuE4jZrjAQEOUY0DVqCqoezANeWpiAVKvLGdUtAOaeMiUbtORbvaG+OrswWI/Owg5QYustF52g==
+"@radixdlt/hardware-wallet@^2.1.7":
+  version "2.1.7"
+  resolved "https://registry.yarnpkg.com/@radixdlt/hardware-wallet/-/hardware-wallet-2.1.7.tgz#862bf3aa8acfd6b20fe9aa826b3fc086aaee7abb"
+  integrity sha512-hm4m1ie+cdc9tpIJ16EslyFS1cK81JsYyi17Nzktv47L3joqXpPbqQOZbxwcxamn9Hbsg4hU3byIPXBqCmxRYA==
   dependencies:
-    "@radixdlt/crypto" "^2.1.3"
-    "@radixdlt/primitives" "^2.1.3"
+    "@radixdlt/crypto" "^2.1.4"
+    "@radixdlt/primitives" "^3.0.0"
     "@radixdlt/util" "1.0.29"
     neverthrow "4.0.1"
     prelude-ts "^1.0.2"
@@ -1475,10 +1475,10 @@
   resolved "https://registry.yarnpkg.com/@radixdlt/open-rpc-spec/-/open-rpc-spec-1.0.19.tgz#7392359e28a11f652c2501c25b3d4048cb68a0f9"
   integrity sha512-pcrUTk66h6jDXpq5Ly6uHpktO/lW5lCzdC7YqwsGfXzdFOLcRC8eCC9Teh9k6zH1gvMRyqid9gLRTE7nP2/L8A==
 
-"@radixdlt/primitives@^2.1.3":
-  version "2.1.3"
-  resolved "https://registry.yarnpkg.com/@radixdlt/primitives/-/primitives-2.1.3.tgz#bc80d974cd0a363b03291f36bef1369bd8c291b8"
-  integrity sha512-132/NJQMaHK0JtAPki2vjYCvPEFcVc9+oOsrU/7ydag63oYmWWe7HRAEwAoYQeTvY4eFmWGdU+mw9QtGWn7cvQ==
+"@radixdlt/primitives@^3.0.0":
+  version "3.0.0"
+  resolved "https://registry.yarnpkg.com/@radixdlt/primitives/-/primitives-3.0.0.tgz#fb52cda2578c66fc395099db7e57a512045bf8f0"
+  integrity sha512-sfekbjFNm8/WzZiBBM7EPniLJWCcTTGOcRuRdtFGp6eiojtN3UZAaBe/RFhYlrZLPXniIzic2xn64SE1jUrNCw==
   dependencies:
     "@radixdlt/data-formats" "1.0.30"
     "@radixdlt/uint256" "1.1.0"
@@ -2285,7 +2285,12 @@
   optionalDependencies:
     prettier "^1.18.2"
 
-"@vue/devtools-api@^6.0.0-beta.10", "@vue/devtools-api@^6.0.0-beta.7":
+"@vue/devtools-api@^6.0.0-beta.14":
+  version "6.0.0-beta.15"
+  resolved "https://registry.yarnpkg.com/@vue/devtools-api/-/devtools-api-6.0.0-beta.15.tgz#ad7cb384e062f165bcf9c83732125bffbc2ad83d"
+  integrity sha512-quBx4Jjpexo6KDiNUGFr/zF/2A4srKM9S9v2uHgMXSU//hjgq1eGzqkIFql8T9gfX5ZaVOUzYBP3jIdIR3PKIA==
+
+"@vue/devtools-api@^6.0.0-beta.7":
   version "6.0.0-beta.10"
   resolved "https://registry.yarnpkg.com/@vue/devtools-api/-/devtools-api-6.0.0-beta.10.tgz#f39da7618cee292e39c7274227c34163e30eb3ca"
   integrity sha512-nktQYRnIFrh4DdXiCBjHnsHOMZXDIVcP9qlm/DMfxmjJMtpMGrSZCOKP8j7kDhObNHyqlicwoGLd+a4hf4x9ww==
@@ -12013,12 +12018,12 @@ vue-loader@^15.9.2:
     vue-hot-reload-api "^2.3.0"
     vue-style-loader "^4.1.0"
 
-vue-router@^4.0.0-0:
-  version "4.0.8"
-  resolved "https://registry.yarnpkg.com/vue-router/-/vue-router-4.0.8.tgz#55d4290a3122444edbc91a3cd2492bb1d0cef494"
-  integrity sha512-42mWSQaH7CCBQDspQTHv63f34VEnZC20g9QNK4WJ/zW8SdIUeT6TQ2i/78fjF/pVBUPLBWrGhvB7uDnaz7O/pA==
+vue-router@^4.0.2:
+  version "4.0.11"
+  resolved "https://registry.yarnpkg.com/vue-router/-/vue-router-4.0.11.tgz#cd649a0941c635281763a20965b599643ddc68ed"
+  integrity sha512-sha6I8fx9HWtvTrFZfxZkiQQBpqSeT+UCwauYjkdOQYRvwsGwimlQQE2ayqUwuuXGzquFpCPoXzYKWlzL4OuXg==
   dependencies:
-    "@vue/devtools-api" "^6.0.0-beta.10"
+    "@vue/devtools-api" "^6.0.0-beta.14"
 
 vue-style-loader@^4.1.0, vue-style-loader@^4.1.2:
   version "4.1.3"
