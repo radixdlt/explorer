@@ -18,9 +18,8 @@ const messages = {
       default: 'There was an error fetching your data. Try again.'
     },
     404: {
-      title: 'We couldn\'t find a matching transaction or account for',
-      contentOne: 'We couldn\'t find a matching transaction or account for ',
-      contentTwo: 'Please try again'
+      title: 'No results for your search.',
+      content: 'Please check that you have entered a correct address, validator ID, transaction ID, or token RRI.'
     },
     navigation: {
       validators: 'Validators'

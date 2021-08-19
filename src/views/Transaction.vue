@@ -77,7 +77,7 @@ import { defineComponent, Ref, onUnmounted, watch } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
 import { SimpleExecutedTransaction, TransactionIdentifier, TransactionIdentifierT, Message } from '@radixdlt/application'
 import { ReplaySubject, Subscription } from 'rxjs'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import { DateTime } from 'luxon'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount from '@/components/BigAmount.vue'
@@ -111,7 +111,6 @@ export default defineComponent({
     const transaction = ref(null)
     const error: Ref<Error | null> = ref(null)
     const loading: Ref<boolean> = ref(true)
-    const route = useRoute()
     const router = useRouter()
     const { radix } = useRadix()
 

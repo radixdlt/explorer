@@ -59,7 +59,6 @@ export default function useRadix (): useRadixInterface {
       }
       const result = await radix.connect(selectedNetwork.networkURL)
       connected.value = true
-      return result
     }
   }
 }

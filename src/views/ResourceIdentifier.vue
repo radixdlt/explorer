@@ -124,6 +124,7 @@ import ClickToCopy from '@/components/ClickToCopy.vue'
 import { ref } from '@nopr3d/vue-next-rx'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import { mergeMap } from 'rxjs/operators'
+import useRadix from '@/composables/useRadix'
 
 export default defineComponent({
   components: {
@@ -146,11 +147,7 @@ export default defineComponent({
     const loading: Ref<boolean> = ref(false)
     const route = useRoute()
     const router = useRouter()
-    const radix = Radix
-      .create({
-        network: Network.STOKENET
-      })
-      .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
+    const { radix } = useRadix()
 
     const subs = new Subscription()
     const identifier = new ReplaySubject<ResourceIdentifierT>()

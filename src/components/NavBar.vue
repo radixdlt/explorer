@@ -27,12 +27,15 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import SearchField from '@/components/SearchField.vue'
+import useRadix from '@/composables/useRadix'
+
 export default defineComponent({
   name: 'NavBar',
   components: {
     SearchField
   },
   setup () {
+    const { network } = useRadix()
     const isStokenet = process.env.VUE_APP_API ===
     'https://stokenet.radixdlt.com'
     return { isStokenet }
