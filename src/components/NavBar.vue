@@ -5,8 +5,10 @@
       class="object-cover max-w-full w-full h-24"
     />
     <div class="absolute top-4 left-0 right-0 md:inset-0 flex items-center px-5 justify-between">
-      <router-link to="/" class="flex-grow-none w-32">
+      <router-link to="/" class="flex-grow-none w-32 flex flex-row items-end">
         <img alt="Radix logo" src="../assets/logo.svg" class="h-8" />
+        <img v-if="isStokenet" alt="Stokenet logo" src="../assets/stokenet.svg"
+        class="ml-2" />
       </router-link>
 
       <router-link to="/validators" class="flex items-center text-white hover:text-rGreen transition-colors">
@@ -25,11 +27,15 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import SearchField from '@/components/SearchField.vue'
-
 export default defineComponent({
   name: 'NavBar',
   components: {
     SearchField
+  },
+  setup () {
+    const isStokenet = process.env.VUE_APP_API ===
+    'https://stokenet.radixdlt.com'
+    return { isStokenet }
   }
 })
 </script>
