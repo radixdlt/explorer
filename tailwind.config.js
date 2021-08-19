@@ -52,7 +52,9 @@ module.exports = {
   variants: {
     extend: {
       backgroundColor: ['active'],
-      textColor: ['active']
+      display: ['group-hover'],
+      textColor: ['active'],
+      visibility: ['group-hover']
     }
   },
   plugins: [
