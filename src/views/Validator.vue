@@ -53,7 +53,7 @@
             {{ $t('validator.delegatedStakeLabel') }}
           </dt>
           <dd class="relative font-light text-sm text-rBlack mt-0 col-span-3">
-            <big-amount :amount="validator.totalDelegatedStake"/>
+            <big-amount :amount="validator.totalDelegatedStake" :overrideDisplayNumber="displayAmount(validator.totalDelegatedStake)"/>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -72,7 +72,7 @@
             {{ $t('validator.ownerDelegationLabel') }}
           </dt>
           <dd class="text-sm text-rGrayDarker mt-0 col-span-3">
-            {{ displayAmount(validator.ownerDelegation) }}
+            <big-amount :amount="validator.ownerDelegation" :overrideDisplayNumber="displayAmount(validator.ownerDelegation)"/>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
