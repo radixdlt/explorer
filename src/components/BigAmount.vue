@@ -14,7 +14,30 @@ BigNumber.set({
   EXPONENTIAL_AT: [-30, 30]
 })
 
-const formattBigNumber = (x: BigNumber) => {
+const numberFormatUSA = {
+  prefix: '',
+  decimalSeparator: '.',
+  groupSeparator: ',',
+  groupSize: 3,
+  secondaryGroupSize: 0,
+  fractionGroupSeparator: ' ',
+  fractionGroupSize: 0,
+  suffix: ''
+}
+
+// internal format used so BigNumber can read in its own output
+const internalFormat = {
+  prefix: '',
+  decimalSeparator: '.',
+  groupSeparator: '',
+  groupSize: 0,
+  secondaryGroupSize: 0,
+  fractionGroupSeparator: '',
+  fractionGroupSize: 0,
+  suffix: ''
+}
+
+const formattBigNumber = (x: BigNumber, showFull = false, format: BigNumber.Format = numberFormatUSA) => {
   /*
   1000000000000.59 => 1,000,000,000,000.5
   1000000000000 => 1,000,000,000,000
@@ -23,6 +46,14 @@ const formattBigNumber = (x: BigNumber) => {
   0.109351852001 => 0.10935185200
   0.10935185200 => 0.109351852
   */
+
+  // Scenario where we're wanting to just show the full number properly formatted
+  if (showFull) {
+    var internallyFormatted = x.toFormat(internalFormat)
+    const z = new BigNumber(internallyFormatted)
+    return z.toFormat(format)
+  }
+  
   const maxPlaces = 12
   const integerPart = x.integerValue()
   const decimalPart = x.minus(integerPart)

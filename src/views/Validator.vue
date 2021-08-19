@@ -52,8 +52,13 @@
           <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.delegatedStakeLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
-            {{ displayAmount(validator.totalDelegatedStake) }}
+          <dd class="relative font-light text-sm text-rBlack mt-0 col-span-3">
+            <span class="group relative cursor-pointer">
+              <span>{{ displayAmount(validator.totalDelegatedStake) }}</span>
+              <div class="absolute invisible group-hover:visible -mt-full bg-rGrayLightest text-rBlack bottom-full  text-xs p-1 rounded-sm shadow border border-solid border-rGrayLight">
+                {{ validator.totalDelegatedStake.toString() }}
+              </div>
+            </span>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
