@@ -8,8 +8,8 @@
     </div>
   </template>
   <template v-else>
-    <div class="max-w-4xl mx-auto px-5">
-      <h1 class="my-10 flex justify-between">
+    <div class="max-w-4xl mx-auto px-5 py-6">
+      <h1 class="my-5 flex justify-between">
         <div>
           <span class="text-rGrayDark pr-2">{{ $t('wallet.headerAddresLabel') }}:</span>
           <span class="text-rGrayDarkest font-medium truncate font-mono">{{ address.toString() }}</span>
