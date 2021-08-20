@@ -163,6 +163,7 @@ const messages = {
     },
     validator: {
       validatorAddressLabel: 'Validator Address',
+      validatorHeaderIDLabel: 'Validator ID',
       validatorNameLabel: 'Validator Name',
       delegatedStakeLabel: 'Delegated Stake',
       stakePercentLabel: 'Stake Percent',
