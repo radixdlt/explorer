@@ -12,7 +12,7 @@
       <h1 class="my-10 flex justify-between">
         <div>
           <span class="text-rGrayDark pr-5">RRI:</span>
-          <span class="font-medium truncate font-mono"> {{ resourceIdentifier.rri.toString() }}</span>
+          <span class="text-rGrayDarkest font-medium truncate font-mono"> {{ resourceIdentifier.rri.toString() }}</span>
         </div>
         <div class="flex text-rGrayDark text-xs items-center">
           <click-to-copy :text="resourceIdentifier.rri.toString()">
