@@ -74,6 +74,7 @@ const messages = {
       balancesHeading: 'XRD Balances',
       additionalBalancesHeading: 'Additional Balances',
       copyAddress: 'Copy Address',
+      headerAddresLabel: 'Address',
       totalTokens: 'Total',
       availableTokens: 'Available',
       stakedTokens: 'Staked or Unstaking',
