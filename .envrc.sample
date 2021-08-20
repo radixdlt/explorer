@@ -1,2 +1,3 @@
 export VUE_APP_API=https://stokenet.radixdlt.com
+export VUE_APP_NETWORK_NAME="Radix Explorer"
 export SHOW_TESTNET_WARNINGS=false
