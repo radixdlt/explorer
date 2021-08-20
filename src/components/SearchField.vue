@@ -44,7 +44,7 @@
           border-rGray
           rounded-md
         "
-        placeholder="Search by Address, RRI, Transaction ID, or Validator ID"
+        placeholder="Search by Address, Transaction ID, Validator ID, or Token RRI"
         v-model="term"
       />
     </form>
@@ -58,7 +58,7 @@ import {
   safelyUnwrapRRI,
   safelyUnwrapValidator
 } from '@/helpers/validateRadixTypes'
-import { ResourceIdentifier, TransactionIdentifier } from '@radixdlt/application'
+import { TransactionIdentifier } from '@radixdlt/application'
 
 export default defineComponent({
   data () {
