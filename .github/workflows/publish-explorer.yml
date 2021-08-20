@@ -1,8 +1,8 @@
-on: 
+on:
   workflow_dispatch:
     inputs:
       network_name:
-        description: 'Network name'     
+        description: 'Network name'
         required: true
         default: 'stokenet'
 name: Deploy explorer
@@ -17,6 +17,8 @@ jobs:
     - name: Build the distribution
       run: |
         export NETWORK="${{github.event.inputs.network_name}}"
+        case "$network" in
+
         NETWORK=$NETWORK make dist
     - id: install-aws-cli
       uses: unfor19/install-aws-cli-action@v1
@@ -45,7 +47,7 @@ jobs:
                   ;;
               *)
                   echo "Invalid network name $network"
-              esac    
+              esac
 
           }
 
@@ -58,7 +60,7 @@ jobs:
               curl -X POST "https://api.cloudflare.com/client/v4/zones/${{secrets.CLOUDFLARE_RADIXDLTCOM_ZONE_ID}}/purge_cache" \
                 -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_TOKEN_CACHE_PURGER }}" \
                 -H "Content-Type: application/json" \
-                --data '{"purge_everything":true}'        
+                --data '{"purge_everything":true}'
             fi
           }
 

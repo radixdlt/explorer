@@ -5,6 +5,8 @@
 yarn install
 ```
 
+Run `cp .env.local.sample .env.local`
+
 Use the `.env.local` config file to change the network that the
 explorer app is connected to locally.
 

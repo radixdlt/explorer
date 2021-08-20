@@ -1,8 +1,8 @@
-TARGET ?= sandpitnet
+NETWORK ?= stokenet
 
 .PHONY: set-env
 set-env:
-	echo "VUE_APP_API=$(NETWORK)" > .env.production
+	@./scripts/set-env.sh $(NETWORK)
 
 .PHONY: dist
 dist:set-env
