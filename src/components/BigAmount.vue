@@ -87,7 +87,7 @@ export const asBigNumber = (amount: AmountT, showFull = false, format = true): s
   const shiftedAmount = bigNumber.shiftedBy(-18) // Atto
 
   // Catch for Transaction specific page.
-  if (showFull == false){
+  if (showFull === false) {
     return format ? formattBigNumber(shiftedAmount) : shiftedAmount.toString()
   }
   // showFull is only for overriding w/ a specific display value.
@@ -100,7 +100,7 @@ const BigAmount = defineComponent({
       type: Object as PropType<AmountT>,
       required: true
     },
-    
+
     format: {
       type: Boolean,
       required: false,
