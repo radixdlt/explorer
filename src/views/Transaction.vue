@@ -9,7 +9,7 @@
   </template>
   <template v-else>
     <div class="max-w-4xl mx-auto px-5 py-6">
-      <h1 class="my-6 flex justify-between">
+      <h1 class="my-5 flex justify-between">
         <div>
           <span class="text-rGrayDark pr-5">{{ $t('transaction.transactionIdLabel') }}</span>
           <span class="text-rGrayDarkest font-medium truncate font-mono">{{transaction.txID.toString()}}</span>

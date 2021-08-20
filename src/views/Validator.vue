@@ -6,8 +6,8 @@
     <loading-icon class="text-rGrayDark" />
   </div>
 
-  <div v-else class="flex flex-col max-w-4xl mx-auto py-8 px-5">
-    <div class="py-6">
+  <div v-else class="flex flex-col max-w-4xl mx-auto py-6 px-5">
+    <div class="py-5">
       <div v-if="validator.address">
         <h1 class="flex justify-between block w-full">
           <div>
