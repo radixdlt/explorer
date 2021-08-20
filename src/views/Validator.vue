@@ -6,10 +6,10 @@
     <loading-icon class="text-rGrayDark" />
   </div>
 
-  <div v-else class="flex flex-col max-w-5xl mx-auto py-8 px-5">
-    <div class="lg:flex pb-8">
-      <div v-if="validator.address" class="text-left lg:w-1/2 xl:w-full">
-        <h1 class=" flex justify-between">
+  <div v-else class="flex flex-col max-w-4xl mx-auto py-8 px-5">
+    <div class="pb-8">
+      <div v-if="validator.address">
+        <h1 class="flex justify-between block w-full">
           <span class="font-medium font-mono truncate">{{ validator.address.toString() }}</span>
           <div class="flex text-rGrayDark text-xs items-center">
             <click-to-copy :text="validator.address.toString()">
