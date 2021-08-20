@@ -74,6 +74,7 @@ const messages = {
       balancesHeading: 'XRD Balances',
       additionalBalancesHeading: 'Additional Balances',
       copyAddress: 'Copy Address',
+      headerAddresLabel: 'Address',
       totalTokens: 'Total',
       availableTokens: 'Available',
       stakedTokens: 'Staked or Unstaking',
@@ -162,6 +163,7 @@ const messages = {
     },
     validator: {
       validatorAddressLabel: 'Validator Address',
+      validatorHeaderIDLabel: 'Validator ID',
       validatorNameLabel: 'Validator Name',
       delegatedStakeLabel: 'Delegated Stake',
       stakePercentLabel: 'Stake Percent',

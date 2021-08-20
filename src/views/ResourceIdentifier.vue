@@ -8,11 +8,11 @@
     </div>
   </template>
   <template v-else>
-    <div class="max-w-4xl mx-auto py-8 px-5">
-      <h1 class="my-10 flex justify-between">
+    <div class="max-w-4xl mx-auto py-6 px-5">
+      <h1 class="my-5 flex justify-between">
         <div>
           <span class="text-rGrayDark pr-5">RRI:</span>
-          <span class="font-medium truncate font-mono"> {{ resourceIdentifier.rri.toString() }}</span>
+          <span class="text-rGrayDarkest font-medium truncate font-mono"> {{ resourceIdentifier.rri.toString() }}</span>
         </div>
         <div class="flex text-rGrayDark text-xs items-center">
           <click-to-copy :text="resourceIdentifier.rri.toString()">
