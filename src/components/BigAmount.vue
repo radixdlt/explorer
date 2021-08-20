@@ -129,7 +129,7 @@ const BigAmount = defineComponent({
 
   methods: {
     copyText () {
-      const value = asBigNumber(this.amount, true)
+      const value = asBigNumber(this.amount, true).replaceAll(',', '')
       navigator.clipboard.writeText(value.toString())
     }
   }
