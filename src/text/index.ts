@@ -173,6 +173,15 @@ const messages = {
       greenTooltip: 'Accepting Stake',
       yellowTooltip: 'Not Accepting Stake',
       redTooltip: 'Unregistered'
+    },
+    resourceIdentifier: {
+      symbol: 'Symbol',
+      supply: 'Supply',
+      url: 'URL',
+      creatorAddress: 'Creator Address',
+      description: 'Description',
+      mutable: 'Mutable Supply',
+      name: 'Name'
     }
   }
 }

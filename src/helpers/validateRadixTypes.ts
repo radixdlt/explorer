@@ -1,4 +1,4 @@
-import { AccountAddress, AccountAddressT, ValidatorAddress, ValidatorAddressT } from '@radixdlt/account'
+import { AccountAddress, AccountAddressT, ResourceIdentifier, ResourceIdentifierT, ValidatorAddress, ValidatorAddressT } from '@radixdlt/account'
 
 export const safelyUnwrapAddress = (addressString: string): AccountAddressT | null => {
   const recipientAddressResult = AccountAddress.fromUnsafe(addressString)
@@ -15,4 +15,12 @@ export const safelyUnwrapValidator = (validatorString: string): ValidatorAddress
     return null
   }
   return validatorAddressRes.value
+}
+
+export const safelyUnwrapRRI = (rriString: string): ResourceIdentifierT | null => {
+  const rriRes = ResourceIdentifier.fromUnsafe(rriString)
+  if (rriRes.isErr()) {
+    return null
+  }
+  return rriRes.value
 }

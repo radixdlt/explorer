@@ -5,6 +5,7 @@ import Transaction from '@/views/Transaction.vue'
 import Validators from '@/views/Validators.vue'
 import NotFound from '@/views/404.vue'
 import Validator from '@/views/Validator.vue'
+import ResourceIdentifier from '@/views/ResourceIdentifier.vue'
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -26,6 +27,14 @@ const routes: Array<RouteRecordRaw> = [
     component: Transaction,
     props: route => ({
       transactionId: route.params.id
+    })
+  },
+  {
+    path: '/tokens/:id',
+    name: 'Tokens',
+    component: ResourceIdentifier,
+    props: route => ({
+      rri: route.params.id
     })
   },
   {
