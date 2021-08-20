@@ -8,19 +8,20 @@
     </div>
   </template>
   <template v-else>
-    <div class="max-w-4xl mx-auto py-8 px-5">
+    <div class="max-w-4xl mx-auto px-5 py-6">
+      <h1 class="my-10 flex justify-between">
+        <div>
+          <span class="text-rGrayDark pr-5">{{ $t('transaction.transactionIdLabel') }}</span>
+          <span class="text-rGrayDarkest font-medium truncate font-mono">{{transaction.txID.toString()}}</span>
+        </div>
+        <div class="flex text-rGrayDark text-xs items-center">
+          <click-to-copy :text="transaction.txID.toString()">
+            <span>{{ $t('wallet.copyAddress') }}</span>
+          </click-to-copy>
+        </div>
+      </h1>
       <div class="bg-rOffwhite border border-rGray rounded-md mb-5">
         <dl class="divide-y divide-gray-200">
-          <div class="py-5 grid grid-cols-4 gap-4">
-            <dt class="text-sm font-light text-rGrayDarker text-right">
-              {{ $t('transaction.transactionIdLabel') }}
-            </dt>
-            <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto font-mono">
-              <click-to-copy :text="transaction.txID.toString()" class="text-rGrayDark flex-row-reverse justify-end">
-                {{transaction.txID.toString()}}
-              </click-to-copy>
-            </dd>
-          </div>
           <div class="py-5 grid grid-cols-4 gap-4">
             <dt class="text-sm font-light text-rGrayDarker text-right">
               {{ $t('transaction.dateLabel') }}
