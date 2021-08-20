@@ -2,7 +2,7 @@
   <span class="relative group cursor-pointer">
     <span v-if="overrideDisplayNumber" @click.stop="copyText">{{ overrideDisplayNumber }}</span>
     <span v-else @click.stop="copyText">{{ displayNumber }}</span>
-    <div class="absolute invisible group-hover:visible -mt-full bg-rGrayLightest text-rBlack bottom-full  text-xs p-1 rounded-sm shadow border border-solid border-rGrayLight">
+    <div class="absolute z-40 invisible group-hover:visible -mt-full bg-rGrayLightest text-rBlack bottom-full  text-xs p-1 rounded-sm shadow border border-solid border-rGrayLight">
       {{ fullNumber }}
     </div>
   </span>
