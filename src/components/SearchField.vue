@@ -55,6 +55,7 @@
 import { defineComponent } from 'vue'
 import {
   safelyUnwrapAddress,
+  safelyUnwrapRRI,
   safelyUnwrapValidator
 } from '@/helpers/validateRadixTypes'
 import { ResourceIdentifier, TransactionIdentifier } from '@radixdlt/application'
@@ -77,7 +78,7 @@ export default defineComponent({
         this.$router.push({ path: `/validators/${term}` })
         this.term = ''
         return
-      } else if (ResourceIdentifier.fromUnsafe(term)) {
+      } else if (safelyUnwrapRRI(term)) {
         this.$router.push({ path: `/tokens/${term}` })
         this.term = ''
         return
