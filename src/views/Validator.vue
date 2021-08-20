@@ -52,8 +52,8 @@
           <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.delegatedStakeLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
-            {{ displayAmount(validator.totalDelegatedStake) }}
+          <dd class="relative font-light text-sm text-rBlack mt-0 col-span-3">
+            <big-amount :amount="validator.totalDelegatedStake" :overrideDisplayNumber="displayAmount(validator.totalDelegatedStake)"/>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -72,7 +72,7 @@
             {{ $t('validator.ownerDelegationLabel') }}
           </dt>
           <dd class="text-sm text-rGrayDarker mt-0 col-span-3">
-            {{ displayAmount(validator.ownerDelegation) }}
+            <big-amount :amount="validator.ownerDelegation" :overrideDisplayNumber="displayAmount(validator.ownerDelegation)"/>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -141,6 +141,7 @@ import { ref, Ref } from '@nopr3d/vue-next-rx'
 import { ReplaySubject, Subscription } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import BigNumber from 'bignumber.js'
+import BigAmount from '@/components/BigAmount.vue'
 import { useRoute, useRouter } from 'vue-router'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import { UInt256, U256 } from '@radixdlt/uint256'
@@ -154,7 +155,8 @@ BigNumber.set({
 export default defineComponent({
   components: {
     LoadingIcon,
-    ClickToCopy
+    ClickToCopy,
+    BigAmount
   },
 
   props: {
