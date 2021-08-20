@@ -11,7 +11,7 @@
     <div class="max-w-4xl mx-auto px-5">
       <h1 class="my-10 flex justify-between">
         <div>
-          <span class="text-rGrayDark pr-5">{{ $t('wallet.headerAddresLabel') }}:</span>
+          <span class="text-rGrayDark pr-2">{{ $t('wallet.headerAddresLabel') }}:</span>
           <span class="text-rGrayDarkest font-medium truncate font-mono">{{ address.toString() }}</span>
         </div>
         <div class="flex text-rGrayDark text-xs items-center">
