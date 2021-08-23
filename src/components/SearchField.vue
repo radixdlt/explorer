@@ -1,9 +1,9 @@
 <template>
   <div>
-    <form class="mt-1 relative rounded-md" @submit.prevent="handleSubmit">
+    <form class="mt-1 relative rounded-md group" @submit.prevent="handleSubmit">
       <button
         type="submit"
-        class="absolute inset-y-0 right-0 flex items-center focus:outline-none hover:bg-rOffwhite hover:bg-opacity-50"
+        class="absolute inset-y-0 right-0 flex items-center focus:outline-none border border-transparent"
       >
         <svg
           width="38"
