@@ -1,8 +1,8 @@
-TARGET ?= https://sandpitnet.radixdlt.com
+NETWORK ?= stokenet
 
 .PHONY: set-env
 set-env:
-	echo "export VUE_APP_API=$(TARGET)" > .envrc
+	@./scripts/set-env.sh $(NETWORK)
 
 .PHONY: dist
 dist:set-env

@@ -7,7 +7,8 @@
 import { defineComponent, Ref } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
 import { Subscription } from 'rxjs'
-import { Radix, NetworkTransactionDemand, NetworkTransactionThroughput, Network } from '@radixdlt/application'
+import { NetworkTransactionDemand, NetworkTransactionThroughput } from '@radixdlt/application'
+import useRadix from '@/composables/useRadix'
 
 export default defineComponent({
   setup () {
@@ -15,11 +16,7 @@ export default defineComponent({
     const demand = ref(0) as Ref<number>
     const transactionHistory = ref({ transactions: [] })
 
-    const radix = Radix
-      .create({
-        network: Network.STOKENET
-      })
-      .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
+    const { radix } = useRadix()
 
     const subs = new Subscription()
 

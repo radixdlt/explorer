@@ -95,6 +95,7 @@ import TokenSymbol from '@/components/TokenSymbol.vue'
 import { mergeMap } from 'rxjs/operators'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import { add, sumAmounts } from '@/helpers/arithmetic'
+import useRadix from '@/composables/useRadix'
 
 const PAGE_SIZE = 50
 
@@ -131,11 +132,7 @@ export default defineComponent({
     const cursorStack = ref([])
     const historyPagination = new Subject<TransactionHistoryOfKnownAddressRequestInput>()
 
-    const radix = Radix
-      .create({
-        network: Network.STOKENET
-      })
-      .connect(process.env.VUE_APP_API || 'https://stokenet.radixdlt.com')
+    const { radix } = useRadix()
 
     const subs = new Subscription()
     const account = new ReplaySubject<AccountAddressT>()
