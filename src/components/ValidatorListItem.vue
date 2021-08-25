@@ -39,7 +39,7 @@
       {{ validator.validatorFee }}%
     </td>
     <td class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center">
-      {{ validator.uptimePercentage }}%
+      {{ (Math.round(validator.uptimePercentage * 10) / 10).toFixed(1) }}%
     </td>
     <td class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center
     flex items-center justify-center">
