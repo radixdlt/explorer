@@ -17,8 +17,6 @@ jobs:
     - name: Build the distribution
       run: |
         export NETWORK="${{github.event.inputs.network_name}}"
-        case "$network" in
-
         NETWORK=$NETWORK make dist
     - id: install-aws-cli
       uses: unfor19/install-aws-cli-action@v1
