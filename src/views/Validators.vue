@@ -3,56 +3,56 @@
     <loading-icon class="text-rGrayDark" />
   </div>
 
-  <div v-else class="flex flex-col max-w-5xl mx-auto py-8 px-5">
+  <div v-else class="flex flex-col max-w-5xl mx-auto py-8 overflow-x-scroll">
     <div v-if="showTestnetWarning" class="text-lg font-bold bg-rBlue text-white text-center mb-12 border border-rBlue rounded-md p-2 py-4 w-full">
        This is a betanet explorer only. Staking currently is only for test purposes and the amounts have no meaning.
     </div>
-    <div class="-my-2 sm:-mx-6 lg:-mx-8">
-      <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
-        <table class="min-w-full">
-          <tr class="bg-rBlue border-l border-r border-rBlue border-solid h-16">
-            <th class="px-4 py-3 text-xs font-medium text-center text-white">
-              <Tooltip textKey="validators.validatorTooltip" class="cursor-default">
+    <div class="">
+      <div class="pt-3 pb-2 align-middle inline-block px-4">
+        <table class="">
+          <thead class="bg-rBlue border-l border-r border-rBlue border-solid h-16">
+            <th class="py-1 text-xs font-medium text-center text-white">
+              <Tooltip textKey="validators.validatorTooltip" :leftmost="true" class="cursor-pointer px-4">
                 {{ $t('validators.validatorLabel') }}
               </Tooltip>
             </th>
-            <th class="px-4 py-3 text-xs font-medium text-white text-center">
-              <Tooltip textKey="validators.stakeTooltip" class="cursor-default">
+            <th class="py-1 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.stakeTooltip" class="cursor-pointer px-4">
                 {{ $t('validators.stakeLabel') }}
               </Tooltip>
             </th>
-            <th class="py-3 md:px-2 text-xs font-medium text-white text-center">
-              <Tooltip textKey="validators.adsTooltip" class="cursor-default">
+            <th class="py-1 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.adsTooltip" class="cursor-pointer md:px-2">
                 {{ $t('validators.adsLabel') }}
               </Tooltip>
             </th>
-            <th class="px-4 py-3 text-xs font-medium text-white text-center">
-              <Tooltip textKey="validators.ownerStakeTooltip" class="cursor-default">
+            <th class="py-1 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.ownerStakeTooltip" class="cursor-pointer px-4">
                 {{ $t('validators.ownerStakeLabel') }}
               </Tooltip>
             </th>
-            <th class="px-4 py-3 text-xs font-medium text-white text-center">
-              <Tooltip textKey="validators.feePercentTooltip" class="cursor-default">
+            <th class="py-1 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.feePercentTooltip" class="cursor-pointer px-4">
                 {{ $t('validators.feePercentLabel') }}
               </Tooltip>
             </th>
-            <th class="px-4 py-3 text-xs font-medium text-white text-center">
-              <Tooltip textKey="validators.recentUptimeTooltip" class="cursor-default">
-                {{ $t('validators.recentUptimeLabel') }}
+            <th class="py-1 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.recentUptimeTooltip" class="cursor-pointer px-4">
+                <span class="whitespace-nowrap">{{ $t('validators.recentUptimeLabel') }}</span>
               </Tooltip>
             </th>
-            <th class="px-4 py-3 text-xs font-medium text-white text-center">
-              <Tooltip textKey="validators.addressTooltip" class="cursor-default">
+            <th class="py-1 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.addressTooltip" class="cursor-pointer px-4">
                 {{ $t('validators.addressLabel') }}
               </Tooltip>
             </th>
-            <th class="px-2 py-3 text-xs font-medium text-white text-center">
-              <Tooltip textKey="validators.websiteTooltip" class="cursor-default">
+            <th class="py-1 text-xs font-medium text-white text-center">
+              <Tooltip textKey="validators.websiteTooltip" :rightmost="true" class="cursor-pointer px-2">
                 {{ $t('validators.websiteLabel') }}
               </Tooltip>
             </th>
-          </tr>
-
+          </thead>
+          <tbody>
           <validator-list-item
             v-for="(validator, i) in fivePercentStakeValidators"
             :key="i"
@@ -133,6 +133,7 @@
             :validator="validator"
             :hideUptime="true"
           />
+        </tbody>
         </table>
       </div>
     </div>

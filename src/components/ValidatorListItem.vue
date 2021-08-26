@@ -19,13 +19,13 @@
       <span v-if="percentStaked" class="text-rGrayDark ml-1"> ({{ percentStaked }}%) </span>
     </td>
     <td class="py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center">
-      <Tooltip v-if="validator.isExternalStakeAccepted" textKey="validator.greenTooltip" class="cursor-default">
+      <Tooltip v-if="validator.isExternalStakeAccepted" textKey="validator.greenTooltip" class="cursor-default inline-flex justify-center">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="7" cy="7" r="6.5" transform="rotate(90 7 7)" fill="#00C389" stroke="#00C389"/>
           <path d="M6.00061 10.4128L3.5 7.9121L4.24235 7.16968L5.94181 8.86893L9.94665 4.2L10.7437 4.88362L6.00061 10.4128Z" fill="white"/>
         </svg>
       </Tooltip>
-      <Tooltip v-else textKey="validator.yellowTooltip" class="cursor-default">
+      <Tooltip v-else textKey="validator.yellowTooltip" class="cursor-default inline-flex justify-center">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="7" cy="7" r="7" transform="rotate(90 7 7)" fill="#F9D100"/>
           <path d="M3 7H11" stroke="white" stroke-width="1.5"/>
