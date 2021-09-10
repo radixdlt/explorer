@@ -58,7 +58,6 @@
             :key="i"
             :validator="validator"
             :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
-            class="bg-white opacity-30"
           />
 
           <tr v-if="topValidators.length > 0" class="h-16 text-center border-l
@@ -90,7 +89,6 @@
             :key="i"
             :validator="validator"
             :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
-            class="bg-white"
           />
 
           <tr class="bg-rOffwhite text-rGrayDark text-center h-12 border-l border-r border-solid border-rGrayLightest">
@@ -100,7 +98,6 @@
             v-for="(validator, i) in bottomValidators"
             :key="i"
             :validator="validator"
-            class="bg-white"
           />
         </table>
       </div>
