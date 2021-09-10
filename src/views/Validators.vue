@@ -54,19 +54,20 @@
           </tr>
 
           <validator-list-item
-            v-for="(validator, i) in topValidators"
+            v-for="(validator, i) in fivePercentStakeValidators"
             :key="i"
             :validator="validator"
             :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
           />
 
-          <tr v-if="topValidators.length > 0" class="h-16 text-center border-l
-          border-solid border-rGreenMuted">
-            <td colspan="1" class="bg-rGreenMuted border-b-4 border-l-0 border-solid border-rGreen
+          <tr v-if="fivePercentStakeValidators.length > 0" class="h-16 text-center border-l
+          border-solid border-yellow-600">
+            <td colspan="1" class="bg-yellow-600 border-b-4 border-l-0
+            border-solid border-yellow-500
             font-bold text-white">
               <div class="flex flex-row items-center justify-center">
                 <IconArrow class="transform rotate-180" />
-                <span class="px-2">Stake</span>
+                <span class="px-2">Not Preferred</span>
                 <IconArrow class="transform rotate-180" />
               </div>
             </td>
@@ -79,6 +80,38 @@
               <div class="flex flex-row items-center justify-center">
                 <IconArrow />
                 <span class="px-2">Do Not Stake</span>
+                <IconArrow />
+              </div>
+            </td>
+          </tr>
+
+          <validator-list-item
+            v-for="(validator, i) in threePercentStakeValidators"
+            :key="i"
+            :validator="validator"
+            :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
+          />
+
+          <tr v-if="threePercentStakeValidators.length > 0" class="h-16 text-center border-l
+          border-solid border-rGreenMuted">
+            <td colspan="1" class="bg-rGreenMuted border-b-4 border-l-0 border-solid border-rGreen
+            font-bold text-white">
+              <div class="flex flex-row items-center justify-center">
+                <IconArrow class="transform rotate-180" />
+                <span class="px-2">Stake</span>
+                <IconArrow class="transform rotate-180" />
+              </div>
+            </td>
+            <td class='py-4 bg-rBlack text-white text-center h-16 divide-y
+            text-sm border-b-4 border-solid border-rBlack' colspan="5">
+              The above validators already have a medium amount of stake.<span
+              class="font-bold"> It is preferred to stake to validators below this line.</span> Click <a href="https://learn.radixdlt.com/article/how-should-i-choose-validators-to-stake-to" class="border-none underline"> here</a> for more information on responsible staking.
+            </td>
+            <td class="bg-yellow-600 border-b-4 border-solid border-yellow-500
+            font-bold text-white text-center" colspan="2">
+              <div class="flex flex-row items-center justify-center">
+                <IconArrow />
+                <span class="px-2">Not Preferred</span>
                 <IconArrow />
               </div>
             </td>
@@ -133,7 +166,8 @@ export default defineComponent({
 
   setup () {
     const validators: Ref<Validators> = ref({ validators: [], cursor: '' })
-    const topValidators: Ref<Array<Validator>> = ref([])
+    const fivePercentStakeValidators: Ref<Array<Validator>> = ref([])
+    const threePercentStakeValidators: Ref<Array<Validator>> = ref([])
     const middleValidators: Ref<Array<Validator>> = ref([])
     const bottomValidators: Ref<Array<Validator>> = ref([])
     const isLoading: Ref<boolean> = ref(true)
@@ -155,13 +189,28 @@ export default defineComponent({
         isLoading.value = false
         totalStaked.value = validatorsRes.validators.slice(0, 100).reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
 
-        topValidators.value = validatorsRes.validators.filter(v => stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 5)
-        middleValidators.value = validatorsRes.validators.slice(topValidators.value.length, 100)
+        fivePercentStakeValidators.value = validatorsRes.validators.filter(v =>
+          stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 5)
+        threePercentStakeValidators.value = validatorsRes.validators.filter(v =>
+          stakePercentage(v.totalDelegatedStake, totalStaked.value) < 5 &&
+        stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 3)
+        middleValidators.value =
+        validatorsRes.validators.slice(fivePercentStakeValidators.value.length +
+        threePercentStakeValidators.value.length, 100)
         bottomValidators.value = validatorsRes.validators.slice(100)
       })
       .add(subs)
 
-    return { validators, isLoading, totalStaked, topValidators, middleValidators, bottomValidators, showTestnetWarning }
+    return {
+      validators,
+      isLoading,
+      totalStaked,
+      fivePercentStakeValidators,
+      threePercentStakeValidators,
+      middleValidators,
+      bottomValidators,
+      showTestnetWarning
+    }
   },
 
   methods: {
