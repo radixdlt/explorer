@@ -1,6 +1,6 @@
 <template>
   <tr class="bg-white border-l border-r border-solid
-  border-rGrayLightest text-left">
+  border-rGrayLightest text-left" :class="{ 'opacity-30': percentStaked >= 3 }">
     <td class="px-4 py-4 h-14 bg-rGrayLight border-l border-r border-solid
     border-rGrayLight">
       <router-link class="whitespace-nowrap" :to="`/validators/${validator.address.toString()}`">
@@ -57,7 +57,7 @@
       </a>
     </td>
   </tr>
-  <tr class="p-0">
+  <tr class="p-0" :class="{ 'opacity-30' : percentStaked >= 3 }">
     <td colspan="1" class="h-px bg-rGrayLight p-0"></td>
     <td colspan="7" class="h-px bg-gray-200 p-0 border-r border-solid
     border-rGrayLightest"></td>
