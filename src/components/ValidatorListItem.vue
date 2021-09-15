@@ -39,7 +39,7 @@
       {{ validator.validatorFee }}%
     </td>
     <td class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center">
-      {{ (Math.round(validator.uptimePercentage * 10) / 10).toFixed(1) }}%
+      {{ uptime }}
     </td>
     <td class="px-4 py-4 h-14 whitespace-nowrap text-sm text-rBlack text-center
     flex items-center justify-center">
@@ -86,6 +86,11 @@ export default defineComponent({
     percentStaked: {
       type: String,
       required: false
+    },
+    hideUptime: {
+      type: Boolean,
+      required: false,
+      default: false
     }
   },
 
@@ -99,6 +104,11 @@ export default defineComponent({
     },
     validatorURL (): string {
       return `/#/validators/${this.validator.address.toString()}`
+    },
+    uptime (): string {
+      return this.hideUptime
+        ? '-'
+        : `${(Math.round(Number(this.validator.uptimePercentage) * 10) / 10).toFixed(1)}%`
     }
   },
 

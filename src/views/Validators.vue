@@ -131,6 +131,7 @@
             v-for="(validator, i) in bottomValidators"
             :key="i"
             :validator="validator"
+            :hideUptime="true"
           />
         </table>
       </div>
@@ -194,9 +195,7 @@ export default defineComponent({
         threePercentStakeValidators.value = validatorsRes.validators.filter(v =>
           stakePercentage(v.totalDelegatedStake, totalStaked.value) < 5 &&
         stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 3)
-        middleValidators.value =
-        validatorsRes.validators.slice(fivePercentStakeValidators.value.length +
-        threePercentStakeValidators.value.length, 100)
+        middleValidators.value = validatorsRes.validators.slice(fivePercentStakeValidators.value.length + threePercentStakeValidators.value.length, 100)
         bottomValidators.value = validatorsRes.validators.slice(100)
       })
       .add(subs)
