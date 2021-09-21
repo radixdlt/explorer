@@ -83,11 +83,11 @@
 <script lang="ts">
 import { defineComponent, Ref, watch, onUnmounted } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { Radix, Token, SimpleTokenBalances, SimpleTokenBalance, StakePositions, StakePosition, UnstakePositions, TransactionHistoryOfKnownAddressRequestInput } from '@radixdlt/application'
-import { combineLatest, interval, ReplaySubject, Subject, Subscription } from 'rxjs'
+import { Token, SimpleTokenBalances, SimpleTokenBalance, StakePositions, StakePosition, UnstakePositions, TransactionHistoryOfKnownAddressRequestInput } from '@radixdlt/application'
+import { combineLatest, ReplaySubject, Subject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
 import { AccountAddress, AccountAddressT } from '@radixdlt/account'
-import { Amount, AmountT, Network } from '@radixdlt/primitives'
+import { Amount, AmountT } from '@radixdlt/primitives'
 import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
@@ -199,16 +199,15 @@ export default defineComponent({
       ))
 
     // Fetch history when user navigates to next page and every 5 seconds
-    const fetchTXHistoryTrigger = combineLatest<[TransactionHistoryOfKnownAddressRequestInput, AccountAddressT, number]>([
+    const fetchTXHistoryTrigger = combineLatest<[TransactionHistoryOfKnownAddressRequestInput, AccountAddressT]>([
       historyPagination.asObservable(),
-      account,
-      interval(5 * 1_000)
+      account
     ])
 
     // Get transaction history for account
     subs.add(fetchTXHistoryTrigger
       .pipe(
-        mergeMap(([params, account]: [TransactionHistoryOfKnownAddressRequestInput, AccountAddressT, number]) => {
+        mergeMap(([params, account]: [TransactionHistoryOfKnownAddressRequestInput, AccountAddressT]) => {
           return radix.ledger.transactionHistory({
             ...params,
             address: account
