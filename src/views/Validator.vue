@@ -32,7 +32,7 @@
             {{ $t('validator.validatorUrlLabel') }}
           </dt>
           <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto">
-            <a v-if="validator.infoURL" :href="validator.infoURL" target="__blank" class="text-rBlue">
+            <a v-if="validator.infoURL && validatedValidatorUrl" :href="validator.infoURL" target="__blank" class="text-rBlue">
               {{validator.infoURL.toString()}}
             </a>
             <span v-else> - </span>
@@ -150,6 +150,7 @@ import ClickToCopy from '@/components/ClickToCopy.vue'
 import { UInt256, U256 } from '@radixdlt/uint256'
 import { mergeMap } from 'rxjs/operators'
 import useRadix from '@/composables/useRadix'
+import { checkValidatorUrlExploitable } from '@/helpers/urlHelpers'
 
 BigNumber.set({
   ROUNDING_MODE: BigNumber.ROUND_FLOOR,
@@ -264,6 +265,13 @@ export default defineComponent({
       } else {
         return '0'
       }
+    },
+
+    validatedValidatorUrl (): boolean {
+      if (!this.validator) {
+        return false
+      }
+      return checkValidatorUrlExploitable(this.validator.infoURL.toString())
     }
   },
 

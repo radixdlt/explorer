@@ -51,7 +51,7 @@
     </td>
     <td class="h-14 whitespace-nowrap text-sm text-rBlack bg-rOffwhite
     text-center">
-      <a v-if="this.validator.infoURL" :href="this.validator.infoURL" target="__blank">
+      <a v-if="this.validator.infoURL && validatedValidatorUrl" :href="this.validator.infoURL" target="__blank">
         <svg width="13" height="13" viewBox="0 0 14 14" fill="none"
         xmlns="http://www.w3.org/2000/svg" class="m-auto">
           <path d="M3.66797 3.60429H10.9101V10.8464" stroke="#7A99AC" stroke-miterlimit="10"/>
@@ -74,6 +74,7 @@ import { Validator, AmountT } from '@radixdlt/application'
 import BigNumber from 'bignumber.js'
 import { formatValidatorAddressForDisplay } from '@/helpers/formatter'
 import Tooltip from '@/components/Tooltip.vue'
+import { checkValidatorUrlExploitable } from '@/helpers/urlHelpers'
 
 export default defineComponent({
   components: {
@@ -115,6 +116,12 @@ export default defineComponent({
       return this.hideUptime
         ? '-'
         : `${this.uptime}%`
+    },
+    validatedValidatorUrl (): boolean {
+      if (!this.validator) {
+        return false
+      }
+      return checkValidatorUrlExploitable(this.validator.infoURL.toString())
     }
   },
 
