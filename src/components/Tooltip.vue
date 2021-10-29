@@ -1,12 +1,15 @@
 <template>
-  <div class="tooltip-box">
+  <div class="relative inline-block group w-full py-2">
     <slot />
     <div
-      class="tooltip"
+      class="text-rGrayMed border border-solid border-rGrayMed py-1 px-px rounded invisible group-hover:visible absolute z-10 bg-rGrayLightest -mt-full bottom-full w-60 transform"
+      :class="{
+        'right-0 -mr-2': rightmost,
+        'left-0 -ml-2': leftmost,
+        '-translate-x-1/2 left-1/2': !rightmost && !leftmost
+      }"
     >
-      <span
-        class="text"
-      >{{ $t(textKey) }}</span>
+      <span class="text">{{ $t(textKey) }}</span>
     </div>
   </div>
 </template>
@@ -20,42 +23,19 @@ const Tooltip = defineComponent({
     textKey: {
       type: String,
       required: true
+    },
+    rightmost: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    leftmost: {
+      type: Boolean,
+      required: false,
+      default: false
     }
   }
 })
 
 export default Tooltip
 </script>
-
-<style scoped>
-.tooltip-box {
-  position: relative;
-  display: inline-block;
-}
-
-.tooltip-box:hover .tooltip{
-  opacity: 1;
-}
-
-.tooltip {
-  color: #4F758B;
-  border: #4F758B 1px solid;
-  text-align: center;
-  padding: 5px 0;
-  border-radius: 4px;
-
-  width: 240px;
-  bottom: 150%;
-  left: 50%;
-  margin-left: -120px;
-
-  opacity: 0;
-  transition: opacity 1s;
-
-  position: absolute;
-  z-index: 1;
-
-  background: #F7F7FD;
-}
-
-</style>
