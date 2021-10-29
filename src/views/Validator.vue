@@ -63,11 +63,7 @@
           <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.stakePercentLabel') }}
           </dt>
-          <dd v-if="showStakePercentage" class="font-light text-sm text-rBlack mt-0 col-span-3">
-            {{ stakePercentage }}%
-          </dd>
-          <dd v-else class="font-light text-sm text-rBlack mt-0 col-span-3">
-            Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-3" v-html="stakePercentageContent">
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -250,12 +246,14 @@ export default defineComponent({
       }
       return ''
     },
-    showStakePercentage (): boolean {
-      if (this.validators && this.validator) {
+    stakePercentageContent (): string {
+      if (!this.validators || this.validators.length <= 0 || !this.validator) return this.$t('general.loading')
+      else {
         const maybeVal = this.validators.find(v => v.address.toString() === this.validator.address.toString())
         return maybeVal !== undefined
+          ? `${this.stakePercentage}%`
+          : 'Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake'
       }
-      return false
     },
     stakePercentage ():string {
       if (this.validator) {
