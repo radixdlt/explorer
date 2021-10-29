@@ -51,13 +51,22 @@
     </td>
     <td class="h-14 whitespace-nowrap text-sm text-rBlack bg-rOffwhite
     text-center">
-      <a v-if="this.validator.infoURL && validatedValidatorUrl" :href="this.validator.infoURL" target="__blank">
-        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"
-        xmlns="http://www.w3.org/2000/svg" class="m-auto">
-          <path d="M3.66797 3.60429H10.9101V10.8464" stroke="#7A99AC" stroke-miterlimit="10"/>
-          <path d="M10.9096 3.60429L3.60449 10.9095" stroke="#7A99AC" stroke-miterlimit="10"/>
-        </svg>
-      </a>
+      <template v-if="this.validator.infoURL && validatedValidatorUrl">
+        <Tooltip
+          textKey="validators.validatorWarning"
+          class="cursor-default inline-flex justify-center"
+          :isWarning="true"
+          :rightmost="true"
+        >
+          <a :href="this.validator.infoURL" target="__blank">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"
+            xmlns="http://www.w3.org/2000/svg" class="m-auto">
+              <path d="M3.66797 3.60429H10.9101V10.8464" stroke="#7A99AC" stroke-miterlimit="10"/>
+              <path d="M10.9096 3.60429L3.60449 10.9095" stroke="#7A99AC" stroke-miterlimit="10"/>
+            </svg>
+          </a>
+        </Tooltip>
+      </template>
     </td>
   </tr>
   <tr class="p-0" :class="{ 'opacity-30' : percentStaked >= 3 }">
