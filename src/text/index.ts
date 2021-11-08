@@ -161,7 +161,8 @@ const messages = {
       recentUptimeTooltip: 'The % of consensus "proposals" successfully made by the validator over the past two weeks',
       addressTooltip: 'The validator ID address used if you wish to delegate stake to this validator',
       websiteTooltip: 'An unverified URL provided by the validator node-runner intended to provide information about their node',
-      feePercentTooltip: 'A percentage taken by the validator from the total XRD emissions otherwise due to the validator node’s stakers'
+      feePercentTooltip: 'A percentage taken by the validator from the total XRD emissions otherwise due to the validator node’s stakers',
+      validatorWarning: 'This URL was provided by the node-runner and is unverified. Click at your own risk.'
     },
     validator: {
       validatorAddressLabel: 'Validator Address',

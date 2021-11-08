@@ -31,10 +31,17 @@
           <dt class="text-sm font-light text-rGrayDarker text-right">
             {{ $t('validator.validatorUrlLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto">
-            <a v-if="validator.infoURL && validatedValidatorUrl" :href="validator.infoURL" target="__blank" class="text-rBlue">
-              {{validator.infoURL.toString()}}
-            </a>
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center">
+              <Tooltip
+                v-if="validator.infoURL && validatedValidatorUrl"
+                textKey="validators.validatorWarning"
+                :isWarning="true"
+                :leftmost="true"
+              >
+                <a :href="validator.infoURL" target="__blank" class="text-rBlue block -my-2">
+                  {{validator.infoURL.toString()}}
+                </a>
+              </Tooltip>
             <span v-else> - </span>
           </dd>
         </div>
@@ -141,6 +148,7 @@ import { ReplaySubject, Subscription } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import BigNumber from 'bignumber.js'
 import BigAmount from '@/components/BigAmount.vue'
+import Tooltip from '@/components/Tooltip.vue'
 import { useRoute, useRouter } from 'vue-router'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import { UInt256, U256 } from '@radixdlt/uint256'
@@ -155,9 +163,10 @@ BigNumber.set({
 
 export default defineComponent({
   components: {
-    LoadingIcon,
+    BigAmount,
     ClickToCopy,
-    BigAmount
+    LoadingIcon,
+    Tooltip
   },
 
   props: {

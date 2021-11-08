@@ -2,14 +2,16 @@
   <div class="relative inline-block group w-full py-2">
     <slot />
     <div
-      class="text-rGrayMed border border-solid border-rGrayMed py-1 px-px rounded invisible group-hover:visible absolute z-10 bg-rGrayLightest -mt-full bottom-full w-60 transform"
+      class=" border border-solid py-1 px-1 rounded invisible group-hover:visible absolute z-10 bg-rGrayLightest -mt-full bottom-full w-60 transform"
       :class="{
         'right-0 -mr-2': rightmost,
         'left-0 -ml-2': leftmost,
-        '-translate-x-1/2 left-1/2': !rightmost && !leftmost
+        '-translate-x-1/2 left-1/2': !rightmost && !leftmost,
+        'text-rGrayMed border-rGrayMed': !isWarning,
+        'text-rRed border-rRed': isWarning
       }"
     >
-      <span class="text">{{ $t(textKey) }}</span>
+      <span class="text whitespace-normal">{{ $t(textKey) }}</span>
     </div>
   </div>
 </template>
@@ -30,6 +32,11 @@ const Tooltip = defineComponent({
       default: false
     },
     leftmost: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    isWarning: {
       type: Boolean,
       required: false,
       default: false
