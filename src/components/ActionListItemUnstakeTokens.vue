@@ -40,11 +40,11 @@ const ActionListItemUnstakeTokens = defineComponent({
 
   computed: {
     validatorURL (): string {
-      return `/validators/${this.action.validator.toString()}`
+      return `/validators/${this.action.from_validator.toString()}`
     },
 
     shortenedAddress (): string {
-      return formatValidatorAddressForDisplay(this.action.validator)
+      return formatValidatorAddressForDisplay(this.action.from_validator)
     }
   }
 })

@@ -1,5 +1,5 @@
 import { ref, computed, ComputedRef } from 'vue'
-import { HRP, Network, Radix, RadixT } from '@radixdlt/application'
+import { HRP, Network, Radix } from '@radixdlt/application'
 
 export type ChosenNetworkT = {
   network: Network
@@ -9,17 +9,17 @@ export type ChosenNetworkT = {
 
 export const network = (networkName: Network): ChosenNetworkT => {
   let response: ChosenNetworkT
-  if (networkName === 'STOKENET') {
+  if (networkName === 'stokenet') {
     response = {
       network: Network.STOKENET,
       networkURL: 'https://stokenet.radixdlt.com',
-      preamble: HRP.STOKENET.account
+      preamble: HRP.stokenet.account
     }
-  } else if (networkName === 'MAINNET') {
+  } else if (networkName === 'mainnet') {
     response = {
       network: Network.MAINNET,
       networkURL: 'https://mainnet.radixdlt.com',
-      preamble: HRP.MAINNET.account
+      preamble: HRP.mainnet.account
     }
   } else {
     throw new Error(`Invalid Network Name ${networkName} Provided`)
@@ -27,7 +27,7 @@ export const network = (networkName: Network): ChosenNetworkT => {
   return response
 }
 
-let radix: RadixT = Radix.create()
+let radix: ReturnType<typeof Radix.create> = Radix.create()
 
 const connected = ref(false)
 const net = process.env.VUE_APP_NETWORK
@@ -40,7 +40,7 @@ const activeNetwork = ref(network(net as Network).network)
 
 interface useRadixInterface {
   connected: ComputedRef<boolean>;
-  radix: RadixT;
+  radix: ReturnType<typeof Radix.create>;
   network: ComputedRef<Network>;
   establishConnection: () => Promise<void>
 }

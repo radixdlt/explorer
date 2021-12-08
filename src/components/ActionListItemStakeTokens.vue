@@ -46,7 +46,7 @@ const ActionListItemStakeTokens = defineComponent({
 
   computed: {
     validatorURL (): string {
-      return `/validators/${this.action.validator.toString()}`
+      return `/validators/${this.action.to_validator.toString()}`
     }
   }
 })

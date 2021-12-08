@@ -55,16 +55,16 @@ const ActionListItemTransferTokens = defineComponent({
 
   computed: {
     toAddress (): string {
-      return `/accounts/${this.action.to.toString()}`
+      return `/accounts/${this.action.to_account.toString()}`
     },
 
     isRecipient (): boolean {
       if (!this.activeAddress) return false
-      return this.action.to.toString() === this.activeAddress.toString()
+      return this.action.to_account.toString() === this.activeAddress.toString()
     },
 
     fromAddress (): string {
-      return `/accounts/${this.action.from.toString()}`
+      return `/accounts/${this.action.from_account.toString()}`
     }
   },
 

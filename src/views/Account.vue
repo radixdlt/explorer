@@ -83,8 +83,8 @@
 <script lang="ts">
 import { defineComponent, Ref, watch, onUnmounted } from 'vue'
 import { ref } from '@nopr3d/vue-next-rx'
-import { Token, SimpleTokenBalances, SimpleTokenBalance, StakePositions, StakePosition, UnstakePositions, TransactionHistoryOfKnownAddressRequestInput } from '@radixdlt/application'
-import { combineLatest, ReplaySubject, Subject, Subscription } from 'rxjs'
+import { Token, SimpleTokenBalances, SimpleTokenBalance, StakePosition, TransactionHistoryOfKnownAddressRequestInput } from '@radixdlt/application'
+import { combineLatest, Observable, ReplaySubject, Subject, Subscription } from 'rxjs'
 import { useRoute, useRouter } from 'vue-router'
 import { AccountAddress, AccountAddressT } from '@radixdlt/account'
 import { Amount, AmountT } from '@radixdlt/primitives'
@@ -96,6 +96,7 @@ import { mergeMap } from 'rxjs/operators'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import { add, sumAmounts } from '@/helpers/arithmetic'
 import useRadix from '@/composables/useRadix'
+type Observed<O> = O extends Observable<infer T> ? T : never
 
 const PAGE_SIZE = 50
 
@@ -116,9 +117,17 @@ export default defineComponent({
   },
 
   setup (props) {
-    const tokenBalances: Ref<Array<SimpleTokenBalance>> = ref({ tokenBalances: [] })
+    const { radix } = useRadix()
+
+    type StakePositions = Observed<ReturnType<typeof radix.ledger.stakesForAddress>>
+    type UnstakePositions = Observed<ReturnType<typeof radix.ledger.unstakesForAddress>>
+    type TokenBalances = Observed<ReturnType<typeof radix.ledger.tokenBalancesForAddress>>
+
+    const tokenBalances: Ref<TokenBalances> = ref({ tokenBalances: [] })
+
     const transactionHistory = ref({ transactions: [] })
     const activeStakes: Ref<StakePositions> = ref([])
+
     const activeUnstakes: Ref<UnstakePositions> = ref([])
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
@@ -131,8 +140,6 @@ export default defineComponent({
     const canGoNext: Ref<boolean> = ref(false)
     const cursorStack = ref([])
     const historyPagination = new Subject<TransactionHistoryOfKnownAddressRequestInput>()
-
-    const { radix } = useRadix()
 
     const subs = new Subscription()
     const account = new ReplaySubject<AccountAddressT>()
@@ -189,8 +196,8 @@ export default defineComponent({
         radix.ledger.tokenBalancesForAddress(account)
       ))
       .subscribe(
-        (tokenBalancesRes: SimpleTokenBalances) => {
-          tokenBalances.value = tokenBalancesRes.tokenBalances
+        (tokenBalancesRes: TokenBalances) => {
+          tokenBalances.value = tokenBalancesRes
           tokenBalanceIsValid.value = true
         },
         (e: Error) => {
@@ -215,7 +222,7 @@ export default defineComponent({
         })
       )
       .subscribe(
-        (transactionHistoryRes) => {
+        (transactionHistoryRes: ) => {
           transactionHistory.value = transactionHistoryRes
           transactionHistoryIsValid.value = true
           if (transactionHistoryRes.cursor && transactionHistoryRes.transactions.length === PAGE_SIZE) {
