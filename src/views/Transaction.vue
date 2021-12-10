@@ -73,8 +73,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, Ref, onUnmounted, watch } from 'vue'
-import { ref } from '@nopr3d/vue-next-rx'
+import { defineComponent, Ref, onUnmounted, watch, ref } from 'vue'
 import { SimpleExecutedTransaction, TransactionIdentifier, TransactionIdentifierT, Message } from '@radixdlt/application'
 import { ReplaySubject, Subscription } from 'rxjs'
 import { useRouter } from 'vue-router'
@@ -117,38 +116,38 @@ export default defineComponent({
     const subs = new Subscription()
     const identifier = new ReplaySubject<TransactionIdentifierT>()
 
-    try {
-      // Wrap this in a try/catch because .create will throw an error with an invalid hex string
-      const initialIdentifier = TransactionIdentifier.create(props.transactionId.toString())
-      if (initialIdentifier.isOk()) {
-        identifier.next(initialIdentifier.value)
-        loading.value = true
-      }
+    // try {
+    //   // Wrap this in a try/catch because .create will throw an error with an invalid hex string
+    //   const initialIdentifier = TransactionIdentifier.create(props.transactionId.toString())
+    //   if (initialIdentifier.isOk()) {
+    //     identifier.next(initialIdentifier.value)
+    //     loading.value = true
+    //   }
 
-      // Update account and address values if the url params change
-      watch(() => props.transactionId, (id) => {
-        const newIdentifier = TransactionIdentifier.create(id.toString())
-        if (newIdentifier.isOk()) {
-          identifier.next(newIdentifier.value)
-          loading.value = true
-        }
-      })
-    } catch (caughtError) {
-      error.value = caughtError
-    }
+    //   // Update account and address values if the url params change
+    //   watch(() => props.transactionId, (id) => {
+    //     const newIdentifier = TransactionIdentifier.create(id.toString())
+    //     if (newIdentifier.isOk()) {
+    //       identifier.next(newIdentifier.value)
+    //       loading.value = true
+    //     }
+    //   })
+    // } catch (caughtError) {
+    //   error.value = caughtError
+    // }
 
-    identifier
-      .pipe((mergeMap((identifier: TransactionIdentifierT) =>
-        radix.ledger.lookupTransaction(identifier)
-      )))
-      .subscribe(
-        (txs: SimpleExecutedTransaction) => {
-          transaction.value = txs
-          loading.value = false
-        },
-        (e: Error) => { error.value = e }
-      )
-      .add(subs)
+    // identifier
+    //   .pipe((mergeMap((identifier: TransactionIdentifierT) =>
+    //     radix.ledger.lookupTransaction(identifier)
+    //   )))
+    //   .subscribe(
+    //     (txs: SimpleExecutedTransaction) => {
+    //       transaction.value = txs
+    //       loading.value = false
+    //     },
+    //     (e: Error) => { error.value = e }
+    //   )
+    //   .add(subs)
 
     watch(() => error.value, () => {
       router.push({ path: '/404', query: { term: props.transactionId } })
@@ -161,12 +160,13 @@ export default defineComponent({
 
   computed: {
     sentAt (): string {
-      return DateTime.fromJSDate(this.transaction.sentAt).toLocaleString(DateTime.DATETIME_SHORT)
+      // return DateTime.fromJSDate(this.transaction.sentAt).toLocaleString(DateTime.DATETIME_SHORT)
+      return ''
     },
 
     messageState (): string | null {
-      if (!this.transaction.message) { return null }
-      if (Message.isEncrypted(this.transaction.message)) { return 'encrypted' }
+      // if (!this.transaction || !this.transaction.message) { return null }
+      // if (Message.isEncrypted(this.transaction.message)) { return 'encrypted' }
       return 'plaintext'
     },
 

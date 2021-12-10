@@ -114,14 +114,13 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, Ref, onUnmounted, watch } from 'vue'
-import { Radix, ResourceIdentifier, ResourceIdentifierT, Token, Network } from '@radixdlt/application'
+import { defineComponent, Ref, onUnmounted, watch, ref } from 'vue'
+import { ResourceIdentifier, ResourceIdentifierT, Token } from '@radixdlt/application'
 import { ReplaySubject, Subscription } from 'rxjs'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute, useRouter, onBeforeRouteUpdate } from 'vue-router'
 import BigAmount from '@/components/BigAmount.vue'
 import TokenSymbol from '@/components/TokenSymbol.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
-import { ref } from '@nopr3d/vue-next-rx'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import { mergeMap } from 'rxjs/operators'
 import useRadix from '@/composables/useRadix'
@@ -149,43 +148,47 @@ export default defineComponent({
     const router = useRouter()
     const { radix } = useRadix()
 
+    onBeforeRouteUpdate(async (to) => {
+      console.log('before update', to.params.rri)
+    })
+
     const subs = new Subscription()
     const identifier = new ReplaySubject<ResourceIdentifierT>()
 
-    try {
-      const initialIdentifier = ResourceIdentifier.fromUnsafe(props.rri.toString())
-      if (initialIdentifier.isOk()) {
-        identifier.next(initialIdentifier.value)
-        loading.value = true
-      } else router.push({ path: '/404', query: { term: props.rri } })
+    // try {
+    //   const initialIdentifier = ResourceIdentifier.fromUnsafe(props.rri.toString())
+    //   if (initialIdentifier.isOk()) {
+    //     identifier.next(initialIdentifier.value)
+    //     loading.value = true
+    //   } else router.push({ path: '/404', query: { term: props.rri } })
 
-      // Update account and address values if the url params change
-      watch(() => props.rri, (newId) => {
-        const newIdentifier = ResourceIdentifier.fromUnsafe(newId.toString())
-        if (newIdentifier.isOk()) {
-          identifier.next(newIdentifier.value)
-          loading.value = true
-        } else router.push({ path: '/404', query: { term: route.params.rri } })
-      })
-    } catch (error) {
-      router.push({ path: '/404', query: { term: props.rri } })
-    }
+    //   // Update account and address values if the url params change
+    //   watch(() => props.rri, (newId) => {
+    //     const newIdentifier = ResourceIdentifier.fromUnsafe(newId.toString())
+    //     if (newIdentifier.isOk()) {
+    //       identifier.next(newIdentifier.value)
+    //       loading.value = true
+    //     } else router.push({ path: '/404', query: { term: route.params.rri } })
+    //   })
+    // } catch (error) {
+    //   router.push({ path: '/404', query: { term: props.rri } })
+    // }
 
-    identifier
-      .pipe((mergeMap((identifier: ResourceIdentifierT) =>
-        radix.ledger.tokenInfo(identifier)
-      )))
-      .subscribe((token: Token) => {
-        resourceIdentifier.value = token
-        loading.value = false
-      },
-      (e: Error) => {
-        error.value = e
-      }
-      )
-      .add(subs)
+    // identifier
+    //   .pipe((mergeMap((identifier: ResourceIdentifierT) =>
+    //     radix.ledger.tokenInfo(identifier)
+    //   )))
+    //   .subscribe((token: Token) => {
+    //     resourceIdentifier.value = token
+    //     loading.value = false
+    //   },
+    //   (e: Error) => {
+    //     error.value = e
+    //   }
+    //   )
+    //   .add(subs)
 
-    onUnmounted(() => subs.unsubscribe())
+    // onUnmounted(() => subs.unsubscribe())
     return { resourceIdentifier, error, loading }
   }
 })

@@ -141,9 +141,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, watch, onUnmounted } from 'vue'
-import { Validator, ValidatorAddress, ValidatorAddressT, Validators, AmountT } from '@radixdlt/application'
-import { ref, Ref } from '@nopr3d/vue-next-rx'
+import { defineComponent, watch, onUnmounted, ref, Ref } from 'vue'
+import { Amount, Validator, ValidatorAddress, ValidatorAddressT, Validators, AmountT } from '@radixdlt/application'
 import { ReplaySubject, Subscription } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import BigNumber from 'bignumber.js'
@@ -151,7 +150,6 @@ import BigAmount from '@/components/BigAmount.vue'
 import Tooltip from '@/components/Tooltip.vue'
 import { useRoute, useRouter } from 'vue-router'
 import ClickToCopy from '@/components/ClickToCopy.vue'
-import { UInt256, U256 } from '@radixdlt/uint256'
 import { mergeMap } from 'rxjs/operators'
 import useRadix from '@/composables/useRadix'
 import { checkValidatorUrlExploitable } from '@/helpers/urlHelpers'
@@ -180,9 +178,9 @@ export default defineComponent({
     const route = useRoute()
     const router = useRouter()
     const id = new ReplaySubject<ValidatorAddressT>()
-    const validator: Ref<Validator> = ref(null)
+    const validator: Ref<Validator | null> = ref(null)
     const validators: Ref<Array<Validator>> = ref([])
-    const totalStaked = ref(0) as Ref<UInt256>
+    const totalStaked = ref(Amount.fromUnsafe(0)._unsafeUnwrap()) as Ref<AmountT>
     const isValidatorLoading: Ref<boolean> = ref(true)
     const isValidatorsLoading: Ref<boolean> = ref(true)
     const error: Ref<Error | null> = ref(null)
@@ -192,47 +190,47 @@ export default defineComponent({
     const { radix } = useRadix()
 
     const initialId = ValidatorAddress.fromUnsafe(props.validatorId)
-    if (initialId.isOk()) {
-      id.next(initialId.value)
-    } else router.push({ path: '/404', query: { term: route.params.validatorId } })
+    // if (initialId.isOk()) {
+    //   id.next(initialId.value)
+    // } else router.push({ path: '/404', query: { term: route.params.validatorId } })
 
-    watch(() => props.validatorId, (newId: string) => {
-      const newValidatorId = ValidatorAddress.fromUnsafe(newId)
-      if (newValidatorId.isOk()) {
-        id.next(newValidatorId.value)
-        isValidatorLoading.value = true
-      } else router.push({ path: '/404', query: { term: route.params.validatorId } })
-    })
+    // watch(() => props.validatorId, (newId: string) => {
+    //   const newValidatorId = ValidatorAddress.fromUnsafe(newId)
+    //   if (newValidatorId.isOk()) {
+    //     id.next(newValidatorId.value)
+    //     isValidatorLoading.value = true
+    //   } else router.push({ path: '/404', query: { term: route.params.validatorId } })
+    // })
 
-    subs.add(id
-      .pipe(
-        mergeMap((id: ValidatorAddressT) => radix.ledger.lookupValidator(id))
-      )
-      .subscribe(
-        (validatorRes: Validator) => {
-          validator.value = validatorRes
-          isValidatorLoading.value = false
-        },
-        (e: Error) => {
-          error.value = e
-        }
-      ))
+    // subs.add(id
+    //   .pipe(
+    //     mergeMap((id: ValidatorAddressT) => radix.ledger.lookupValidator(id))
+    //   )
+    //   .subscribe(
+    //     (validatorRes: Validator) => {
+    //       validator.value = validatorRes
+    //       isValidatorLoading.value = false
+    //     },
+    //     (e: Error) => {
+    //       error.value = e
+    //     }
+    //   ))
 
-    subs.add(id
-      .pipe(
-        mergeMap(() => radix.ledger.validators({ size: 100 })
-        ))
-      .subscribe(
-        (validatorsRes: Validators) => {
-          validators.value = validatorsRes.validators
-          isValidatorsLoading.value = false
-          totalStaked.value = validatorsRes.validators.reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
-        },
-        (e: Error) => {
-          error.value = e
-        }))
+    // subs.add(id
+    //   .pipe(
+    //     mergeMap(() => radix.ledger.validators({ size: 100 })
+    //     ))
+    //   .subscribe(
+    //     (validatorsRes: Validators) => {
+    //       validators.value = validatorsRes.validators
+    //       isValidatorsLoading.value = false
+    //       totalStaked.value = validatorsRes.validators.reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
+    //     },
+    //     (e: Error) => {
+    //       error.value = e
+    //     }))
 
-    onUnmounted(() => subs.unsubscribe())
+    // onUnmounted(() => subs.unsubscribe())
 
     return { validator, validators, isValidatorsLoading, isValidatorLoading, totalStaked, error }
   },
@@ -258,7 +256,8 @@ export default defineComponent({
     stakePercentageContent (): string {
       if (!this.validators || this.validators.length <= 0 || !this.validator) return this.$t('general.loading')
       else {
-        const maybeVal = this.validators.find(v => v.address.toString() === this.validator.address.toString())
+        // const maybeVal = this.validators.find(v => v.address.toString() === this.validator.address.toString())
+        const maybeVal = false
         return maybeVal !== undefined
           ? `${this.stakePercentage}%`
           : 'Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake'

@@ -4,33 +4,6 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, Ref } from 'vue'
-import { ref } from '@nopr3d/vue-next-rx'
-import { Subscription } from 'rxjs'
-import { NetworkTransactionDemand, NetworkTransactionThroughput } from '@radixdlt/application'
-import useRadix from '@/composables/useRadix'
-
-export default defineComponent({
-  setup () {
-    const throughput = ref(0) as Ref<number>
-    const demand = ref(0) as Ref<number>
-    const transactionHistory = ref({ transactions: [] })
-
-    const { radix } = useRadix()
-
-    const subs = new Subscription()
-
-    radix.ledger.NetworkTransactionThroughput().subscribe((throughputData: NetworkTransactionThroughput) => {
-      throughput.value = throughputData.tps
-    }).add(subs)
-
-    radix.ledger.NetworkTransactionDemand().subscribe((demandData: NetworkTransactionDemand) => {
-      demand.value = demandData.tps
-    }).add(subs)
-
-    return {
-      throughput, demand, transactionHistory
-    }
-  }
-})
+import { defineComponent } from 'vue'
+export default defineComponent({})
 </script>

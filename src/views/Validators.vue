@@ -141,13 +141,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue'
-import { Validators, Validator } from '@radixdlt/application'
-import { ref, Ref } from '@nopr3d/vue-next-rx'
+import { defineComponent, ref, Ref } from 'vue'
+import { Amount, AmountT, Validators, Validator } from '@radixdlt/application'
 import { Subscription } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import ValidatorListItem from '@/components/ValidatorListItem.vue'
-import { UInt256, U256 } from '@radixdlt/uint256'
 import BigNumber from 'bignumber.js'
 import Tooltip from '@/components/Tooltip.vue'
 import IconArrow from '@/components/IconArrow.vue'
@@ -173,33 +171,33 @@ export default defineComponent({
     const middleValidators: Ref<Array<Validator>> = ref([])
     const bottomValidators: Ref<Array<Validator>> = ref([])
     const isLoading: Ref<boolean> = ref(true)
-    const totalStaked = ref(0) as Ref<UInt256>
+    const totalStaked = ref(Amount.fromUnsafe(0)._unsafeUnwrap()) as Ref<AmountT>
     const showTestnetWarning = process.env.VUE_APP_SHOW_TESTNET_WARNINGS === 'true'
-    const subs = new Subscription()
-    const { radix } = useRadix()
+    // const subs = new Subscription()
+    // const { radix } = useRadix()
 
-    const stakePercentage = (validaterStake: UInt256, totalStaked: UInt256):number => {
-      const bigVS = new BigNumber(validaterStake.toString())
-      const bigTS = new BigNumber(totalStaked.toString())
-      return bigVS.dividedBy(bigTS).multipliedBy(100).toNumber()
-    }
+    // const stakePercentage = (validaterStake: UInt256, totalStaked: UInt256):number => {
+    //   const bigVS = new BigNumber(validaterStake.toString())
+    //   const bigTS = new BigNumber(totalStaked.toString())
+    //   return bigVS.dividedBy(bigTS).multipliedBy(100).toNumber()
+    // }
 
-    radix.ledger
-      .validators({ size: 200 })
-      .subscribe((validatorsRes: Validators) => {
-        validators.value = validatorsRes
-        isLoading.value = false
-        totalStaked.value = validatorsRes.validators.slice(0, 100).reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
+    // radix.ledger
+    //   .validators({ size: 200 })
+    //   .subscribe((validatorsRes: Validators) => {
+    //     validators.value = validatorsRes
+    //     isLoading.value = false
+    //     totalStaked.value = validatorsRes.validators.slice(0, 100).reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
 
-        fivePercentStakeValidators.value = validatorsRes.validators.filter(v =>
-          stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 5)
-        threePercentStakeValidators.value = validatorsRes.validators.filter(v =>
-          stakePercentage(v.totalDelegatedStake, totalStaked.value) < 5 &&
-        stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 3)
-        middleValidators.value = validatorsRes.validators.slice(fivePercentStakeValidators.value.length + threePercentStakeValidators.value.length, 100)
-        bottomValidators.value = validatorsRes.validators.slice(100)
-      })
-      .add(subs)
+    //     fivePercentStakeValidators.value = validatorsRes.validators.filter(v =>
+    //       stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 5)
+    //     threePercentStakeValidators.value = validatorsRes.validators.filter(v =>
+    //       stakePercentage(v.totalDelegatedStake, totalStaked.value) < 5 &&
+    //     stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 3)
+    //     middleValidators.value = validatorsRes.validators.slice(fivePercentStakeValidators.value.length + threePercentStakeValidators.value.length, 100)
+    //     bottomValidators.value = validatorsRes.validators.slice(100)
+    //   })
+    //   .add(subs)
 
     return {
       validators,
@@ -214,7 +212,7 @@ export default defineComponent({
   },
 
   methods: {
-    stakePercentageLabel (validaterStake: UInt256):string {
+    stakePercentageLabel (validaterStake: AmountT):string {
       const bigVS = new BigNumber(validaterStake.toString())
       const bigTS = new BigNumber(this.totalStaked.toString())
       return bigVS.dividedBy(bigTS).multipliedBy(100).toFixed(2)
