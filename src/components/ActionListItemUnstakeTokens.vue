@@ -9,7 +9,7 @@
     </div>
     <div class="flex flex-row min-w-0 text-left items-center text-sm">
       <span>{{ $t('history.validatorLabel') }}:</span> <router-link :to="validatorURL" class="text-rBlue ml-2 w-32 min-w-0 font-mono">{{ shortenedAddress }}</router-link>
-      <click-to-copy :text="action.validator.toString()" />
+      <click-to-copy :text="action.from_validator.toString()" />
     </div>
   </div>
 </template>
