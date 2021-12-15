@@ -115,7 +115,7 @@
 
 <script lang="ts">
 import { defineComponent, Ref, watch, ref } from 'vue'
-import { ResourceIdentifier, Token, Network, AmountT } from '@radixdlt/application'
+import { ResourceIdentifier } from '@radixdlt/application'
 import { Observable, firstValueFrom } from 'rxjs'
 import { useRouter } from 'vue-router'
 import BigAmount from '@/components/BigAmount.vue'

@@ -52,8 +52,8 @@
           <h3 class="font-medium text-rBlack mb-6">{{ $t('wallet.additionalBalances') }}</h3>
           <template v-if="tokenBalanceIsValid">
             <div v-for="(bal, i) in otherTokenBalances" :key="i" class="mb-5 flex flex-row items-center">
-              <big-amount :amount="bal.amount" class="text-4xl font-thin text- mr-4 text-rBlack" />
-              <token-symbol>{{ bal.tokenIdentifier.name }}</token-symbol>
+              <big-amount :amount="bal.value" class="text-4xl font-thin text- mr-4 text-rBlack" />
+              <token-symbol>{{ bal.token_identifier.rri.name }}</token-symbol>
             </div>
           </template>
         </div>
@@ -193,7 +193,6 @@ export default defineComponent({
 
     const tokenBalanceFor = (token: Token) => {
       if (!tokenBalances.value) return null
-      console.log(token.rri.toString())
       return tokenBalances.value.account_balances.liquid_balances.find((lb) => lb.token_identifier.rri.equals(token.rri)) || null
     }
 
@@ -215,9 +214,12 @@ export default defineComponent({
 
     const otherTokenBalances: ComputedRef<Decoded.TokenAmount[]> = computed(() => {
       if (!tokenBalances.value || !nativeToken.value) return []
-      return tokenBalances.value.account_balances.liquid_balances.filter((tb) => {
+
+      const data = tokenBalances.value.account_balances.liquid_balances.filter((tb) => {
         return !tb.token_identifier.rri.equals(nativeToken.value!.rri)
       })
+
+      return data
     })
 
     return {
