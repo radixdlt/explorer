@@ -2,7 +2,7 @@
   <template v-if="error">
     {{ $t('error.default') }}
   </template>
-  <template v-else-if="loading">
+  <template v-else-if="!resourceIdentifier">
     <div class="flex justify-center py-10">
       <loading-icon class="text-rGrayDark" />
     </div>
@@ -114,16 +114,16 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, Ref, onUnmounted, watch, ref } from 'vue'
-import { ResourceIdentifier, ResourceIdentifierT, Token } from '@radixdlt/application'
-import { ReplaySubject, Subscription } from 'rxjs'
-import { useRoute, useRouter, onBeforeRouteUpdate } from 'vue-router'
+import { defineComponent, Ref, watch, ref } from 'vue'
+import { ResourceIdentifier, Token, Network, AmountT } from '@radixdlt/application'
+import { Observable, firstValueFrom } from 'rxjs'
+import { useRouter } from 'vue-router'
 import BigAmount from '@/components/BigAmount.vue'
 import TokenSymbol from '@/components/TokenSymbol.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import LoadingIcon from '@/components/LoadingIcon.vue'
-import { mergeMap } from 'rxjs/operators'
 import useRadix from '@/composables/useRadix'
+type Observed<O> = O extends Observable<infer T> ? T : never
 
 export default defineComponent({
   components: {
@@ -141,55 +141,32 @@ export default defineComponent({
   },
 
   setup (props) {
-    const resourceIdentifier = ref(null)
     const error: Ref<Error | null> = ref(null)
-    const loading: Ref<boolean> = ref(false)
-    const route = useRoute()
     const router = useRouter()
     const { radix } = useRadix()
+    const resourceIdentifier: Ref<Observed<ReturnType<typeof radix.ledger.tokenInfo>> | null> = ref(null)
 
-    onBeforeRouteUpdate(async (to) => {
-      console.log('before update', to.params.rri)
+    const fetchTokenInfo = async (id: string) => {
+      try {
+        const initialIdentifier = ResourceIdentifier.fromUnsafe(id.toString())
+        if (initialIdentifier.isErr()) {
+          throw Error('Invalid RRI')
+        }
+        resourceIdentifier.value = await firstValueFrom(radix.ledger.tokenInfo(initialIdentifier.value))
+      } catch (e) {
+        error.value = e
+        router.push({ path: '/404', query: { term: props.rri } })
+      }
+    }
+
+    fetchTokenInfo(props.rri)
+
+    watch(() => props.rri, (newId) => {
+      resourceIdentifier.value = null
+      fetchTokenInfo(newId.toString())
     })
 
-    const subs = new Subscription()
-    const identifier = new ReplaySubject<ResourceIdentifierT>()
-
-    // try {
-    //   const initialIdentifier = ResourceIdentifier.fromUnsafe(props.rri.toString())
-    //   if (initialIdentifier.isOk()) {
-    //     identifier.next(initialIdentifier.value)
-    //     loading.value = true
-    //   } else router.push({ path: '/404', query: { term: props.rri } })
-
-    //   // Update account and address values if the url params change
-    //   watch(() => props.rri, (newId) => {
-    //     const newIdentifier = ResourceIdentifier.fromUnsafe(newId.toString())
-    //     if (newIdentifier.isOk()) {
-    //       identifier.next(newIdentifier.value)
-    //       loading.value = true
-    //     } else router.push({ path: '/404', query: { term: route.params.rri } })
-    //   })
-    // } catch (error) {
-    //   router.push({ path: '/404', query: { term: props.rri } })
-    // }
-
-    // identifier
-    //   .pipe((mergeMap((identifier: ResourceIdentifierT) =>
-    //     radix.ledger.tokenInfo(identifier)
-    //   )))
-    //   .subscribe((token: Token) => {
-    //     resourceIdentifier.value = token
-    //     loading.value = false
-    //   },
-    //   (e: Error) => {
-    //     error.value = e
-    //   }
-    //   )
-    //   .add(subs)
-
-    // onUnmounted(() => subs.unsubscribe())
-    return { resourceIdentifier, error, loading }
+    return { resourceIdentifier, error }
   }
 })
 </script>

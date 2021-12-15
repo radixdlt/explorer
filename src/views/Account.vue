@@ -96,7 +96,7 @@ import { Decoded } from '@radixdlt/application/dist/api/open-api/_types'
 
 type Observed<O> = O extends Observable<infer T> ? T : never
 
-const PAGE_SIZE = 10
+const PAGE_SIZE = 30
 
 const zero = Amount.fromUnsafe(0)._unsafeUnwrap()
 
@@ -193,6 +193,7 @@ export default defineComponent({
 
     const tokenBalanceFor = (token: Token) => {
       if (!tokenBalances.value) return null
+      console.log(token.rri.toString())
       return tokenBalances.value.account_balances.liquid_balances.find((lb) => lb.token_identifier.rri.equals(token.rri)) || null
     }
 
