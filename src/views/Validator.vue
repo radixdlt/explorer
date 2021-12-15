@@ -1,8 +1,5 @@
 <template>
-  <template v-if="error">
-    {{ $t('error.default') }}
-  </template>
-  <div v-else-if="isValidatorLoading && isValidatorsLoading" class="flex justify-center my-12">
+  <div v-if="isLoadingValidator || isLoadingValidators" class="flex justify-center my-12">
     <loading-icon class="text-rGrayDark" />
   </div>
 
@@ -141,17 +138,18 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, watch, onUnmounted, ref, Ref } from 'vue'
-import { Amount, Validator, ValidatorAddress, ValidatorAddressT, Validators, AmountT } from '@radixdlt/application'
-import { ReplaySubject, Subscription } from 'rxjs'
+import { defineComponent, ref, Ref, watch } from 'vue'
+import { Validator, ValidatorAddress, AmountT } from '@radixdlt/application'
+import { firstValueFrom } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import BigNumber from 'bignumber.js'
 import BigAmount from '@/components/BigAmount.vue'
 import Tooltip from '@/components/Tooltip.vue'
 import { useRoute, useRouter } from 'vue-router'
 import ClickToCopy from '@/components/ClickToCopy.vue'
-import { mergeMap } from 'rxjs/operators'
 import useRadix from '@/composables/useRadix'
+import useValidators from '@/composables/useValidators'
+
 import { checkValidatorUrlExploitable } from '@/helpers/urlHelpers'
 
 BigNumber.set({
@@ -177,62 +175,37 @@ export default defineComponent({
   setup (props) {
     const route = useRoute()
     const router = useRouter()
-    const id = new ReplaySubject<ValidatorAddressT>()
     const validator: Ref<Validator | null> = ref(null)
-    const validators: Ref<Array<Validator>> = ref([])
-    const totalStaked = ref(Amount.fromUnsafe(0)._unsafeUnwrap()) as Ref<AmountT>
-    const isValidatorLoading: Ref<boolean> = ref(true)
-    const isValidatorsLoading: Ref<boolean> = ref(true)
-    const error: Ref<Error | null> = ref(null)
+    const isLoadingValidator: Ref<boolean> = ref(true)
 
-    const subs = new Subscription()
+    const { radix, network } = useRadix()
+    const { validators, isLoadingValidators, totalStaked, fetchValidators } = useValidators(radix, network.value)
 
-    const { radix } = useRadix()
+    fetchValidators()
 
-    const initialId = ValidatorAddress.fromUnsafe(props.validatorId)
-    // if (initialId.isOk()) {
-    //   id.next(initialId.value)
-    // } else router.push({ path: '/404', query: { term: route.params.validatorId } })
+    const fetchData = async (validatorId: string) => {
+      const initialAddress = ValidatorAddress.fromUnsafe(validatorId)
+      if (initialAddress.isErr()) {
+        throw Error('Invalid Address')
+      }
 
-    // watch(() => props.validatorId, (newId: string) => {
-    //   const newValidatorId = ValidatorAddress.fromUnsafe(newId)
-    //   if (newValidatorId.isOk()) {
-    //     id.next(newValidatorId.value)
-    //     isValidatorLoading.value = true
-    //   } else router.push({ path: '/404', query: { term: route.params.validatorId } })
-    // })
+      const validatorRes = await firstValueFrom(radix.ledger.lookupValidator(initialAddress.value)) as Validator
+      validator.value = validatorRes
+      isLoadingValidator.value = false
+    }
 
-    // subs.add(id
-    //   .pipe(
-    //     mergeMap((id: ValidatorAddressT) => radix.ledger.lookupValidator(id))
-    //   )
-    //   .subscribe(
-    //     (validatorRes: Validator) => {
-    //       validator.value = validatorRes
-    //       isValidatorLoading.value = false
-    //     },
-    //     (e: Error) => {
-    //       error.value = e
-    //     }
-    //   ))
+    try {
+      fetchData(props.validatorId)
+    } catch {
+      router.push({ path: '/404', query: { term: route.params.validatorId } })
+    }
 
-    // subs.add(id
-    //   .pipe(
-    //     mergeMap(() => radix.ledger.validators({ size: 100 })
-    //     ))
-    //   .subscribe(
-    //     (validatorsRes: Validators) => {
-    //       validators.value = validatorsRes.validators
-    //       isValidatorsLoading.value = false
-    //       totalStaked.value = validatorsRes.validators.reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
-    //     },
-    //     (e: Error) => {
-    //       error.value = e
-    //     }))
+    watch(() => props.validatorId, (newId: string) => {
+      isLoadingValidator.value = true
+      fetchData(newId)
+    })
 
-    // onUnmounted(() => subs.unsubscribe())
-
-    return { validator, validators, isValidatorsLoading, isValidatorLoading, totalStaked, error }
+    return { validator, validators, isLoadingValidators, isLoadingValidator, totalStaked }
   },
 
   computed: {
@@ -254,7 +227,7 @@ export default defineComponent({
       return ''
     },
     stakePercentageContent (): string {
-      if (!this.validators || this.validators.length <= 0 || !this.validator) return this.$t('general.loading')
+      if (!this.validators || this.validators.validators.length <= 0 || !this.validator) return this.$t('general.loading')
       else {
         // const maybeVal = this.validators.find(v => v.address.toString() === this.validator.address.toString())
         const maybeVal = false

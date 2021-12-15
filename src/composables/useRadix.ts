@@ -1,5 +1,6 @@
-import { ref, computed, ComputedRef } from 'vue'
-import { HRP, Network, Radix } from '@radixdlt/application'
+import { ref, Ref, computed } from 'vue'
+import { HRP, Network, Radix, Token } from '@radixdlt/application'
+import { firstValueFrom } from 'rxjs'
 
 export type ChosenNetworkT = {
   network: Network
@@ -57,18 +58,18 @@ if (!net || !Object.values<string>(Network).includes(net)) {
 
 const activeNetwork = ref(network(net as Network).network)
 
-interface useRadixInterface {
-  connected: ComputedRef<boolean>;
-  radix: RadixInterface;
-  network: ComputedRef<Network>;
-  establishConnection: () => Promise<void>
-}
+const nativeToken: Ref<Token | null> = ref(null)
 
-export default function useRadix (): useRadixInterface {
+firstValueFrom(radix.ledger.nativeToken(activeNetwork.value)).then((token) => {
+  nativeToken.value = token
+})
+
+export default function useRadix () {
   return {
     connected: computed(() => connected.value),
     radix,
     network: computed(() => activeNetwork.value),
+    nativeToken,
 
     async establishConnection (): Promise<void> {
       const selectedNetwork: ChosenNetworkT = network(activeNetwork.value)

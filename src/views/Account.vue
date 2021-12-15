@@ -25,7 +25,7 @@
         <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
           <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.totalTokens') }}</span>
           <div class="flex flex-row items-end">
-            <big-amount :amount="availablePlusStakedXRD" class="text-4xl font-thin mr-4 text-rGreen" />
+            <big-amount :amount="availablePlusStakedAndUnstakedXRD" class="text-4xl font-thin mr-4 text-rGreen" />
             <token-symbol>XRD</token-symbol>
           </div>
         </div>
@@ -39,7 +39,7 @@
         <div class="flex flex-col my-3 px-5 flex-1">
           <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.stakedTokens') }}</span>
           <div class="flex flex-row items-end">
-            <big-amount :amount="totalStaked" class="text-4xl font-thin mr-4 text-rBlack" />
+            <big-amount :amount="totalStakedAndUnstaked" class="text-4xl font-thin mr-4 text-rBlack" />
             <token-symbol>XRD</token-symbol>
           </div>
         </div>
@@ -51,7 +51,7 @@
         <div class="border border-rGray rounded-md p-5 mx-5 flex-1 overflow-x-auto" v-if="tokenBalanceIsValid">
           <h3 class="font-medium text-rBlack mb-6">{{ $t('wallet.additionalBalances') }}</h3>
           <template v-if="tokenBalanceIsValid">
-            <div v-for="(bal, i) in otherBalances" :key="i" class="mb-5 flex flex-row items-center">
+            <div v-for="(bal, i) in otherTokenBalances" :key="i" class="mb-5 flex flex-row items-center">
               <big-amount :amount="bal.amount" class="text-4xl font-thin text- mr-4 text-rBlack" />
               <token-symbol>{{ bal.tokenIdentifier.name }}</token-symbol>
             </div>
@@ -81,22 +81,24 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, Ref, watch, ref } from 'vue'
-import { TransactionHistoryOfKnownAddressRequestInput } from '@radixdlt/application'
-import { combineLatest, Observable, ReplaySubject, Subject, Subscription, firstValueFrom } from 'rxjs'
-import { useRouter, onBeforeRouteUpdate } from 'vue-router'
-import { AccountAddress, AccountAddressT } from '@radixdlt/account'
-import { Amount, AmountT } from '@radixdlt/primitives'
+import { ComputedRef, defineComponent, Ref, watch, ref, computed } from 'vue'
+import { Token, Amount, AmountT, AccountAddress, AccountAddressT } from '@radixdlt/application'
+import { Observable, firstValueFrom } from 'rxjs'
+import { useRouter } from 'vue-router'
 import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import TokenSymbol from '@/components/TokenSymbol.vue'
 import LoadingIcon from '@/components/LoadingIcon.vue'
-import { add, sumAmounts } from '@/helpers/arithmetic'
-import useRadix, { RadixInterface } from '@/composables/useRadix'
+import { add } from '@/helpers/arithmetic'
+import useRadix from '@/composables/useRadix'
+import { Decoded } from '@radixdlt/application/dist/api/open-api/_types'
+
 type Observed<O> = O extends Observable<infer T> ? T : never
 
-const PAGE_SIZE = 50
+const PAGE_SIZE = 10
+
+const zero = Amount.fromUnsafe(0)._unsafeUnwrap()
 
 export default defineComponent({
   components: {
@@ -115,166 +117,128 @@ export default defineComponent({
   },
 
   setup (props) {
-    const { radix } = useRadix()
-    type TokenBalances = Observed<ReturnType<typeof radix.ledger.tokenBalancesForAddress>>
-
-    const tokenBalances: Ref<TokenBalances | null> = ref(null)
+    const { radix, nativeToken } = useRadix()
+    const tokenBalances: Ref<Observed<ReturnType<typeof radix.ledger.tokenBalancesForAddress>> | null> = ref(null)
     const activeStakes: Ref<Observed<ReturnType<typeof radix.ledger.stakesForAddress>> | null> = ref(null)
     const activeUnstakes: Ref<Observed<ReturnType<typeof radix.ledger.unstakesForAddress>> | null> = ref(null)
-
-    const transactionHistory = ref({ transactions: [] })
+    const transactionHistory: Ref<Observed<ReturnType<typeof radix.ledger.transactionHistory>>> = ref({ cursor: '', transactions: [] })
 
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
     const address: Ref<AccountAddressT | null> = ref(null)
     // const route = useRoute()
     const router = useRouter()
-    const nativeToken = ref(null)
     const accountError: Ref<Error | null> = ref(null)
     const transactionError: Ref<Error | null> = ref(null)
     const canGoNext: Ref<boolean> = ref(false)
-    const cursorStack = ref([])
-    const historyPagination = new Subject<TransactionHistoryOfKnownAddressRequestInput>()
+    const cursorStack: Ref<string[]> = ref([])
 
     const fetchDataForAccount = async (accountId: string) => {
       const initialAddress = AccountAddress.fromUnsafe(accountId)
       if (initialAddress.isErr()) {
         throw Error('Invalid Address')
       }
+      address.value = initialAddress.value
+      activeStakes.value = await firstValueFrom(radix.ledger.stakesForAddress(initialAddress.value))
+      activeUnstakes.value = await firstValueFrom(radix.ledger.unstakesForAddress(initialAddress.value))
+      tokenBalances.value = await firstValueFrom(radix.ledger.tokenBalancesForAddress(initialAddress.value))
+      tokenBalanceIsValid.value = true
+    }
 
-      const stakes = await firstValueFrom(radix.ledger.stakesForAddress(initialAddress.value))
-      const unstakes = await firstValueFrom(radix.ledger.unstakesForAddress(initialAddress.value))
-      const tokenBalances = await firstValueFrom(radix.ledger.tokenBalancesForAddress(initialAddress.value))
-      return { address: initialAddress.value, stakes: stakes, tokenBalances, unstakes }
+    const fetchTransactions = async (cursor?: string) => {
+      if (!address.value) return
+      const params = { size: PAGE_SIZE, address: address.value, cursor }
+      const data = await firstValueFrom(radix.ledger.transactionHistory(params))
+      transactionHistory.value = data
+      transactionHistoryIsValid.value = true
+      if (data.cursor && data.transactions.length === PAGE_SIZE) {
+        canGoNext.value = true
+      } else {
+        canGoNext.value = false
+      }
     }
 
     try {
-      fetchDataForAccount(props.accountId).then(({ address: addr, stakes, unstakes, tokenBalances: tb }) => {
-        address.value = addr
-        tokenBalances.value = tb
-        activeStakes.value = stakes
-        activeUnstakes.value = unstakes
+      fetchDataForAccount(props.accountId).then(() => {
+        fetchTransactions()
       })
     } catch (e) {
       router.push({ path: '/404', query: { term: props.accountId } })
     }
 
-    // onBeforeRouteUpdate(async (to, from) => {
-    //   console.log(to.params, from.params)
-    //   try {
-    //     const { address } = await fetchDataForAccount(radix, to.params.accountId as string)
-    //     console.log(address.toString())
-    //   } catch (e) {
-    //     router.push({ path: '/404', query: { term: to.params.accountId } })
-    //   }
-    // })
-
-    // // Fetch history when user navigates to next page and every 5 seconds
-    // const fetchTXHistoryTrigger = combineLatest<[TransactionHistoryOfKnownAddressRequestInput, AccountAddressT]>([
-    //   historyPagination.asObservable(),
-    //   account
-    // ])
-
-    // // Get transaction history for account
-    // subs.add(fetchTXHistoryTrigger
-    //   .pipe(
-    //     mergeMap(([params, account]: [TransactionHistoryOfKnownAddressRequestInput, AccountAddressT]) => {
-    //       return radix.ledger.transactionHistory({
-    //         ...params,
-    //         address: account
-    //       })
-    //     })
-    //   )
-    //   .subscribe(
-    //     (transactionHistoryRes: ) => {
-    //       transactionHistory.value = transactionHistoryRes
-    //       transactionHistoryIsValid.value = true
-    //       if (transactionHistoryRes.cursor && transactionHistoryRes.transactions.length === PAGE_SIZE) {
-    //         canGoNext.value = true
-    //       } else {
-    //         canGoNext.value = false
-    //       }
-    //     },
-    //     (e: Error) => {
-    //       transactionError.value = e
-    //       transactionHistoryIsValid.value = true
-    //     }
-    //   ))
+    watch(() => props.accountId, (newVal) => {
+      tokenBalanceIsValid.value = false
+      transactionHistoryIsValid.value = false
+      fetchDataForAccount(newVal).then(() => {
+        fetchTransactions()
+      })
+    })
 
     const handleNextPage = () => {
       transactionHistoryIsValid.value = false
-      // cursorStack.value.push(transactionHistory.value.cursor)
-      historyPagination.next({
-        size: PAGE_SIZE,
-        cursor: cursorStack.value[cursorStack.value.length - 1]
-      })
+      if (!transactionHistory.value) return
+      cursorStack.value.push(transactionHistory.value.cursor)
+      fetchTransactions(cursorStack.value[cursorStack.value.length - 1])
     }
 
     const handlePreviousPage = () => {
       transactionHistoryIsValid.value = false
       cursorStack.value.pop()
-      historyPagination.next({
-        size: PAGE_SIZE,
-        cursor: cursorStack.value.length > 0 ? cursorStack.value[cursorStack.value.length - 1] : ''
-      })
+      fetchTransactions(cursorStack.value.length > 0 ? cursorStack.value[cursorStack.value.length - 1] : '')
     }
 
-    // subs.add(radix.ledger.nativeToken().subscribe((nativeTokenRes: Token) => { nativeToken.value = nativeTokenRes }))
+    const loading = computed(() => {
+      return (!tokenBalanceIsValid.value || !transactionHistoryIsValid.value) && !!address.value
+    })
 
-    // historyPagination.next({ size: PAGE_SIZE })
+    const tokenBalanceFor = (token: Token) => {
+      if (!tokenBalances.value) return null
+      return tokenBalances.value.account_balances.liquid_balances.find((lb) => lb.token_identifier.rri.equals(token.rri)) || null
+    }
+
+    const totalXRD: ComputedRef<AmountT> = computed(() => {
+      if (!nativeToken.value || !tokenBalances.value) return zero
+      const nativeTokenBalance = tokenBalanceFor(nativeToken.value)
+      if (!nativeTokenBalance) return zero
+      return nativeTokenBalance.value
+    })
+
+    const totalStakedAndUnstaked: ComputedRef<AmountT> = computed(() => {
+      if (!tokenBalances.value) return zero
+      return tokenBalances.value.account_balances.staked_and_unstaking_balance.value || zero
+    })
+
+    const availablePlusStakedAndUnstakedXRD: ComputedRef<AmountT> = computed(() => {
+      return add(totalXRD.value, totalStakedAndUnstaked.value)
+    })
+
+    const otherTokenBalances: ComputedRef<Decoded.TokenAmount[]> = computed(() => {
+      if (!tokenBalances.value || !nativeToken.value) return []
+      return tokenBalances.value.account_balances.liquid_balances.filter((tb) => {
+        return !tb.token_identifier.rri.equals(nativeToken.value!.rri)
+      })
+    })
 
     return {
-      address,
+      accountError,
       activeStakes,
       activeUnstakes,
-      tokenBalances,
-      transactionHistory,
+      address,
       canGoNext,
-      tokenBalanceIsValid,
-      transactionHistoryIsValid,
+      cursorStack,
+      loading,
       nativeToken,
+      tokenBalanceIsValid,
+      tokenBalances,
       transactionError,
-      accountError,
+      transactionHistory,
+      transactionHistoryIsValid,
+      totalXRD,
+      totalStakedAndUnstaked,
+      availablePlusStakedAndUnstakedXRD,
+      otherTokenBalances,
       handleNextPage,
-      handlePreviousPage,
-      cursorStack
-    }
-  },
-
-  computed: {
-    loading (): boolean {
-      return (!this.tokenBalanceIsValid || !this.transactionHistoryIsValid) && !!this.address
-    },
-    totalXRD (): AmountT {
-      // if (!this.nativeToken) return Amount.fromUnsafe(0)._unsafeUnwrap()
-      // const xrdTokenBalance = this.tokenBalances.find((balance: SimpleTokenBalance) => {
-      //   return balance.tokenIdentifier.equals(this.nativeToken?.rri)
-      // })
-      // if (!xrdTokenBalance) return Amount.fromUnsafe(0)._unsafeUnwrap()
-      // const xrdAmount = Amount.fromUnsafe(xrdTokenBalance.amount)
-      // return xrdAmount.isErr() ? Amount.fromUnsafe(0)._unsafeUnwrap() : xrdAmount.value
-      return Amount.fromUnsafe(0)._unsafeUnwrap()
-    },
-    totalStaked (): AmountT {
-      // const totalStakedAndUnstaked = sumAmounts(this.activeStakes.flatMap((item: StakePosition) => item.amount)) || Amount.fromUnsafe(0)._unsafeUnwrap()
-      // const totalUnstaked = sumAmounts(this.activeUnstakes.flatMap((item: StakePosition) => item.amount)) || Amount.fromUnsafe(0)._unsafeUnwrap()
-      // return sumAmounts([totalStakedAndUnstaked, totalUnstaked]) || Amount.fromUnsafe(0)._unsafeUnwrap()
-      return Amount.fromUnsafe(0)._unsafeUnwrap()
-    },
-    availablePlusStakedXRD (): AmountT {
-      if (!this.totalStaked) return this.totalXRD
-      if (!this.totalXRD) return Amount.fromUnsafe(0)._unsafeUnwrap()
-      else {
-        const totalXRD: AmountT = this.totalXRD
-        const totalStaked: AmountT = this.totalStaked
-        return add(totalXRD, totalStaked)
-      }
-    },
-    otherBalances (): [] {
-      // return this.tokenBalances
-      //   ? this.tokenBalances.filter((balance: SimpleTokenBalance) => !balance.tokenIdentifier.equals(this.nativeToken?.rri))
-      //   : []
-      return []
+      handlePreviousPage
     }
   }
 })
