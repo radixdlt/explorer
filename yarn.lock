@@ -1378,14 +1378,14 @@
     node-ipc "^9.1.1"
     ws "^7.3.1"
 
-"@radixdlt/account@3.0.6":
-  version "3.0.6"
-  resolved "https://registry.yarnpkg.com/@radixdlt/account/-/account-3.0.6.tgz#a34d841f5a96efe44b763c427ef6868a6c5d5030"
-  integrity sha512-32GELGrtyujuK4A6vX8TRAOz+TJr0qILd6O66gUTcz8LRrQTDxwuTzIseXFM/La9cJeVYCWzmmZ/FEimN2eM6g==
+"@radixdlt/account@3.0.7":
+  version "3.0.7"
+  resolved "https://registry.yarnpkg.com/@radixdlt/account/-/account-3.0.7.tgz#19989e951bfcc85e9407a920fa58cd40106517e2"
+  integrity sha512-JgctvdcnvH1VpD5VG1+PcPyHgO6m6VNJdLWy8ROTAgvEGRC+a8VldeLhFSzcmDOvKr7oSewrGiNIjH1Y5HtZXQ==
   dependencies:
-    "@radixdlt/crypto" "^2.1.10"
+    "@radixdlt/crypto" "^2.1.11"
     "@radixdlt/data-formats" "1.0.30"
-    "@radixdlt/hardware-wallet" "^2.1.13"
+    "@radixdlt/hardware-wallet" "^2.1.14"
     "@radixdlt/primitives" "^3.0.6"
     "@radixdlt/uint256" "1.1.0"
     "@radixdlt/util" "1.0.29"
@@ -1397,10 +1397,10 @@
     prelude-ts "^1.0.2"
     rxjs "7.0.0"
 
-"@radixdlt/application@4.0.8":
-  version "4.0.8"
-  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-4.0.8.tgz#19e46da4d1c50b3814ee1dd5573b017e154d281e"
-  integrity sha512-Y5Qo5mB9N1YzSlR8rWDlBzS6vFrJoKcfWYd/WQTiALUjjohrSFbN62aduxlEcenir5N6h8gSXnvU3FPjQ0yYJQ==
+"@radixdlt/application@4.0.9":
+  version "4.0.9"
+  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-4.0.9.tgz#ce3cd1249bf52a85efbdc5814b5ee186c8019cf9"
+  integrity sha512-FPMQj1MR0RYVPKLXlUZ1rMHwbHjRGSMZeA89xCAcoCth8YZImNu/1Pwb0Ei/SSv7ChiFamCqqxKNmRHgF1QCPw==
   dependencies:
     "@open-rpc/mock-server" "1.7.2"
     "@open-rpc/schema-utils-js" "1.14.3"
@@ -1411,10 +1411,10 @@
     ramda "^0.27.1"
     rxjs "7.0.0"
 
-"@radixdlt/crypto@2.1.10", "@radixdlt/crypto@^2.1.10":
-  version "2.1.10"
-  resolved "https://registry.yarnpkg.com/@radixdlt/crypto/-/crypto-2.1.10.tgz#130f129724199fcde5253da697c3688db9169b92"
-  integrity sha512-T4jhxqsuRS0xk0F+rwolN9l5l1jYApanMxKG91Je9QPEf3tqCgYo5vrbJ1GYvwvKriZl0/+czfmuzXJd20CUuw==
+"@radixdlt/crypto@2.1.11", "@radixdlt/crypto@^2.1.11":
+  version "2.1.11"
+  resolved "https://registry.yarnpkg.com/@radixdlt/crypto/-/crypto-2.1.11.tgz#faa6b49e01d5613af14eb1262213c995f33f8fe3"
+  integrity sha512-jVfCByaJT3Jo4+cV5BPBtJNX8+pTc50BOABQX5a7Y7+tlEGlFK7DEhHtECc8x5slLkY89z1NH42fMx8zZRJe8w==
   dependencies:
     "@radixdlt/data-formats" "1.0.30"
     "@radixdlt/primitives" "^3.0.6"
@@ -1436,12 +1436,12 @@
     neverthrow "^4.0.1"
     ramda "^0.27.1"
 
-"@radixdlt/hardware-wallet@^2.1.13":
-  version "2.1.13"
-  resolved "https://registry.yarnpkg.com/@radixdlt/hardware-wallet/-/hardware-wallet-2.1.13.tgz#f99aa2a956cc2b4775b53e4738bc252c4d1db1fb"
-  integrity sha512-z0oXur7jWNuVHjW0c7vj55R1FJPCV70csQS2MCjmM9D1q6bDAtZrloWQZr07LAwzHtoHZ3jj0bAGf425uo99vw==
+"@radixdlt/hardware-wallet@^2.1.14":
+  version "2.1.14"
+  resolved "https://registry.yarnpkg.com/@radixdlt/hardware-wallet/-/hardware-wallet-2.1.14.tgz#ba7cc481d1bb1e8213170209c168dc54918ed93b"
+  integrity sha512-NYkbgzHRG66pyMj+B/7sLTG5MWInkB+ja1KE8+14dq8C11p307+r5BPYJoF+DUrGISsnjSzSOQIqJgSoAE/taQ==
   dependencies:
-    "@radixdlt/crypto" "^2.1.10"
+    "@radixdlt/crypto" "^2.1.11"
     "@radixdlt/primitives" "^3.0.6"
     "@radixdlt/util" "1.0.29"
     neverthrow "4.0.1"
