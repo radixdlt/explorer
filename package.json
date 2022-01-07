@@ -12,9 +12,9 @@
   "dependencies": {
     "@nopr3d/vue-next-rx": "^1.0.6",
     "@radixdlt/account": "3.0.7",
-    "@radixdlt/application": "4.0.9",
+    "@radixdlt/application": "4.0.11",
     "@radixdlt/crypto": "2.1.11",
-    "@radixdlt/networking": "2.1.10",
+    "@radixdlt/networking": "2.1.12",
     "@radixdlt/primitives": "3.0.6",
     "@radixdlt/uint256": "^1.1.0",
     "@tailwindcss/forms": "^0.3.2",
