@@ -138,7 +138,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, Ref, watch } from 'vue'
+import { defineComponent, ref, Ref, watch, computed } from 'vue'
 import { Validator, ValidatorAddress, AmountT } from '@radixdlt/application'
 import { firstValueFrom } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
@@ -149,7 +149,7 @@ import { useRoute, useRouter } from 'vue-router'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import useRadix from '@/composables/useRadix'
 import useValidators from '@/composables/useValidators'
-
+import { useI18n } from 'vue-i18n'
 import { checkValidatorUrlExploitable } from '@/helpers/urlHelpers'
 
 BigNumber.set({
@@ -173,6 +173,7 @@ export default defineComponent({
   },
 
   setup (props) {
+    const { t } = useI18n({ useScope: 'global' })
     const route = useRoute()
     const router = useRouter()
     const validator: Ref<Validator | null> = ref(null)
@@ -205,57 +206,48 @@ export default defineComponent({
       fetchData(newId)
     })
 
-    return { validator, validators, isLoadingValidators, isLoadingValidator, totalStaked }
-  },
-
-  computed: {
-    validatorName (): string {
-      if (this.validator && this.validator.name) return this.validator.name
+    const validatorName = computed(() => {
+      if (validator.value && validator.value.name) return validator.value.name
       return 'No name provided'
-    },
-    validatorAddress (): string {
-      if (this.validator) {
-        const address = this.validator.address.toString()
+    })
+
+    const validatorAddress = computed(() => {
+      if (validator.value) {
+        const address = validator.value.address.toString()
         return `${address.slice(0, 11)}...${address.slice(-11)}`
       }
       return ''
-    },
-    ownerAddressURL (): string {
-      if (this.validator) {
-        return `/#/accounts/${this.validator.ownerAddress.toString()}`
+    })
+
+    const ownerAddressURL = computed(() => {
+      if (validator.value) {
+        return `/#/accounts/${validator.value.ownerAddress.toString()}`
       }
       return ''
-    },
-    stakePercentageContent (): string {
-      if (!this.validators || this.validators.validators.length <= 0 || !this.validator) return this.$t('general.loading')
-      else {
-        // const maybeVal = this.validators.find(v => v.address.toString() === this.validator.address.toString())
-        const maybeVal = false
-        return maybeVal !== undefined
-          ? `${this.stakePercentage}%`
-          : 'Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake'
-      }
-    },
-    stakePercentage ():string {
-      if (this.validator) {
-        const bigVS = new BigNumber(this.validator.totalDelegatedStake.toString())
-        const bigTS = new BigNumber(this.totalStaked.toString())
-        return bigVS.dividedBy(bigTS).multipliedBy(100).toFixed(2)
-      } else {
-        return '0'
-      }
-    },
+    })
 
-    validatedValidatorUrl (): boolean {
-      if (!this.validator) {
-        return false
-      }
-      return checkValidatorUrlExploitable(this.validator.infoURL.toString())
-    }
-  },
+    const stakePercentage = computed(() => {
+      if (!validator.value) return '0'
+      const bigVS = new BigNumber(validator.value.totalDelegatedStake.toString())
+      const bigTS = new BigNumber(totalStaked.value.toString())
+      return bigVS.dividedBy(bigTS).multipliedBy(100).toFixed(2)
+    })
 
-  methods: {
-    displayAmount (amount: AmountT): string {
+    const stakePercentageContent = computed(() => {
+      if (!validators.value || validators.value.validators.length <= 0 || !validator.value) return t('general.loading')
+      const activeValidatorAddress = validator.value.address
+      const maybeVal = validators.value.validators.find(v => v.address.equals(activeValidatorAddress))
+      return maybeVal !== undefined
+        ? `${stakePercentage.value}%`
+        : 'Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake'
+    })
+
+    const validatedValidatorUrl = computed(() => {
+      if (!validator.value) return false
+      return checkValidatorUrlExploitable(validator.value.infoURL.toString())
+    })
+
+    const displayAmount = (amount: AmountT): string => {
       const bigNumber = new BigNumber(amount.toString())
       const shiftedAmount = bigNumber.shiftedBy(-18) // Atto
       const bigOne = new BigNumber(1)
@@ -267,6 +259,25 @@ export default defineComponent({
       } else {
         return '0'
       }
+    }
+
+    return {
+      // Refs
+      validator,
+      validators,
+      isLoadingValidators,
+      isLoadingValidator,
+      totalStaked,
+      // Computed Properties
+      validatorName,
+      validatorAddress,
+      ownerAddressURL,
+      stakePercentage,
+      stakePercentageContent,
+      validatedValidatorUrl,
+
+      // Methods
+      displayAmount
     }
   }
 })
