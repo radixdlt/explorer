@@ -1313,11 +1313,6 @@
     "@nodelib/fs.scandir" "2.1.4"
     fastq "^1.6.0"
 
-"@nopr3d/vue-next-rx@^1.0.6":
-  version "1.0.7"
-  resolved "https://registry.yarnpkg.com/@nopr3d/vue-next-rx/-/vue-next-rx-1.0.7.tgz#62889f2f322efd3a85bf415a57bf301f6fba10d8"
-  integrity sha512-HeBEUSXWA52vPYLatxMnhiEShmKHKJKkSfaWgLhDs9bf6o5NkonqeHxnDPcyr7mOAhaIWetcAuvw7iLyU2LxgA==
-
 "@open-rpc/client-js@1.6.2":
   version "1.6.2"
   resolved "https://registry.yarnpkg.com/@open-rpc/client-js/-/client-js-1.6.2.tgz#6f63053af16f577c574279702bbee8152296d11f"
