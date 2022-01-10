@@ -116,14 +116,14 @@
 <script lang="ts">
 import { defineComponent, Ref, watch, ref } from 'vue'
 import { ResourceIdentifier } from '@radixdlt/application'
-import { Observable, firstValueFrom } from 'rxjs'
+import { firstValueFrom } from 'rxjs'
 import { useRouter } from 'vue-router'
 import BigAmount from '@/components/BigAmount.vue'
 import TokenSymbol from '@/components/TokenSymbol.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import useRadix from '@/composables/useRadix'
-type Observed<O> = O extends Observable<infer T> ? T : never
+import Observed from '@/helpers/observed'
 
 export default defineComponent({
   components: {

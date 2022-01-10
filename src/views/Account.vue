@@ -83,7 +83,7 @@
 <script lang="ts">
 import { ComputedRef, defineComponent, Ref, watch, ref, computed } from 'vue'
 import { Token, Amount, AmountT, AccountAddress, AccountAddressT } from '@radixdlt/application'
-import { Observable, firstValueFrom } from 'rxjs'
+import { firstValueFrom } from 'rxjs'
 import { useRouter } from 'vue-router'
 import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
 import BigAmount from '@/components/BigAmount.vue'
@@ -93,8 +93,7 @@ import LoadingIcon from '@/components/LoadingIcon.vue'
 import { add } from '@/helpers/arithmetic'
 import useRadix from '@/composables/useRadix'
 import { Decoded } from '@radixdlt/application/dist/api/open-api/_types'
-
-type Observed<O> = O extends Observable<infer T> ? T : never
+import Observed from '@/helpers/observed'
 
 const PAGE_SIZE = 30
 
@@ -126,7 +125,6 @@ export default defineComponent({
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
     const address: Ref<AccountAddressT | null> = ref(null)
-    // const route = useRoute()
     const router = useRouter()
     const accountError: Ref<Error | null> = ref(null)
     const transactionError: Ref<Error | null> = ref(null)

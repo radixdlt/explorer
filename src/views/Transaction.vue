@@ -75,7 +75,7 @@
 <script lang="ts">
 import { defineComponent, Ref, watch, ref, computed } from 'vue'
 import { TransactionIdentifier, Message } from '@radixdlt/application'
-import { Observable, firstValueFrom } from 'rxjs'
+import { firstValueFrom } from 'rxjs'
 import { useRouter } from 'vue-router'
 import { DateTime } from 'luxon'
 import ClickToCopy from '@/components/ClickToCopy.vue'
@@ -86,8 +86,7 @@ import ActionExpandedListItemTransferTokens from '@/components/ActionExpandedLis
 import ActionExpandedListItemOther from '@/components/ActionExpandedListItemOther.vue'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import useRadix from '@/composables/useRadix'
-
-type Observed<O> = O extends Observable<infer T> ? T : never
+import Observed from '@/helpers/observed'
 
 export default defineComponent({
   components: {
