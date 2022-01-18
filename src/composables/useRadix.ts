@@ -19,7 +19,7 @@ export const network = (networkName: Network): ChosenNetworkT => {
     case 'stokenet':
       return {
         network: Network.STOKENET,
-        networkURL: 'https://stokenet-gateway.radixdlt.com',
+        networkURL: 'https://stokenet.radixdlt.com',
         preamble: HRP.stokenet.account
       }
     case 'localnet':
