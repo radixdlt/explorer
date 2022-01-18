@@ -73,10 +73,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, Ref, onUnmounted, watch } from 'vue'
-import { ref } from '@nopr3d/vue-next-rx'
-import { SimpleExecutedTransaction, TransactionIdentifier, TransactionIdentifierT, Message } from '@radixdlt/application'
-import { ReplaySubject, Subscription } from 'rxjs'
+import { defineComponent, Ref, watch, ref, computed } from 'vue'
+import { TransactionIdentifier, Message } from '@radixdlt/application'
+import { firstValueFrom } from 'rxjs'
 import { useRouter } from 'vue-router'
 import { DateTime } from 'luxon'
 import ClickToCopy from '@/components/ClickToCopy.vue'
@@ -86,8 +85,8 @@ import ActionExpandedListItemUnstakeTokens from '@/components/ActionExpandedList
 import ActionExpandedListItemTransferTokens from '@/components/ActionExpandedListItemTransferTokens.vue'
 import ActionExpandedListItemOther from '@/components/ActionExpandedListItemOther.vue'
 import LoadingIcon from '@/components/LoadingIcon.vue'
-import { mergeMap } from 'rxjs/operators'
 import useRadix from '@/composables/useRadix'
+import Observed from '@/helpers/observed'
 
 export default defineComponent({
   components: {
@@ -108,71 +107,50 @@ export default defineComponent({
   },
 
   setup (props) {
-    const transaction = ref(null)
+    const { radix, network } = useRadix()
+    const transaction: Ref<Observed<ReturnType<typeof radix.ledger.getTransaction>> | null> = ref(null)
     const error: Ref<Error | null> = ref(null)
     const loading: Ref<boolean> = ref(true)
     const router = useRouter()
-    const { radix } = useRadix()
 
-    const subs = new Subscription()
-    const identifier = new ReplaySubject<TransactionIdentifierT>()
-
-    try {
-      // Wrap this in a try/catch because .create will throw an error with an invalid hex string
-      const initialIdentifier = TransactionIdentifier.create(props.transactionId.toString())
-      if (initialIdentifier.isOk()) {
-        identifier.next(initialIdentifier.value)
-        loading.value = true
-      }
-
-      // Update account and address values if the url params change
-      watch(() => props.transactionId, (id) => {
-        const newIdentifier = TransactionIdentifier.create(id.toString())
-        if (newIdentifier.isOk()) {
-          identifier.next(newIdentifier.value)
-          loading.value = true
+    const fetchTransaction = async (id: string) => {
+      try {
+        // Wrap this in a try/catch because .create will throw an error with an invalid hex string
+        const initialIdentifier = TransactionIdentifier.create(id)
+        if (initialIdentifier.isErr()) {
+          throw Error('Invalid Address')
         }
-      })
-    } catch (caughtError) {
-      error.value = caughtError
+        transaction.value = await firstValueFrom(radix.ledger.getTransaction(initialIdentifier.value, network.value))
+        loading.value = false
+      } catch (e) {
+        error.value = e
+      }
     }
 
-    identifier
-      .pipe((mergeMap((identifier: TransactionIdentifierT) =>
-        radix.ledger.lookupTransaction(identifier)
-      )))
-      .subscribe(
-        (txs: SimpleExecutedTransaction) => {
-          transaction.value = txs
-          loading.value = false
-        },
-        (e: Error) => { error.value = e }
-      )
-      .add(subs)
+    fetchTransaction(props.transactionId)
+
+    watch(() => props.transactionId, (newId: string) => {
+      loading.value = true
+      fetchTransaction(newId)
+    })
 
     watch(() => error.value, () => {
       router.push({ path: '/404', query: { term: props.transactionId } })
     })
 
-    onUnmounted(() => subs.unsubscribe())
+    const sentAt = computed(() => {
+      if (!transaction.value) return ''
+      return DateTime.fromJSDate(transaction.value.sentAt).toLocaleString(DateTime.DATETIME_SHORT)
+    })
 
-    return { transaction, error, loading }
-  },
+    const messageState = computed(() => {
+      if (!transaction.value || !transaction.value.message) { return null }
+      return Message.isEncrypted(transaction.value.message) ? 'encrypted' : 'plaintext'
+    })
 
-  computed: {
-    sentAt (): string {
-      return DateTime.fromJSDate(this.transaction.sentAt).toLocaleString(DateTime.DATETIME_SHORT)
-    },
+    const showMessageLock = computed(() => messageState.value === 'encrypted')
 
-    messageState (): string | null {
-      if (!this.transaction.message) { return null }
-      if (Message.isEncrypted(this.transaction.message)) { return 'encrypted' }
-      return 'plaintext'
-    },
-
-    showMessageLock (): boolean {
-      return this.messageState === 'encrypted'
-    }
+    return { transaction, error, loading, sentAt, messageState, showMessageLock }
   }
 })
 </script>

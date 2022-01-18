@@ -1313,11 +1313,6 @@
     "@nodelib/fs.scandir" "2.1.4"
     fastq "^1.6.0"
 
-"@nopr3d/vue-next-rx@^1.0.6":
-  version "1.0.7"
-  resolved "https://registry.yarnpkg.com/@nopr3d/vue-next-rx/-/vue-next-rx-1.0.7.tgz#62889f2f322efd3a85bf415a57bf301f6fba10d8"
-  integrity sha512-HeBEUSXWA52vPYLatxMnhiEShmKHKJKkSfaWgLhDs9bf6o5NkonqeHxnDPcyr7mOAhaIWetcAuvw7iLyU2LxgA==
-
 "@open-rpc/client-js@1.6.2":
   version "1.6.2"
   resolved "https://registry.yarnpkg.com/@open-rpc/client-js/-/client-js-1.6.2.tgz#6f63053af16f577c574279702bbee8152296d11f"
@@ -1378,15 +1373,15 @@
     node-ipc "^9.1.1"
     ws "^7.3.1"
 
-"@radixdlt/account@^3.0.0":
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/@radixdlt/account/-/account-3.0.0.tgz#8e966395b5585ca575102372c41f339926c23738"
-  integrity sha512-lNFOGTTaABE8PRyQc4/COFVhvV4ZcqkyindiQi80omcpmY5Ug6t1/frju05AZmYItTRFlaUDcLZ5tisF66+8mQ==
+"@radixdlt/account@3.0.7":
+  version "3.0.7"
+  resolved "https://registry.yarnpkg.com/@radixdlt/account/-/account-3.0.7.tgz#19989e951bfcc85e9407a920fa58cd40106517e2"
+  integrity sha512-JgctvdcnvH1VpD5VG1+PcPyHgO6m6VNJdLWy8ROTAgvEGRC+a8VldeLhFSzcmDOvKr7oSewrGiNIjH1Y5HtZXQ==
   dependencies:
-    "@radixdlt/crypto" "^2.1.4"
+    "@radixdlt/crypto" "^2.1.11"
     "@radixdlt/data-formats" "1.0.30"
-    "@radixdlt/hardware-wallet" "^2.1.7"
-    "@radixdlt/primitives" "^3.0.0"
+    "@radixdlt/hardware-wallet" "^2.1.14"
+    "@radixdlt/primitives" "^3.0.6"
     "@radixdlt/uint256" "1.1.0"
     "@radixdlt/util" "1.0.29"
     bech32 "^2.0.0"
@@ -1397,20 +1392,13 @@
     prelude-ts "^1.0.2"
     rxjs "7.0.0"
 
-"@radixdlt/application@^3.0.0":
-  version "3.0.5"
-  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-3.0.5.tgz#4e00a8dbf26b228dc4e86c3f234167130246cf37"
-  integrity sha512-Pamw6khmdzhO8Gsf1sFt7qEZN1jOvHUwJljzBMEPYg+dlHgEIir8Qz0KezCVyJr4mNdi3+xCXYZRDjay+IDJLA==
+"@radixdlt/application@4.0.11":
+  version "4.0.11"
+  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-4.0.11.tgz#398eed62df07b71caa866933dc3ad97669297e37"
+  integrity sha512-nI/xs+wuctRhiiEhyJuaqRayo1gZRoEs8kUR5bffWKFNSlidHdloLL27tPoF8Qf05b2FYrC8fQ+K9y6xXe2VEA==
   dependencies:
     "@open-rpc/mock-server" "1.7.2"
     "@open-rpc/schema-utils-js" "1.14.3"
-    "@radixdlt/account" "^3.0.0"
-    "@radixdlt/crypto" "^2.1.4"
-    "@radixdlt/data-formats" "1.0.30"
-    "@radixdlt/networking" "^2.1.4"
-    "@radixdlt/open-rpc-spec" "^1.0.19"
-    "@radixdlt/primitives" "^3.0.0"
-    "@radixdlt/util" "1.0.29"
     jest "^26.6.3"
     json-schema-faker "^0.5.0-rcv.34"
     neverthrow "^4.0.1"
@@ -1418,13 +1406,13 @@
     ramda "^0.27.1"
     rxjs "7.0.0"
 
-"@radixdlt/crypto@^2.1.4":
-  version "2.1.4"
-  resolved "https://registry.yarnpkg.com/@radixdlt/crypto/-/crypto-2.1.4.tgz#2fd2e01d865e0dacb3e381e9b8f25df33dea97cb"
-  integrity sha512-zlH5C/VQWmrzpF2GuWMO95X3h2cxZIGh9uDBt48K7DKXHvMlapjJLTJlnrhW0dZ6PfFnK2FbvUB5eCOXh67BJg==
+"@radixdlt/crypto@2.1.11", "@radixdlt/crypto@^2.1.11":
+  version "2.1.11"
+  resolved "https://registry.yarnpkg.com/@radixdlt/crypto/-/crypto-2.1.11.tgz#faa6b49e01d5613af14eb1262213c995f33f8fe3"
+  integrity sha512-jVfCByaJT3Jo4+cV5BPBtJNX8+pTc50BOABQX5a7Y7+tlEGlFK7DEhHtECc8x5slLkY89z1NH42fMx8zZRJe8w==
   dependencies:
     "@radixdlt/data-formats" "1.0.30"
-    "@radixdlt/primitives" "^3.0.0"
+    "@radixdlt/primitives" "^3.0.6"
     "@radixdlt/uint256" "1.1.0"
     "@radixdlt/util" "1.0.29"
     base-x "^3.0.8"
@@ -1443,29 +1431,31 @@
     neverthrow "^4.0.1"
     ramda "^0.27.1"
 
-"@radixdlt/hardware-wallet@^2.1.7":
-  version "2.1.7"
-  resolved "https://registry.yarnpkg.com/@radixdlt/hardware-wallet/-/hardware-wallet-2.1.7.tgz#862bf3aa8acfd6b20fe9aa826b3fc086aaee7abb"
-  integrity sha512-hm4m1ie+cdc9tpIJ16EslyFS1cK81JsYyi17Nzktv47L3joqXpPbqQOZbxwcxamn9Hbsg4hU3byIPXBqCmxRYA==
+"@radixdlt/hardware-wallet@^2.1.14":
+  version "2.1.14"
+  resolved "https://registry.yarnpkg.com/@radixdlt/hardware-wallet/-/hardware-wallet-2.1.14.tgz#ba7cc481d1bb1e8213170209c168dc54918ed93b"
+  integrity sha512-NYkbgzHRG66pyMj+B/7sLTG5MWInkB+ja1KE8+14dq8C11p307+r5BPYJoF+DUrGISsnjSzSOQIqJgSoAE/taQ==
   dependencies:
-    "@radixdlt/crypto" "^2.1.4"
-    "@radixdlt/primitives" "^3.0.0"
+    "@radixdlt/crypto" "^2.1.11"
+    "@radixdlt/primitives" "^3.0.6"
     "@radixdlt/util" "1.0.29"
     neverthrow "4.0.1"
     prelude-ts "^1.0.2"
     rxjs "7.0.0"
     uuid "^8.3.2"
 
-"@radixdlt/networking@^2.1.4":
-  version "2.1.4"
-  resolved "https://registry.yarnpkg.com/@radixdlt/networking/-/networking-2.1.4.tgz#cff339140b912f926a3d515dda08ba538a800dab"
-  integrity sha512-GNjbJKlliPP9kuXClrc4kMfrI7S73WsTNYbmkdDvDyuDQY3YR3lmvNqd7+RjeDRP0qrZTR8InGq/xeIqN73N5Q==
+"@radixdlt/networking@2.1.12":
+  version "2.1.12"
+  resolved "https://registry.yarnpkg.com/@radixdlt/networking/-/networking-2.1.12.tgz#9b7184cdd52b63f2e3d6e2a1c4a2542cdca7d565"
+  integrity sha512-UIfPVG+VJT5u68KRv7KcjujvkguHSJpZ4IIVN9lJcfw5GpjAu6ErgyLftc3q38Y4jy5B7Mmzq/Pudmbg+ln8+A==
   dependencies:
     "@open-rpc/client-js" "1.6.2"
     "@open-rpc/schema-utils-js" "1.14.3"
     "@radixdlt/open-rpc-spec" "^1.0.19"
     "@radixdlt/util" "1.0.29"
     "@types/uuid" "^8.3.0"
+    axios "^0.24.0"
+    isomorphic-fetch "^3.0.0"
     neverthrow "^4.0.1"
     open-rpc-utils "^1.1.1"
     uuid "^8.3.2"
@@ -1475,10 +1465,10 @@
   resolved "https://registry.yarnpkg.com/@radixdlt/open-rpc-spec/-/open-rpc-spec-1.0.19.tgz#7392359e28a11f652c2501c25b3d4048cb68a0f9"
   integrity sha512-pcrUTk66h6jDXpq5Ly6uHpktO/lW5lCzdC7YqwsGfXzdFOLcRC8eCC9Teh9k6zH1gvMRyqid9gLRTE7nP2/L8A==
 
-"@radixdlt/primitives@^3.0.0":
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/@radixdlt/primitives/-/primitives-3.0.0.tgz#fb52cda2578c66fc395099db7e57a512045bf8f0"
-  integrity sha512-sfekbjFNm8/WzZiBBM7EPniLJWCcTTGOcRuRdtFGp6eiojtN3UZAaBe/RFhYlrZLPXniIzic2xn64SE1jUrNCw==
+"@radixdlt/primitives@3.0.6", "@radixdlt/primitives@^3.0.6":
+  version "3.0.6"
+  resolved "https://registry.yarnpkg.com/@radixdlt/primitives/-/primitives-3.0.6.tgz#94f611860c0a9554f768212265067f8f7dbdbdac"
+  integrity sha512-tL7GqRtBNbEdmc5eNdq73eieO9zKm7HL4Zl4thjPCGkRsQcuaVMXfbC1nourl2Egh+p+q07STDdn4iobMbr2iA==
   dependencies:
     "@radixdlt/data-formats" "1.0.30"
     "@radixdlt/uint256" "1.1.0"
@@ -1487,7 +1477,7 @@
     long "^4.0.0"
     neverthrow "^4.0.1"
 
-"@radixdlt/uint256@1.1.0":
+"@radixdlt/uint256@1.1.0", "@radixdlt/uint256@^1.1.0":
   version "1.1.0"
   resolved "https://registry.yarnpkg.com/@radixdlt/uint256/-/uint256-1.1.0.tgz#e0d46b14b63c55b366a53692fb4cc38b37f0a475"
   integrity sha512-jpthXXsTJhvBTQrSSi0lXA0HPTmhrYIJklTRNicZgvITosvpByinCzZEebJbYeGfWlWRsqFHsKbFWgNTRVNIUg==
@@ -2901,6 +2891,13 @@ aws4@^1.8.0:
   resolved "https://registry.yarnpkg.com/aws4/-/aws4-1.11.0.tgz#d61f46d83b2519250e2784daf5b09479a8b41c59"
   integrity sha512-xh1Rl34h6Fi1DC2WWKfxUTVqRsNnr6LsKz2+hfwDxQJWmrx8+c7ylaqBMcHfl1U1r2dsifOvKX3LQuLNZ+XSvA==
 
+axios@^0.24.0:
+  version "0.24.0"
+  resolved "https://registry.yarnpkg.com/axios/-/axios-0.24.0.tgz#804e6fa1e4b9c5288501dd9dff56a7a0940d20d6"
+  integrity sha512-Q6cWsys88HoPgAaFAVUb0WpPk0O8iTeisR9IMqy9G8AbO4NlpVknrnQS03zzF9PGAWgO3cgletO3VjV/P7VztA==
+  dependencies:
+    follow-redirects "^1.14.4"
+
 babel-code-frame@^6.22.0:
   version "6.26.0"
   resolved "https://registry.yarnpkg.com/babel-code-frame/-/babel-code-frame-6.26.0.tgz#63fd43f7dc1e3bb7ce35947db8fe369a3f58c74b"
@@ -3018,9 +3015,9 @@ balanced-match@^1.0.0:
   integrity sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==
 
 base-x@^3.0.2, base-x@^3.0.8:
-  version "3.0.8"
-  resolved "https://registry.yarnpkg.com/base-x/-/base-x-3.0.8.tgz#1e1106c2537f0162e8b52474a557ebb09000018d"
-  integrity sha512-Rl/1AWP4J/zRrk54hhlxH4drNxPJXYUaKffODVI53/dAsV4t9fBxyxYKAVPU1XBHxYwOWP9h9H0hM2MVw4YfJA==
+  version "3.0.9"
+  resolved "https://registry.yarnpkg.com/base-x/-/base-x-3.0.9.tgz#6349aaabb58526332de9f60995e548a53fe21320"
+  integrity sha512-H7JU6iBHTal1gp56aKoaa//YUxEaAOUiydvrV/pILqIHXTtqxSkATOnDA2u+jZ/61sD+L/412+7kzXRtWukhpQ==
   dependencies:
     safe-buffer "^5.0.1"
 
@@ -5726,6 +5723,11 @@ follow-redirects@^1.0.0:
   version "1.14.1"
   resolved "https://registry.yarnpkg.com/follow-redirects/-/follow-redirects-1.14.1.tgz#d9114ded0a1cfdd334e164e6662ad02bfd91ff43"
   integrity sha512-HWqDgT7ZEkqRzBvc2s64vSZ/hfOceEol3ac/7tKwzuvEyWx3/4UegXh5oBOIotkGsObyk3xznnSRVADBgWSQVg==
+
+follow-redirects@^1.14.4:
+  version "1.14.5"
+  resolved "https://registry.yarnpkg.com/follow-redirects/-/follow-redirects-1.14.5.tgz#f09a5848981d3c772b5392309778523f8d85c381"
+  integrity sha512-wtphSXy7d4/OR+MvIFbCVBDzZ5520qV8XfPklSN5QtxuMUJZ+b0Wnst1e1lCDocfzuCkHqj8k0FpZqO+UIaKNA==
 
 for-in@^1.0.2:
   version "1.0.2"
@@ -9781,10 +9783,10 @@ prelude-ls@~1.1.2:
   resolved "https://registry.yarnpkg.com/prelude-ls/-/prelude-ls-1.1.2.tgz#21932a549f5e52ffd9a827f570e04be62a97da54"
   integrity sha1-IZMqVJ9eUv/ZqCf1cOBL5iqX2lQ=
 
-prelude-ts@^1.0.2:
-  version "1.0.2"
-  resolved "https://registry.yarnpkg.com/prelude-ts/-/prelude-ts-1.0.2.tgz#bb0d3df807bce29ebf85099d485fc45dee1874ce"
-  integrity sha512-JubuTUHKuVTczV8HOVV2hWcomza8SO8ifB18wRzwji0y6zpnIg4/odh11qWlkW+ReoFVycqt8pYeJQMGjDlRzw==
+prelude-ts@^1.0.2, prelude-ts@^1.0.3:
+  version "1.0.3"
+  resolved "https://registry.yarnpkg.com/prelude-ts/-/prelude-ts-1.0.3.tgz#61cd6b9f88a6a692e8387c2ec6e66c1c1e303c48"
+  integrity sha512-emZC/dMJmxUDQj4rDONVxEgNBca3WvCRQzXgCVkk9CnWDNfWPYsc6LoVdSqVI5puSesDh5yoauI2oi65ueAUAw==
   dependencies:
     hamt_plus "1.0.2"
     list "2.0.19"

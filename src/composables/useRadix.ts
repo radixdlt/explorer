@@ -1,5 +1,6 @@
-import { ref, computed, ComputedRef } from 'vue'
-import { HRP, Network, Radix, RadixT } from '@radixdlt/application'
+import { ref, Ref, computed } from 'vue'
+import { HRP, Network, Radix, Token } from '@radixdlt/application'
+import { firstValueFrom } from 'rxjs'
 
 export type ChosenNetworkT = {
   network: Network
@@ -8,26 +9,45 @@ export type ChosenNetworkT = {
 }
 
 export const network = (networkName: Network): ChosenNetworkT => {
-  let response: ChosenNetworkT
-  if (networkName === 'STOKENET') {
-    response = {
-      network: Network.STOKENET,
-      networkURL: 'https://stokenet.radixdlt.com',
-      preamble: HRP.STOKENET.account
-    }
-  } else if (networkName === 'MAINNET') {
-    response = {
-      network: Network.MAINNET,
-      networkURL: 'https://mainnet.radixdlt.com',
-      preamble: HRP.MAINNET.account
-    }
-  } else {
-    throw new Error(`Invalid Network Name ${networkName} Provided`)
-  }
-  return response
-}
+  switch (networkName) {
+    case 'mainnet':
+      return {
+        network: Network.MAINNET,
+        networkURL: 'https://mainnet.radixdlt.com',
+        preamble: HRP.mainnet.account
+      }
+    case 'stokenet':
+      return {
+        network: Network.STOKENET,
+        networkURL: 'https://stokenet-gateway.radixdlt.com',
+        preamble: HRP.stokenet.account
+      }
+    case 'localnet':
+      return {
+        network: Network.LOCALNET,
+        networkURL: 'http://localhost:8080',
+        preamble: HRP.localnet.account
+      }
+    case 'milestonenet':
+      return {
+        network: Network.MILESTONENET,
+        networkURL: 'https://milestonenet-gateway.radixdlt.com',
+        preamble: HRP.milestonenet.account
+      }
+    case 'sandpitnet':
+      return {
+        network: Network.SANDPITNET,
+        networkURL: 'https://sandpitnet-gateway.radixdlt.com',
+        preamble: HRP.sandpitnet.account
+      }
 
-let radix: RadixT = Radix.create()
+    default:
+      throw new Error(`Invalid Network Name ${networkName} Provided`)
+  }
+}
+export type RadixInterface = ReturnType<typeof Radix.create>
+
+let radix: RadixInterface = Radix.create()
 
 const connected = ref(false)
 const net = process.env.VUE_APP_NETWORK
@@ -38,18 +58,18 @@ if (!net || !Object.values<string>(Network).includes(net)) {
 
 const activeNetwork = ref(network(net as Network).network)
 
-interface useRadixInterface {
-  connected: ComputedRef<boolean>;
-  radix: RadixT;
-  network: ComputedRef<Network>;
-  establishConnection: () => Promise<void>
-}
+const nativeToken: Ref<Token | null> = ref(null)
 
-export default function useRadix (): useRadixInterface {
+firstValueFrom(radix.ledger.nativeToken(activeNetwork.value)).then((token) => {
+  nativeToken.value = token
+})
+
+export default function useRadix () {
   return {
     connected: computed(() => connected.value),
     radix,
     network: computed(() => activeNetwork.value),
+    nativeToken,
 
     async establishConnection (): Promise<void> {
       const selectedNetwork: ChosenNetworkT = network(activeNetwork.value)

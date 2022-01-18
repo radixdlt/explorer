@@ -8,8 +8,8 @@
       <div><big-amount :amount="action.amount" class="text-rBlack"/> XRD</div>
     </div>
     <div class="flex flex-row min-w-0 text-left items-center text-sm">
-      <span>{{ $t('history.validatorLabel') }}:</span> <router-link :to="validatorURL" class="text-rBlue ml-2 w-32 min-w-0 font-mono">{{ shortenedAddress(action.validator.toString()) }}</router-link>
-      <click-to-copy :text="action.validator.toString()" />
+      <span>{{ $t('history.validatorLabel') }}:</span> <router-link :to="validatorURL" class="text-rBlue ml-2 w-32 min-w-0 font-mono">{{ shortenedAddress(action.to_validator.toString()) }}</router-link>
+      <click-to-copy :text="action.to_validator.toString()" />
     </div>
   </div>
 </template>
@@ -46,7 +46,7 @@ const ActionListItemStakeTokens = defineComponent({
 
   computed: {
     validatorURL (): string {
-      return `/validators/${this.action.validator.toString()}`
+      return `/validators/${this.action.to_validator.toString()}`
     }
   }
 })

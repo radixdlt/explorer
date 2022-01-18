@@ -116,11 +116,13 @@ export default defineComponent({
         let related
         switch (action.type) {
           case ActionType.TOKEN_TRANSFER:
-            related = this.activeAddress ? action.to.equals(this.activeAddress) || action.from.equals(this.activeAddress) : false
+            related = this.activeAddress ? action.to_account.equals(this.activeAddress) || action.from_account.equals(this.activeAddress) : false
             break
           case ActionType.STAKE_TOKENS:
+            related = this.activeAddress ? action.from_account.equals(this.activeAddress) : false
+            break
           case ActionType.UNSTAKE_TOKENS:
-            related = this.activeAddress ? action.from.equals(this.activeAddress) : false
+            related = this.activeAddress ? action.to_account.equals(this.activeAddress) : false
             break
           case ActionType.OTHER:
             related = false

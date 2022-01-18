@@ -13,8 +13,8 @@
         {{ $t('transaction.fromLabel') }}
       </dt>
       <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto">
-        <router-link class="text-rBlue font-mono" :to="`/accounts/${action.from.toString()}`">{{ action.from.toString() }}</router-link>
-        <click-to-copy :text="action.from.toString()" />
+        <router-link class="text-rBlue font-mono" :to="`/accounts/${action.from_account.toString()}`">{{ action.from_account.toString() }}</router-link>
+        <click-to-copy :text="action.from_account.toString()" />
       </dd>
     </div>
     <div class="grid grid-cols-4 gap-4">
@@ -22,8 +22,8 @@
         {{ $t('transaction.validatorLabel') }}
       </dt>
       <dd class="py-5 font-light border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto font-mono">
-        <router-link class="text-rBlue font-mono" :to="`/validators/${action.validator.toString()}`">{{ action.validator.toString() }}</router-link>
-        <click-to-copy :text="action.validator.toString()" />
+        <router-link class="text-rBlue font-mono" :to="`/validators/${action.to_validator.toString()}`">{{ action.to_validator.toString() }}</router-link>
+        <click-to-copy :text="action.to_validator.toString()" />
       </dd>
     </div>
     <div class="grid grid-cols-4 gap-4">

@@ -1,8 +1,5 @@
 <template>
-  <template v-if="error">
-    {{ $t('error.default') }}
-  </template>
-  <div v-else-if="isValidatorLoading && isValidatorsLoading" class="flex justify-center my-12">
+  <div v-if="isLoadingValidator || isLoadingValidators" class="flex justify-center my-12">
     <loading-icon class="text-rGrayDark" />
   </div>
 
@@ -141,19 +138,18 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, watch, onUnmounted } from 'vue'
-import { Validator, ValidatorAddress, ValidatorAddressT, Validators, AmountT } from '@radixdlt/application'
-import { ref, Ref } from '@nopr3d/vue-next-rx'
-import { ReplaySubject, Subscription } from 'rxjs'
+import { defineComponent, ref, Ref, watch, computed } from 'vue'
+import { Validator, ValidatorAddress, AmountT } from '@radixdlt/application'
+import { firstValueFrom } from 'rxjs'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import BigNumber from 'bignumber.js'
 import BigAmount from '@/components/BigAmount.vue'
 import Tooltip from '@/components/Tooltip.vue'
 import { useRoute, useRouter } from 'vue-router'
 import ClickToCopy from '@/components/ClickToCopy.vue'
-import { UInt256, U256 } from '@radixdlt/uint256'
-import { mergeMap } from 'rxjs/operators'
 import useRadix from '@/composables/useRadix'
+import useValidators from '@/composables/useValidators'
+import { useI18n } from 'vue-i18n'
 import { checkValidatorUrlExploitable } from '@/helpers/urlHelpers'
 
 BigNumber.set({
@@ -177,113 +173,81 @@ export default defineComponent({
   },
 
   setup (props) {
+    const { t } = useI18n({ useScope: 'global' })
     const route = useRoute()
     const router = useRouter()
-    const id = new ReplaySubject<ValidatorAddressT>()
-    const validator: Ref<Validator> = ref(null)
-    const validators: Ref<Array<Validator>> = ref([])
-    const totalStaked = ref(0) as Ref<UInt256>
-    const isValidatorLoading: Ref<boolean> = ref(true)
-    const isValidatorsLoading: Ref<boolean> = ref(true)
-    const error: Ref<Error | null> = ref(null)
+    const validator: Ref<Validator | null> = ref(null)
+    const isLoadingValidator: Ref<boolean> = ref(true)
 
-    const subs = new Subscription()
+    const { radix, network } = useRadix()
+    const { validators, isLoadingValidators, totalStaked, fetchValidators } = useValidators(radix, network.value)
 
-    const { radix } = useRadix()
+    fetchValidators()
 
-    const initialId = ValidatorAddress.fromUnsafe(props.validatorId)
-    if (initialId.isOk()) {
-      id.next(initialId.value)
-    } else router.push({ path: '/404', query: { term: route.params.validatorId } })
+    const fetchData = async (validatorId: string) => {
+      const initialAddress = ValidatorAddress.fromUnsafe(validatorId)
+      if (initialAddress.isErr()) {
+        throw Error('Invalid Address')
+      }
+
+      const validatorRes = await firstValueFrom(radix.ledger.lookupValidator(initialAddress.value)) as Validator
+      validator.value = validatorRes
+      isLoadingValidator.value = false
+    }
+
+    try {
+      fetchData(props.validatorId)
+    } catch {
+      router.push({ path: '/404', query: { term: route.params.validatorId } })
+    }
 
     watch(() => props.validatorId, (newId: string) => {
-      const newValidatorId = ValidatorAddress.fromUnsafe(newId)
-      if (newValidatorId.isOk()) {
-        id.next(newValidatorId.value)
-        isValidatorLoading.value = true
-      } else router.push({ path: '/404', query: { term: route.params.validatorId } })
+      isLoadingValidator.value = true
+      fetchData(newId)
     })
 
-    subs.add(id
-      .pipe(
-        mergeMap((id: ValidatorAddressT) => radix.ledger.lookupValidator(id))
-      )
-      .subscribe(
-        (validatorRes: Validator) => {
-          validator.value = validatorRes
-          isValidatorLoading.value = false
-        },
-        (e: Error) => {
-          error.value = e
-        }
-      ))
-
-    subs.add(id
-      .pipe(
-        mergeMap(() => radix.ledger.validators({ size: 100 })
-        ))
-      .subscribe(
-        (validatorsRes: Validators) => {
-          validators.value = validatorsRes.validators
-          isValidatorsLoading.value = false
-          totalStaked.value = validatorsRes.validators.reduce((a, b) => { return a.add(b.totalDelegatedStake) }, U256(0))
-        },
-        (e: Error) => {
-          error.value = e
-        }))
-
-    onUnmounted(() => subs.unsubscribe())
-
-    return { validator, validators, isValidatorsLoading, isValidatorLoading, totalStaked, error }
-  },
-
-  computed: {
-    validatorName (): string {
-      if (this.validator && this.validator.name) return this.validator.name
+    const validatorName = computed(() => {
+      if (validator.value && validator.value.name) return validator.value.name
       return 'No name provided'
-    },
-    validatorAddress (): string {
-      if (this.validator) {
-        const address = this.validator.address.toString()
+    })
+
+    const validatorAddress = computed(() => {
+      if (validator.value) {
+        const address = validator.value.address.toString()
         return `${address.slice(0, 11)}...${address.slice(-11)}`
       }
       return ''
-    },
-    ownerAddressURL (): string {
-      if (this.validator) {
-        return `/#/accounts/${this.validator.ownerAddress.toString()}`
+    })
+
+    const ownerAddressURL = computed(() => {
+      if (validator.value) {
+        return `/#/accounts/${validator.value.ownerAddress.toString()}`
       }
       return ''
-    },
-    stakePercentageContent (): string {
-      if (!this.validators || this.validators.length <= 0 || !this.validator) return this.$t('general.loading')
-      else {
-        const maybeVal = this.validators.find(v => v.address.toString() === this.validator.address.toString())
-        return maybeVal !== undefined
-          ? `${this.stakePercentage}%`
-          : 'Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake'
-      }
-    },
-    stakePercentage ():string {
-      if (this.validator) {
-        const bigVS = new BigNumber(this.validator.totalDelegatedStake.toString())
-        const bigTS = new BigNumber(this.totalStaked.toString())
-        return bigVS.dividedBy(bigTS).multipliedBy(100).toFixed(2)
-      } else {
-        return '0'
-      }
-    },
+    })
 
-    validatedValidatorUrl (): boolean {
-      if (!this.validator) {
-        return false
-      }
-      return checkValidatorUrlExploitable(this.validator.infoURL.toString())
-    }
-  },
+    const stakePercentage = computed(() => {
+      if (!validator.value) return '0'
+      const bigVS = new BigNumber(validator.value.totalDelegatedStake.toString())
+      const bigTS = new BigNumber(totalStaked.value.toString())
+      return bigVS.dividedBy(bigTS).multipliedBy(100).toFixed(2)
+    })
 
-  methods: {
-    displayAmount (amount: AmountT): string {
+    const stakePercentageContent = computed(() => {
+      if (!validators.value || validators.value.validators.length <= 0 || !validator.value) return t('general.loading')
+      const activeValidatorAddress = validator.value.address
+      const maybeVal = validators.value.validators.find(v => v.address.equals(activeValidatorAddress))
+      return maybeVal !== undefined
+        ? `${stakePercentage.value}%`
+        : 'Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake'
+    })
+
+    const validatedValidatorUrl = computed(() => {
+      if (!validator.value) return false
+      return checkValidatorUrlExploitable(validator.value.infoURL.toString())
+    })
+
+    const displayAmount = (amount: AmountT): string => {
       const bigNumber = new BigNumber(amount.toString())
       const shiftedAmount = bigNumber.shiftedBy(-18) // Atto
       const bigOne = new BigNumber(1)
@@ -295,6 +259,25 @@ export default defineComponent({
       } else {
         return '0'
       }
+    }
+
+    return {
+      // Refs
+      validator,
+      validators,
+      isLoadingValidators,
+      isLoadingValidator,
+      totalStaked,
+      // Computed Properties
+      validatorName,
+      validatorAddress,
+      ownerAddressURL,
+      stakePercentage,
+      stakePercentageContent,
+      validatedValidatorUrl,
+
+      // Methods
+      displayAmount
     }
   }
 })

@@ -10,12 +10,12 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from 'vue'
-import { ExecutedStakeTokensAction } from '@radixdlt/application'
+import { ExecutedOtherAction } from '@radixdlt/application'
 
 const ActionListItemOther = defineComponent({
   props: {
     action: {
-      type: Object as PropType<ExecutedStakeTokensAction>,
+      type: Object as PropType<ExecutedOtherAction>,
       required: true
     },
     index: {
