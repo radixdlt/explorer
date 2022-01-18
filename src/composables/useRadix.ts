@@ -53,7 +53,7 @@ const connected = ref(false)
 const net = process.env.VUE_APP_NETWORK
 
 if (!net || !Object.values<string>(Network).includes(net)) {
-  throw new Error('You must set a valid VUE_APP_NETWORK')
+  throw new Error(`You must set a valid VUE_APP_NETWORK ${net}`)
 }
 
 const activeNetwork = ref(network(net as Network).network)
