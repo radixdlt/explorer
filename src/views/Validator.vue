@@ -234,9 +234,9 @@ export default defineComponent({
     })
 
     const stakePercentageContent = computed(() => {
-      if (!validators.value || validators.value.validators.length <= 0 || !validator.value) return t('general.loading')
+      if (!validators.value || validators.value.length <= 0 || !validator.value) return t('general.loading')
       const activeValidatorAddress = validator.value.address
-      const maybeVal = validators.value.validators.find(v => v.address.equals(activeValidatorAddress))
+      const maybeVal = validators.value.find(v => v.address.equals(activeValidatorAddress))
       return maybeVal !== undefined
         ? `${stakePercentage.value}%`
         : 'Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake'
