@@ -54,10 +54,10 @@
           </thead>
           <tbody>
           <validator-list-item
-            v-for="(validator, i) in fivePercentStakeValidators"
+            v-for="({ validator, totalStake }, i) in fivePercentStakeValidators"
             :key="i"
             :validator="validator"
-            :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
+            :percentStaked="totalStake.toFixed(2)"
           />
 
           <tr v-if="fivePercentStakeValidators.length > 0" class="h-16 text-center border-l
@@ -86,10 +86,10 @@
           </tr>
 
           <validator-list-item
-            v-for="(validator, i) in threePercentStakeValidators"
+            v-for="({ validator, totalStake }, i) in threePercentStakeValidators"
             :key="i"
             :validator="validator"
-            :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
+            :percentStaked="totalStake.toFixed(2)"
           />
 
           <tr v-if="threePercentStakeValidators.length > 0" class="h-16 text-center border-l
@@ -118,17 +118,17 @@
           </tr>
 
           <validator-list-item
-            v-for="(validator, i) in middleValidators"
+            v-for="({ validator, totalStake }, i) in middleValidators"
             :key="i"
             :validator="validator"
-            :percentStaked="stakePercentageLabel(validator.totalDelegatedStake)"
+            :percentStaked="totalStake.toFixed(2)"
           />
 
           <tr class="bg-rOffwhite text-rGrayDark text-center h-12 border-l border-r border-solid border-rGrayLightest">
             <td colspan="8">Above are the active validators as of the next epoch.</td>
           </tr>
           <validator-list-item
-            v-for="(validator, i) in bottomValidators"
+            v-for="({ validator }, i) in bottomValidators"
             :key="i"
             :validator="validator"
             :hideUptime="true"

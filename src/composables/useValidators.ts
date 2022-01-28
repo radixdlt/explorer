@@ -9,11 +9,16 @@ const zero = Amount.fromUnsafe(0)._unsafeUnwrap()
 const isLoadingValidators: Ref<boolean> = ref(true)
 const totalStaked = ref(Amount.fromUnsafe(0)._unsafeUnwrap()) as Ref<AmountT>
 
-const validators: Ref<Validators> = ref({ validators: [] })
-const fivePercentStakeValidators: Ref<Array<Validator>> = ref([])
-const threePercentStakeValidators: Ref<Array<Validator>> = ref([])
-const middleValidators: Ref<Array<Validator>> = ref([])
-const bottomValidators: Ref<Array<Validator>> = ref([])
+type ValidatorWithTotalStake = { validator: Validator, totalStake: number }
+type ValidatorsWithTotalStakes = Array<ValidatorWithTotalStake>
+type ValidatorAccumulator = { five: ValidatorsWithTotalStakes, three: ValidatorsWithTotalStakes, middle: ValidatorsWithTotalStakes, bottom: ValidatorsWithTotalStakes }
+
+const validators: Ref<Array<Validator>> = ref([])
+const registeredValidators: Ref<Array<Validator>> = ref([])
+const fivePercentStakeValidators: Ref<ValidatorsWithTotalStakes> = ref([])
+const threePercentStakeValidators: Ref<ValidatorsWithTotalStakes> = ref([])
+const middleValidators: Ref<ValidatorsWithTotalStakes> = ref([])
+const bottomValidators: Ref<ValidatorsWithTotalStakes> = ref([])
 
 const stakePercentage = (validaterStake: AmountT, totalStaked: AmountT):number => {
   const bigVS = new BigNumber(validaterStake.toString())
@@ -23,22 +28,43 @@ const stakePercentage = (validaterStake: AmountT, totalStaked: AmountT):number =
 
 export default function useValidators (radix: RadixInterface, network: Network) {
   const fetchValidators = async () => {
-    if (validators.value.validators.length > 0) {
+    if (validators.value.length > 0) {
       return
     }
 
     const validatorsRes = await firstValueFrom(radix.ledger.validators(network)) as Validators
-    validators.value = validatorsRes
-    totalStaked.value = validatorsRes.validators.slice(0, 100).reduce((a, b) => { return a.add(b.totalDelegatedStake) }, zero)
+
     isLoadingValidators.value = false
 
-    fivePercentStakeValidators.value = validatorsRes.validators.filter(v => stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 5)
+    validators.value = validatorsRes.validators
+    registeredValidators.value = validators.value.filter((v) => v.registered)
+    totalStaked.value = validators.value.slice(0, 100).reduce((a, b) => { return a.add(b.totalDelegatedStake) }, zero)
 
-    threePercentStakeValidators.value = validatorsRes.validators.filter(v =>
-      stakePercentage(v.totalDelegatedStake, totalStaked.value) < 5 &&
-      stakePercentage(v.totalDelegatedStake, totalStaked.value) >= 3)
-    middleValidators.value = validatorsRes.validators.slice(fivePercentStakeValidators.value.length + threePercentStakeValidators.value.length, 100)
-    bottomValidators.value = validatorsRes.validators.slice(100)
+    const { five, three, middle, bottom } = registeredValidators.value.reduce((accum: ValidatorAccumulator, v: Validator, index) => {
+      const vWithStake: ValidatorWithTotalStake = { validator: v, totalStake: stakePercentage(v.totalDelegatedStake, totalStaked.value) }
+      if (vWithStake.totalStake >= 5) {
+        accum.five.push(vWithStake)
+      }
+
+      if (vWithStake.totalStake >= 3 && vWithStake.totalStake < 5) {
+        accum.three.push(vWithStake)
+      }
+
+      if (vWithStake.totalStake < 3 && index <= 100) {
+        accum.middle.push(vWithStake)
+      }
+
+      if (vWithStake.totalStake < 3 && index > 100) {
+        accum.bottom.push(vWithStake)
+      }
+
+      return accum
+    }, { five: [], three: [], middle: [], bottom: [] })
+
+    fivePercentStakeValidators.value = five
+    threePercentStakeValidators.value = three
+    middleValidators.value = middle
+    bottomValidators.value = bottom
   }
 
   return {
