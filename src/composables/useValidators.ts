@@ -50,11 +50,11 @@ export default function useValidators (radix: RadixInterface, network: Network) 
         accum.three.push(vWithStake)
       }
 
-      if (vWithStake.totalStake < 3 && index <= 100) {
+      if (vWithStake.totalStake < 3 && index < 100) {
         accum.middle.push(vWithStake)
       }
 
-      if (vWithStake.totalStake < 3 && index > 100) {
+      if (vWithStake.totalStake < 3 && index >= 100) {
         accum.bottom.push(vWithStake)
       }
 
