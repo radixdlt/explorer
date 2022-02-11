@@ -100,7 +100,7 @@
             {{ $t('validators.recentUptimeLabel') }}
           </dt>
           <dd class="text-sm text-rGrayDarker mt-0 col-span-3 flex">
-             {{ validator.uptimePercentage }}%
+             {{ uptimeContent }}
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -180,7 +180,13 @@ export default defineComponent({
     const isLoadingValidator: Ref<boolean> = ref(true)
 
     const { radix, network } = useRadix()
-    const { validators, isLoadingValidators, totalStaked, fetchValidators } = useValidators(radix, network.value)
+    const {
+      bottomValidators,
+      validators,
+      isLoadingValidators,
+      totalStaked,
+      fetchValidators
+    } = useValidators(radix, network.value)
 
     fetchValidators()
 
@@ -242,6 +248,15 @@ export default defineComponent({
         : 'Not in <a href="https://learn.radixdlt.com/article/how-are-validators-selected-for-the-olympia-mainnet" class="text-rBlue" target="__blank">active top 100 validators</a> by stake'
     })
 
+    const uptimeContent = computed(() => {
+      if (!validators.value || validators.value.length <= 0 || !validator.value) return '-'
+      const activeValidatorAddress = validator.value.address
+      const maybeVal = bottomValidators.value.find(v => v.validator.address.equals(activeValidatorAddress))
+      return maybeVal !== undefined
+        ? '-'
+        : `${validator.value.uptimePercentage}%`
+    })
+
     const validatedValidatorUrl = computed(() => {
       if (!validator.value) return false
       return checkValidatorUrlExploitable(validator.value.infoURL.toString())
@@ -275,6 +290,7 @@ export default defineComponent({
       stakePercentage,
       stakePercentageContent,
       validatedValidatorUrl,
+      uptimeContent,
 
       // Methods
       displayAmount
