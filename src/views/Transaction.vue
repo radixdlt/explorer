@@ -45,7 +45,13 @@
               {{ $t('transaction.feeLabel') }}
             </dt>
             <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
-              <big-amount :amount="transaction.fee" />
+              <big-amount :amount="transaction.fee" class="mr-2" />
+              <token-symbol
+                :symbol="nativeToken.symbol"
+                :rri="nativeToken.rri.toString()"
+                :hasGreyBackground="true"
+              >
+              </token-symbol>
             </dd>
           </div>
         </dl>
@@ -87,6 +93,7 @@ import ActionExpandedListItemOther from '@/components/ActionExpandedListItemOthe
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import useRadix from '@/composables/useRadix'
 import Observed from '@/helpers/observed'
+import TokenSymbol from '@/components/TokenSymbol.vue'
 
 export default defineComponent({
   components: {
@@ -96,7 +103,8 @@ export default defineComponent({
     ActionExpandedListItemOther,
     BigAmount,
     ClickToCopy,
-    LoadingIcon
+    LoadingIcon,
+    TokenSymbol
   },
 
   props: {
@@ -107,7 +115,7 @@ export default defineComponent({
   },
 
   setup (props) {
-    const { radix, network } = useRadix()
+    const { radix, network, nativeToken } = useRadix()
     const transaction: Ref<Observed<ReturnType<typeof radix.ledger.getTransaction>> | null> = ref(null)
     const error: Ref<Error | null> = ref(null)
     const loading: Ref<boolean> = ref(true)
@@ -150,7 +158,7 @@ export default defineComponent({
 
     const showMessageLock = computed(() => messageState.value === 'encrypted')
 
-    return { transaction, error, loading, sentAt, messageState, showMessageLock }
+    return { transaction, error, loading, sentAt, messageState, showMessageLock, nativeToken }
   }
 })
 </script>
