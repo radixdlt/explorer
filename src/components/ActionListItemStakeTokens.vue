@@ -9,8 +9,8 @@
         <big-amount :amount="action.amount" class="text-rBlack"/>
         <token-symbol
           :hasGreyBackground="false"
-          :symbol="'XRD'"
-          :rriString="action.rri.toString()"
+          :symbol="action.rri.name.toUpperCase()"
+          :rri="action.rri.toString()"
         >
         </token-symbol>
       </div>
@@ -58,9 +58,6 @@ const ActionListItemStakeTokens = defineComponent({
   computed: {
     validatorURL (): string {
       return `/validators/${this.action.to_validator.toString()}`
-    },
-    rriUrl (): string {
-      return getRRIExplorerUrl(this.action.rri.toString())
     }
   }
 })

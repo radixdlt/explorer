@@ -27,9 +27,10 @@
           <div class="flex flex-row items-end">
             <big-amount :amount="availablePlusStakedAndUnstakedXRD" class="text-4xl font-thin mr-4 text-rGreen" />
             <token-symbol
+              v-if="nativeToken"
               :hasGreyBackground="true"
-              :symbol="'XRD'"
-              :rriString="nativeToken && nativeToken.rri.toString()"
+              :symbol="nativeToken.symbol"
+              :rri="nativeToken.rri.toString()"
             >
             </token-symbol>
           </div>
@@ -39,9 +40,10 @@
           <div class="flex flex-row items-end">
             <big-amount :amount="totalXRD" class="text-4xl font-thin mr-4 text-rBlack" />
             <token-symbol
+              v-if="nativeToken"
               :hasGreyBackground="true"
-              :symbol="'XRD'"
-              :rriString="nativeToken && nativeToken.rri.toString()"
+              :symbol="nativeToken.symbol"
+              :rri="nativeToken.rri.toString()"
             >
             </token-symbol>
           </div>
@@ -51,9 +53,10 @@
           <div class="flex flex-row items-end">
             <big-amount :amount="totalStakedAndUnstaked" class="text-4xl font-thin mr-4 text-rBlack" />
             <token-symbol
+              v-if="nativeToken"
               :hasGreyBackground="true"
-              :symbol="'XRD'"
-              :rriString="nativeToken && nativeToken.rri.toString()"
+              :symbol="nativeToken.symbol"
+              :rri="nativeToken.rri.toString()"
             >
             </token-symbol>
           </div>
@@ -71,7 +74,7 @@
               <token-symbol
                 :hasGreyBackground="true"
                 :symbol="bal.token_identifier.rri.name"
-                :rriString="bal.token_identifier.rri.toString()"
+                :rri="bal.token_identifier.rri.toString()"
               >
               </token-symbol>
             </div>

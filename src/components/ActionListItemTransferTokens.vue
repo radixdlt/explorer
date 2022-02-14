@@ -13,8 +13,8 @@
         <big-amount :amount="action.amount" class="text-rBlack"/>
         <token-symbol
           :hasGreyBackground="false"
-          :symbol="this.action.rri.name.toUpperCase()"
-          :rriString="this.action.rri.toString()"
+          :symbol="action.rri.name.toUpperCase()"
+          :rri="action.rri.toString()"
         >
         </token-symbol>
       </div>

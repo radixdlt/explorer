@@ -84,7 +84,7 @@
               <token-symbol
                 :hasGreyBackground="true"
                 :symbol="resourceIdentifier.symbol"
-                :rriString="resourceIdentifier.rri.toString()"
+                :rri="resourceIdentifier.rri.toString()"
               >
               </token-symbol>
             </dd>

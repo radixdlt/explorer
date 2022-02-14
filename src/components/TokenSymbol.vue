@@ -1,12 +1,12 @@
 <template>
   <a
-    class="group relative inline-flex font-light text-rGrayMark py-0.5 px-1 rounded borderself-end uppercase"
-    :class="hasGreyBackground && 'bg-rGrayLight border border-rGray'"
-    :href="tokenUrl"
+    :href="rriUrl"
+    class="group cursor-pointer relative inline-flex font-light text-rGrayMark py-0.5 px-1 rounded borderself-end uppercase"
+    :class="{ 'bg-rGrayLight border border-rGray': hasGreyBackground }"
   >
     {{ symbol }}
     <div class="absolute invisible group-hover:visible -mt-full bg-rGrayLightest text-rBlack bottom-full text-xs p-1 rounded-sm shadow border border-solid border-rGrayLight">
-      {{ rriString }}
+      {{ rri }}
     </div>
   </a>
 </template>
@@ -21,7 +21,7 @@ const TokenSymbol = defineComponent({
       type: Boolean,
       required: false
     },
-    rriString: {
+    rri: {
       type: String,
       required: true
     },
@@ -32,8 +32,8 @@ const TokenSymbol = defineComponent({
   },
 
   computed: {
-    tokenUrl (): string {
-      return getRRIExplorerUrl(this.rriString)
+    rriUrl (): string {
+      return getRRIExplorerUrl(this.rri)
     }
   }
 })

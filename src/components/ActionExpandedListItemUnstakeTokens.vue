@@ -34,8 +34,8 @@
         <big-amount :amount="action.amount" :format="false" class="text-2xl mr-4 font-thin" />
         <token-symbol
           :hasGreyBackground="true"
-          :symbol="'XRD'"
-          :rriString="action.rri.toString()"
+          :symbol="action.rri.name.toUpperCase()"
+          :rri="action.rri.toString()"
         >
         </token-symbol>
       </dd>

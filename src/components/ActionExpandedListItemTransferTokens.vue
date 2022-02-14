@@ -35,7 +35,7 @@
         <token-symbol
           :hasGreyBackground="true"
           :symbol="action.rri.name"
-          :rriString="action.rri.toString()"
+          :rri="action.rri.toString()"
         >
         </token-symbol>
       </dd>
