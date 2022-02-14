@@ -17,3 +17,8 @@ export const checkValidatorUrlExploitable = function (url: string | null): boole
 
   return urlFormattedToCheck.indexOf('https://') === 0 || urlFormattedToCheck.indexOf('http://') === 0
 }
+
+export const getRRIExplorerUrl = function (rri: string | null): string {
+  if (!rri) { return '/' }
+  return `/#/tokens/${rri}`
+}
