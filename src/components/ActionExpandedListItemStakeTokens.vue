@@ -32,7 +32,12 @@
       </dt>
       <dd class="py-5 font-light text-sm text-rBlack mt-0 col-span-3 flex flex-row items-center overflow-x-auto">
         <big-amount :amount="action.amount" :format="false" class="text-2xl mr-4 font-thin" />
-        <token-symbol>XRD</token-symbol>
+        <token-symbol
+          :hasGreyBackground="true"
+          :symbol="'XRD'"
+          :rriString="action.rri.toString()"
+        >
+        </token-symbol>
       </dd>
     </div>
   </dl>

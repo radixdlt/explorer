@@ -9,7 +9,15 @@
         <img src="@/assets/sendTokens.svg" alt="send tokens" />
         <span class="ml-2 text-sm">{{ $t('history.sentAction') }}</span>
       </div>
-      <div><big-amount :amount="action.amount" class="text-rBlack"/> {{ this.action.rri.name.toUpperCase() }}</div>
+      <div>
+        <big-amount :amount="action.amount" class="text-rBlack"/>
+        <token-symbol
+          :hasGreyBackground="false"
+          :symbol="this.action.rri.name.toUpperCase()"
+          :rriString="this.action.rri.toString()"
+        >
+        </token-symbol>
+      </div>
     </div>
     <div class="flex flex-col items-end text-sm">
       <div v-if="!isRecipient" class="flex flex-row flex-1 min-w-0">
@@ -31,11 +39,13 @@ import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import { AccountAddressT } from '@radixdlt/account'
 import { formatWalletAddressForDisplay } from '@/helpers/formatter'
+import TokenSymbol from '@/components/TokenSymbol.vue'
 
 const ActionListItemTransferTokens = defineComponent({
   components: {
     BigAmount,
-    ClickToCopy
+    ClickToCopy,
+    TokenSymbol
   },
 
   props: {

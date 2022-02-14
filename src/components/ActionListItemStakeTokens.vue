@@ -5,7 +5,15 @@
         <img src="@/assets/stakeTokens.svg" alt="receive tokens" />
         <span class="ml-2 text-sm">{{ $t('history.stakeAction') }}</span>
       </div>
-      <div><big-amount :amount="action.amount" class="text-rBlack"/> XRD</div>
+      <div>
+        <big-amount :amount="action.amount" class="text-rBlack"/>
+        <token-symbol
+          :hasGreyBackground="false"
+          :symbol="'XRD'"
+          :rriString="action.rri.toString()"
+        >
+        </token-symbol>
+      </div>
     </div>
     <div class="flex flex-row min-w-0 text-left items-center text-sm">
       <span>{{ $t('history.validatorLabel') }}:</span> <router-link :to="validatorURL" class="text-rBlue ml-2 w-32 min-w-0 font-mono">{{ shortenedAddress(action.to_validator.toString()) }}</router-link>
@@ -20,11 +28,14 @@ import { ExecutedStakeTokensAction, ValidatorAddressT } from '@radixdlt/applicat
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import { formatValidatorAddressForDisplay } from '@/helpers/formatter'
+import { getRRIExplorerUrl } from '@/helpers/urlHelpers'
+import TokenSymbol from '@/components/TokenSymbol.vue'
 
 const ActionListItemStakeTokens = defineComponent({
   components: {
     ClickToCopy,
-    BigAmount
+    BigAmount,
+    TokenSymbol
   },
 
   props: {
@@ -47,6 +58,9 @@ const ActionListItemStakeTokens = defineComponent({
   computed: {
     validatorURL (): string {
       return `/validators/${this.action.to_validator.toString()}`
+    },
+    rriUrl (): string {
+      return getRRIExplorerUrl(this.action.rri.toString())
     }
   }
 })
