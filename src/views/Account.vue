@@ -26,21 +26,39 @@
           <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.totalTokens') }}</span>
           <div class="flex flex-row items-end">
             <big-amount :amount="availablePlusStakedAndUnstakedXRD" class="text-4xl font-thin mr-4 text-rGreen" />
-            <token-symbol>XRD</token-symbol>
+            <token-symbol
+              v-if="nativeToken"
+              :hasGreyBackground="true"
+              :symbol="nativeToken.symbol"
+              :rri="nativeToken.rri.toString()"
+            >
+            </token-symbol>
           </div>
         </div>
         <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
           <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.availableTokens') }}</span>
           <div class="flex flex-row items-end">
             <big-amount :amount="totalXRD" class="text-4xl font-thin mr-4 text-rBlack" />
-            <token-symbol>XRD</token-symbol>
+            <token-symbol
+              v-if="nativeToken"
+              :hasGreyBackground="true"
+              :symbol="nativeToken.symbol"
+              :rri="nativeToken.rri.toString()"
+            >
+            </token-symbol>
           </div>
         </div>
         <div class="flex flex-col my-3 px-5 flex-1">
           <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.stakedTokens') }}</span>
           <div class="flex flex-row items-end">
             <big-amount :amount="totalStakedAndUnstaked" class="text-4xl font-thin mr-4 text-rBlack" />
-            <token-symbol>XRD</token-symbol>
+            <token-symbol
+              v-if="nativeToken"
+              :hasGreyBackground="true"
+              :symbol="nativeToken.symbol"
+              :rri="nativeToken.rri.toString()"
+            >
+            </token-symbol>
           </div>
         </div>
       </div>
@@ -53,7 +71,12 @@
           <template v-if="tokenBalanceIsValid">
             <div v-for="(bal, i) in otherTokenBalances" :key="i" class="mb-5 flex flex-row items-center">
               <big-amount :amount="bal.value" class="text-4xl font-thin text- mr-4 text-rBlack" />
-              <token-symbol>{{ bal.token_identifier.rri.name }}</token-symbol>
+              <token-symbol
+                :hasGreyBackground="true"
+                :symbol="bal.token_identifier.rri.name"
+                :rri="bal.token_identifier.rri.toString()"
+              >
+              </token-symbol>
             </div>
           </template>
         </div>

@@ -81,7 +81,12 @@
             flex-row items-center">
               <big-amount :amount="resourceIdentifier.currentSupply"
               class="text-2xl mr-4 font-thin" />
-              <token-symbol>{{ resourceIdentifier.symbol}}</token-symbol>
+              <token-symbol
+                :hasGreyBackground="true"
+                :symbol="resourceIdentifier.symbol"
+                :rri="resourceIdentifier.rri.toString()"
+              >
+              </token-symbol>
             </dd>
           </div>
 

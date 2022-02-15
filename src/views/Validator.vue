@@ -60,7 +60,17 @@
             {{ $t('validator.delegatedStakeLabel') }}
           </dt>
           <dd class="relative font-light text-sm text-rBlack mt-0 col-span-3">
-            <big-amount :amount="validator.totalDelegatedStake" :overrideDisplayNumber="displayAmount(validator.totalDelegatedStake)"/>
+            <big-amount
+              :amount="validator.totalDelegatedStake"
+              :overrideDisplayNumber="displayAmount(validator.totalDelegatedStake)"
+              class="mr-2"
+            />
+            <token-symbol
+              :symbol="nativeToken.symbol"
+              :rri="nativeToken.rri.toString()"
+              :hasGreyBackground="true"
+            >
+            </token-symbol>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -75,7 +85,17 @@
             {{ $t('validator.ownerDelegationLabel') }}
           </dt>
           <dd class="text-sm text-rGrayDarker mt-0 col-span-3">
-            <big-amount :amount="validator.ownerDelegation" :overrideDisplayNumber="displayAmount(validator.ownerDelegation)"/>
+            <big-amount
+              :amount="validator.ownerDelegation"
+              :overrideDisplayNumber="displayAmount(validator.ownerDelegation)"
+              class="mr-2"
+            />
+            <token-symbol
+              :symbol="nativeToken.symbol"
+              :rri="nativeToken.rri.toString()"
+              :hasGreyBackground="true"
+            >
+            </token-symbol>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
@@ -151,6 +171,7 @@ import useRadix from '@/composables/useRadix'
 import useValidators from '@/composables/useValidators'
 import { useI18n } from 'vue-i18n'
 import { checkValidatorUrlExploitable } from '@/helpers/urlHelpers'
+import TokenSymbol from '@/components/TokenSymbol.vue'
 
 BigNumber.set({
   ROUNDING_MODE: BigNumber.ROUND_FLOOR,
@@ -162,6 +183,7 @@ export default defineComponent({
     BigAmount,
     ClickToCopy,
     LoadingIcon,
+    TokenSymbol,
     Tooltip
   },
 
@@ -179,7 +201,7 @@ export default defineComponent({
     const validator: Ref<Validator | null> = ref(null)
     const isLoadingValidator: Ref<boolean> = ref(true)
 
-    const { radix, network } = useRadix()
+    const { radix, network, nativeToken } = useRadix()
     const {
       bottomValidators,
       validators,
@@ -277,6 +299,7 @@ export default defineComponent({
     }
 
     return {
+      nativeToken,
       // Refs
       validator,
       validators,
