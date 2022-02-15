@@ -28,7 +28,6 @@ import { ExecutedStakeTokensAction, ValidatorAddressT } from '@radixdlt/applicat
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount from '@/components/BigAmount.vue'
 import { formatValidatorAddressForDisplay } from '@/helpers/formatter'
-import { getRRIExplorerUrl } from '@/helpers/urlHelpers'
 import TokenSymbol from '@/components/TokenSymbol.vue'
 
 const ActionListItemStakeTokens = defineComponent({
