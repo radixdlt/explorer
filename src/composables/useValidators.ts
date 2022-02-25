@@ -38,7 +38,7 @@ export default function useValidators (radix: RadixInterface, network: Network) 
 
     validators.value = validatorsRes.validators
     registeredValidators.value = validators.value.filter((v) => v.registered)
-    totalStaked.value = validators.value.slice(0, 100).reduce((a, b) => { return a.add(b.totalDelegatedStake) }, zero)
+    totalStaked.value = registeredValidators.value.slice(0, 100).reduce((a, b) => { return a.add(b.totalDelegatedStake) }, zero)
 
     const { five, three, middle, bottom } = registeredValidators.value.reduce((accum: ValidatorAccumulator, v: Validator, index) => {
       const vWithStake: ValidatorWithTotalStake = { validator: v, totalStake: stakePercentage(v.totalDelegatedStake, totalStaked.value) }
