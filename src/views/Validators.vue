@@ -57,7 +57,7 @@
             v-for="({ validator, totalStake }, i) in fivePercentStakeValidators"
             :key="i"
             :validator="validator"
-            :percentStaked="totalStake.toFixed(2)"
+            :percentStaked="totalStake"
           />
 
           <tr v-if="fivePercentStakeValidators.length > 0" class="h-16 text-center border-l
@@ -89,7 +89,7 @@
             v-for="({ validator, totalStake }, i) in threePercentStakeValidators"
             :key="i"
             :validator="validator"
-            :percentStaked="totalStake.toFixed(2)"
+            :percentStaked="totalStake"
           />
 
           <tr v-if="threePercentStakeValidators.length > 0" class="h-16 text-center border-l
@@ -121,7 +121,7 @@
             v-for="({ validator, totalStake }, i) in middleValidators"
             :key="i"
             :validator="validator"
-            :percentStaked="(Math.floor(100 * totalStake) / 100).toFixed(2)"
+            :percentStaked="totalStake"
           />
 
           <tr class="bg-rOffwhite text-rGrayDark text-center h-12 border-l border-r border-solid border-rGrayLightest">
