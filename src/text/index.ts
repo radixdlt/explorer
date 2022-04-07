@@ -165,6 +165,7 @@ const messages = {
       validatorWarning: 'This URL was provided by the node-runner and is unverified. Click at your own risk.'
     },
     validator: {
+      addressLabel: 'Address',
       validatorAddressLabel: 'Validator Address',
       validatorHeaderIDLabel: 'Validator ID',
       validatorNameLabel: 'Validator Name',
