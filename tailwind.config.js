@@ -5,6 +5,7 @@ module.exports = {
     extend: {
       colors: {
         rBlue: '#052CC0',
+        rDarkBlue: '#003057',
         rBlack: '#003057',
         rGreen: '#00C389',
         rGreenDark: '#00AB84',

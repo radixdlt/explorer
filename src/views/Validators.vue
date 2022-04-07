@@ -10,7 +10,7 @@
     <div class="">
       <div class="pt-3 pb-2 align-middle inline-block px-4">
         <table class="">
-          <thead class="bg-rBlue border-l border-r border-rBlue border-solid h-16">
+          <thead class="bg-rBlue border-l border-r border-rBlue border-solid md:h-16 hidden md:table-row">
             <th class="py-1 text-xs font-medium text-center text-white">
               <Tooltip textKey="validators.validatorTooltip" :leftmost="true" class="cursor-pointer px-4">
                 {{ $t('validators.validatorLabel') }}
@@ -93,7 +93,33 @@
           />
 
           <tr v-if="threePercentStakeValidators.length > 0" class="h-16 text-center border-l
-          border-solid border-rGreenMuted">
+          border-solid border-rGreenMuted  md:hidden mb-4">
+          <!-- mobile variant -->
+            <span class="block bg-yellow-600 font-bold text-white text-center py-2 border-b-4 border-solid border-yellow-500">
+              <div class="flex flex-row items-center justify-center">
+                <IconArrow />
+                <span class="px-12">Not Preferred</span>
+                <IconArrow />
+              </div>
+            </span>
+            <span class="block bg-rDarkBlue text-white py-4 px-10 text-sm">
+              The above validators already have a medium amount of stake.
+              <span class="font-bold">
+                It is preferred to stake to validators below this line.
+              </span> Click <a href="https://learn.radixdlt.com/article/how-should-i-choose-validators-to-stake-to" class="border-none underline"> here</a>
+               for more information on responsible staking.
+            </span>
+            <span class="block bg-rGreenMuted font-bold text-white py-2 border-t-4 border-l-0 border-solid border-rGreen">
+                <div class="flex flex-row items-center justify-center">
+                <IconArrow class="transform rotate-180" />
+                <span class="px-20">Stake</span>
+                <IconArrow class="transform rotate-180" />
+              </div>
+            </span>
+          </tr>
+          <!-- desktop variant -->
+          <tr v-if="threePercentStakeValidators.length > 0" class="h-16 text-center border-l
+          border-solid border-rGreenMuted hidden md:table-row">
             <td colspan="1" class="bg-rGreenMuted border-b-4 border-l-0 border-solid border-rGreen
             font-bold text-white">
               <div class="flex flex-row items-center justify-center">
