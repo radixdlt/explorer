@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-row text-rGrayMed">
-    <div class="flex flex-row flex-1 items-center">
+    <div class="md:flex flex-row flex-1 items-center">
       <div v-if="isRecipient" class="flex flex-row items-center w-24">
         <img src="@/assets/receiveTokens.svg" alt="receive tokens" />
         <span class="ml-2 text-sm">{{ $t('history.receivedAction') }}</span>
@@ -10,7 +10,7 @@
         <span class="ml-2 text-sm">{{ $t('history.sentAction') }}</span>
       </div>
       <div>
-        <big-amount :amount="action.amount" class="text-rBlack"/>
+        <big-amount :amount="action.amount" class="text-rBlack" />
         <token-symbol
           :hasGreyBackground="false"
           :symbol="action.rri.name.toUpperCase()"
@@ -19,14 +19,58 @@
         </token-symbol>
       </div>
     </div>
-    <div class="flex flex-col items-end text-sm">
+    <!-- desktop -->
+    <div class="hidden md:flex flex-col items-end text-sm">
       <div v-if="!isRecipient" class="flex flex-row flex-1 min-w-0">
-        <span>{{ $t('history.toLabel') }}:</span> <router-link :to="toAddress" class="text-rBlue ml-2 min-w-0 w-32 font-mono">{{ shortenedAddress(action.to_account) }}</router-link>
+        <span>{{ $t('history.toLabel') }}:</span>
+        <router-link
+          :to="toAddress"
+          class="text-rBlue ml-2 min-w-0 w-32 font-mono"
+          >{{ shortenedAddress(action.to_account) }}</router-link
+        >
         <click-to-copy :text="action.to_account.toString()" />
       </div>
       <div v-if="isRecipient" class="flex flex-row flex-1 min-w-0">
-        <span>{{ $t('history.fromLabel') }}:</span> <router-link :to="fromAddress" class="text-rBlue ml-2 min-w-0 w-32 font-mono">{{ shortenedAddress(action.from_account) }}</router-link>
+        <span>{{ $t('history.fromLabel') }}:</span>
+        <router-link
+          :to="fromAddress"
+          class="text-rBlue ml-2 min-w-0 w-32 font-mono"
+          >{{ shortenedAddress(action.from_account) }}</router-link
+        >
         <click-to-copy :text="action.from_account.toString()" />
+      </div>
+    </div>
+    <!-- mobile -->
+    <div class="md:hidden flex flex-col items-end text-sm">
+      <div
+        v-if="!isRecipient"
+        class="md:hidden min-w-0 inline text-left items-center text-sm"
+      >
+        <span>{{ $t('history.toLabel') }}:</span>
+        <br />
+        <div class="flex">
+          <router-link
+            :to="toAddress"
+            class="text-rBlue min-w-0 w-32 pt-1 font-mono"
+            >{{ shortenedAddress(action.to_account) }}</router-link
+          >
+          <click-to-copy :text="action.to_account.toString()" />
+        </div>
+      </div>
+      <div
+        v-if="isRecipient"
+        class="md:hidden min-w-0 inline text-left items-center text-sm"
+      >
+        <span>{{ $t('history.fromLabel') }}:</span>
+        <br />
+        <div class="flex">
+          <router-link
+            :to="fromAddress"
+            class="text-rBlue min-w-0 w-32 pt-1 font-mono"
+            >{{ shortenedAddress(action.from_account) }}</router-link
+          >
+          <click-to-copy :text="action.from_account.toString()" />
+        </div>
       </div>
     </div>
   </div>

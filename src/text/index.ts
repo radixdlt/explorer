@@ -162,7 +162,11 @@ const messages = {
       addressTooltip: 'The validator ID address used if you wish to delegate stake to this validator',
       websiteTooltip: 'An unverified URL provided by the validator node-runner intended to provide information about their node',
       feePercentTooltip: 'A percentage taken by the validator from the total XRD emissions otherwise due to the validator node’s stakers',
-      validatorWarning: 'This URL was provided by the node-runner and is unverified. Click at your own risk.'
+      validatorWarning: 'This URL was provided by the node-runner and is unverified. Click at your own risk.',
+      notPreferred: 'Not Preferred',
+      doNotStake: 'Do Not Stake',
+      betanetWarning: 'This is a betanet explorer only. Staking currently is only for test purposes and the amounts have no meaning.',
+      activeValidatorsEpoch: 'Above are the active validators as of the next epoch'
     },
     validator: {
       addressLabel: 'Address',
@@ -188,6 +192,9 @@ const messages = {
       description: 'Description',
       mutable: 'Mutable Supply',
       name: 'Name'
+    },
+    listItem: {
+      encryptedMessage: 'Encrypted Message'
     }
   }
 }
