@@ -1,6 +1,15 @@
 <template>
-  <div>
+  <div class="hidden md:block">
     <transaction-list-item
+      v-for="(txn, i) in transactions"
+      :key="i"
+      :transaction="txn"
+      :activeAddress="activeAddress"
+      :index="i"
+    />
+  </div>
+  <div class="md:hidden">
+    <mobile-transaction-list-item
       v-for="(txn, i) in transactions"
       :key="i"
       :transaction="txn"
@@ -46,11 +55,13 @@
 import { defineComponent, PropType } from 'vue'
 import { ExecutedTransaction } from '@radixdlt/application'
 import TransactionListItem from '@/components/TransactionListItem.vue'
+import MobileTransactionListItem from '@/components/MobileTransactionListItem.vue'
 import { AccountAddressT } from '@radixdlt/account'
 
 export default defineComponent({
   components: {
-    TransactionListItem
+    TransactionListItem,
+    MobileTransactionListItem
   },
   props: {
     transactions: {

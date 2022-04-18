@@ -1,5 +1,5 @@
 <template>
-  <div class="antialiased">
+  <div class="antialiased overflow-auto">
     <NavBar />
     <main>
       <router-view v-if="connected"/>

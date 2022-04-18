@@ -6,8 +6,8 @@
   <div v-else class="flex flex-col max-w-4xl mx-auto py-6 px-5">
     <div class="py-5">
       <div v-if="validator.address">
-        <h1 class="flex justify-between block w-full">
-          <div>
+        <h1 class="flex justify-between block w-full hidden md:flex">
+          <div class="truncate">
             <span class="text-rGrayDark pr-5">{{ $t('validator.validatorHeaderIDLabel') }}:</span>
             <span class="text-rGrayDarkest font-medium font-mono truncate">{{ validator.address.toString() }}</span>
           </div>
@@ -17,6 +17,19 @@
             </click-to-copy>
           </div>
         </h1>
+        <div class="grid grid-cols-2 text-rGrayDark md:hidden">
+          <div>
+            {{ $t('validator.addressLabel') }}:
+          </div>
+          <div class="ml-auto">
+            <click-to-copy :text="validator.address.toString()">
+              <span>{{ $t('wallet.copyAddress') }}</span>
+            </click-to-copy>
+          </div>
+          <div class="col-span-2 break-words text-rDarkBlue">
+            {{ validator.address.toString() }}
+          </div>
+        </div>
       </div>
       <div v-else class="text-left text-xl lg:w-1/2">
         {{ $t('validator.noNameProvided') }}
@@ -25,17 +38,17 @@
     <div class="bg-rOffwhite border border-rGray rounded-md p-0" v-if="validator">
       <dl class="divide-y divide-gray-200">
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDarker text-right">
+          <dt class="text-sm font-light text-rGrayDarker md:text-right col-span-2 md:col-span-1 ml-4">
             {{ $t('validator.validatorUrlLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center">
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-4 md:col-span-3 inline-flex items-center">
               <Tooltip
                 v-if="validator.infoURL && validatedValidatorUrl"
                 textKey="validators.validatorWarning"
                 :isWarning="true"
                 :leftmost="true"
               >
-                <a :href="validator.infoURL" target="__blank" class="text-rBlue block -my-2">
+                <a :href="validator.infoURL" target="__blank" class="text-rBlue block -my-2 ml-4">
                   {{validator.infoURL.toString()}}
                 </a>
               </Tooltip>
@@ -43,10 +56,10 @@
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDarker text-right">
+          <dt class="text-sm font-light text-rGrayDarker md:text-right col-span-2 md:col-span-1 ml-4">
             {{ $t('validator.validatorNameLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center overflow-x-auto font-mono">
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-4 ml-4 md:col-span-3 inline-flex items-center overflow-x-auto font-mono">
             <span v-if="validator.name">
               {{validator.name}}
             </span>
@@ -56,10 +69,10 @@
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDarker text-right">
+          <dt class="text-sm font-light text-rGrayDarker md:text-right col-span-2 md:col-span-1 ml-4">
             {{ $t('validator.delegatedStakeLabel') }}
           </dt>
-          <dd class="relative font-light text-sm text-rBlack mt-0 col-span-3">
+          <dd class="relative font-light text-sm text-rBlack mt-0 col-span-4 ml-4 md:col-span-3">
             <big-amount
               :amount="validator.totalDelegatedStake"
               :overrideDisplayNumber="displayAmount(validator.totalDelegatedStake)"
@@ -74,17 +87,17 @@
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDarker text-right">
+          <dt class="text-sm font-light text-rGrayDarker md:text-right col-span-2 md:col-span-1 ml-4">
             {{ $t('validator.stakePercentLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3" v-html="stakePercentageContent">
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-4 ml-4 md:col-span-3" v-html="stakePercentageContent">
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDarker text-right">
+          <dt class="text-sm font-light text-rGrayDarker md:text-right col-span-2 md:col-span-1 ml-4">
             {{ $t('validator.ownerDelegationLabel') }}
           </dt>
-          <dd class="text-sm text-rGrayDarker mt-0 col-span-3">
+          <dd class="text-sm text-rGrayDarker mt-0 col-span-4 ml-4 md:col-span-3">
             <big-amount
               :amount="validator.ownerDelegation"
               :overrideDisplayNumber="displayAmount(validator.ownerDelegation)"
@@ -99,35 +112,38 @@
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDarker text-right">
+          <dt class="text-sm font-light text-rGrayDarker md:text-right col-span-2 md:col-span-1 ml-4">
             {{ $t('validator.ownerAddressLabel') }}
           </dt>
-          <dd class="text-sm text-rGrayDarker mt-0 col-span-3 flex">
+           <click-to-copy :text="validator.ownerAddress.toString()" class="md:hidden text-rGrayDark col-span-2 justify-end ml-1"/>
+          <dd class="text-sm text-rGrayDarker mt-0 col-span-4 ml-4 md:col-span-3 flex">
+            <h1 class="md:truncate break-all pr-4">
            <router-link class="text-rBlue font-mono" :to="`/accounts/${validator.ownerAddress.toString()}`">{{ validator.ownerAddress.toString() }}</router-link>
-           <click-to-copy :text="validator.ownerAddress.toString()" class="text-rGrayDark flex-row-reverse justify-end ml-1"/>
+            </h1>
+           <click-to-copy :text="validator.ownerAddress.toString()" class="hidden md:flex text-rGrayDark flex-row-reverse justify-end ml-1"/>
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDarker text-right">
+          <dt class="text-sm font-light text-rGrayDarker md:text-right col-span-2 md:col-span-1 ml-4">
             {{ $t('validators.feePercentLabel') }}
           </dt>
-          <dd class="text-sm text-rGrayDarker mt-0 col-span-3 flex">
+          <dd class="text-sm text-rGrayDarker mt-0 col-span-4 ml-4 md:col-span-3 flex">
             {{ validator.validatorFee }}%
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDarker text-right">
+          <dt class="text-sm font-light text-rGrayDarker md:text-right col-span-2 md:col-span-1 ml-4">
             {{ $t('validators.recentUptimeLabel') }}
           </dt>
-          <dd class="text-sm text-rGrayDarker mt-0 col-span-3 flex">
+          <dd class="text-sm text-rGrayDarker mt-0 col-span-4 ml-4 md:col-span-3 flex">
              {{ uptimeContent }}
           </dd>
         </div>
         <div class="py-5 grid grid-cols-4 gap-4">
-          <dt class="text-sm font-light text-rGrayDarker text-right">
+          <dt class="text-sm font-light text-rGrayDarker md:text-right col-span-2 md:col-span-1 ml-4">
             {{ $t('validator.acceptsStakeLabel') }}
           </dt>
-          <dd class="font-light text-sm text-rBlack mt-0 col-span-3 -mt-1">
+          <dd class="font-light text-sm text-rBlack mt-0 col-span-4 ml-4 md:col-span-3 -mt-1">
             <div v-if="validator.isExternalStakeAccepted && validator.registered" class="flex items-center">
               <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 flex-grow-0  ">
                 <circle cx="7" cy="7" r="6.5" transform="rotate(90 7 7)" fill="#00C389" stroke="#00C389"/>

@@ -5,12 +5,12 @@
 
   <div v-else class="flex flex-col max-w-5xl mx-auto py-8 overflow-x-scroll">
     <div v-if="showTestnetWarning" class="text-lg font-bold bg-rBlue text-white text-center mb-12 border border-rBlue rounded-md p-2 py-4 w-full">
-       This is a betanet explorer only. Staking currently is only for test purposes and the amounts have no meaning.
+      {{ $t('validators.betanetWarning') }}
     </div>
     <div class="">
       <div class="pt-3 pb-2 align-middle inline-block px-4">
         <table class="">
-          <thead class="bg-rBlue border-l border-r border-rBlue border-solid h-16">
+          <thead class="bg-rBlue border-l border-r border-rBlue border-solid md:h-16 hidden md:table-row">
             <th class="py-1 text-xs font-medium text-center text-white">
               <Tooltip textKey="validators.validatorTooltip" :leftmost="true" class="cursor-pointer px-4">
                 {{ $t('validators.validatorLabel') }}
@@ -67,7 +67,7 @@
             font-bold text-white">
               <div class="flex flex-row items-center justify-center">
                 <IconArrow class="transform rotate-180" />
-                <span class="px-2">Not Preferred</span>
+                <span class="px-2">{{ $t('validators.notPreferred') }}</span>
                 <IconArrow class="transform rotate-180" />
               </div>
             </td>
@@ -79,7 +79,7 @@
             font-bold text-white text-center" colspan="2">
               <div class="flex flex-row items-center justify-center">
                 <IconArrow />
-                <span class="px-2">Do Not Stake</span>
+                <span class="px-2">{{ $t('validators.doNotStake') }}</span>
                 <IconArrow />
               </div>
             </td>
@@ -93,7 +93,33 @@
           />
 
           <tr v-if="threePercentStakeValidators.length > 0" class="h-16 text-center border-l
-          border-solid border-rGreenMuted">
+          border-solid md:border-rGreenMuted  md:hidden mb-4">
+          <!-- mobile variant -->
+            <span class="block bg-yellow-600 font-bold text-white text-center py-2 border-b-4 border-solid border-yellow-500">
+              <div class="flex flex-row items-center justify-center">
+                <IconArrow />
+                <span class="px-12">{{ $t('validators.notPreferred') }}</span>
+                <IconArrow />
+              </div>
+            </span>
+            <span class="block bg-rDarkBlue text-white py-4 px-10 text-sm">
+              The above validators already have a medium amount of stake.
+              <span class="font-bold">
+                It is preferred to stake to validators below this line.
+              </span> Click <a href="https://learn.radixdlt.com/article/how-should-i-choose-validators-to-stake-to" class="border-none underline"> here</a>
+               for more information on responsible staking.
+            </span>
+            <span class="block bg-rGreenMuted font-bold text-white py-2 border-t-4 border-l-0 border-solid border-rGreen">
+                <div class="flex flex-row items-center justify-center">
+                <IconArrow class="transform rotate-180" />
+                <span class="px-20">Stake</span>
+                <IconArrow class="transform rotate-180" />
+              </div>
+            </span>
+          </tr>
+          <!-- desktop variant -->
+          <tr v-if="threePercentStakeValidators.length > 0" class="h-16 text-center border-l
+          border-solid border-rGreenMuted hidden md:table-row">
             <td colspan="1" class="bg-rGreenMuted border-b-4 border-l-0 border-solid border-rGreen
             font-bold text-white">
               <div class="flex flex-row items-center justify-center">
@@ -111,7 +137,7 @@
             font-bold text-white text-center" colspan="2">
               <div class="flex flex-row items-center justify-center">
                 <IconArrow />
-                <span class="px-2">Not Preferred</span>
+                <span class="px-2">{{ $t('validators.notPreferred') }}</span>
                 <IconArrow />
               </div>
             </td>
@@ -125,7 +151,7 @@
           />
 
           <tr class="bg-rOffwhite text-rGrayDark text-center h-12 border-l border-r border-solid border-rGrayLightest">
-            <td colspan="8">Above are the active validators as of the next epoch.</td>
+            <td colspan="8">{{ $t('validators.activeValidatorsEpoch') }}.</td>
           </tr>
           <validator-list-item
             v-for="({ validator }, i) in bottomValidators"

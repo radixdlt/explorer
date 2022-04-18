@@ -12,7 +12,7 @@
       <h1 class="my-5 flex justify-between">
         <div>
           <span class="text-rGrayDark pr-2">{{ $t('wallet.headerAddresLabel') }}:</span>
-          <span class="text-rGrayDarkest font-medium truncate font-mono">{{ address.toString() }}</span>
+          <span class="text-rGrayDarkest font-medium truncate font-mono hidden md:inline">{{ address.toString() }}</span>
         </div>
         <div class="flex text-rGrayDark text-xs items-center">
           <click-to-copy :text="address.toString()">
@@ -20,25 +20,59 @@
           </click-to-copy>
         </div>
       </h1>
-      <div class="border border-rGray rounded-md flex flex-row mb-7 overflow-x-auto">
-        <img src="@/assets/token.svg" alt="token symbol" class="p-3 border-r border-rGray" />
-        <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
-          <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.totalTokens') }}</span>
-          <div class="flex flex-row items-end">
-            <big-amount :amount="availablePlusStakedAndUnstakedXRD" class="text-4xl font-thin mr-4 text-rGreen" />
-            <token-symbol
-              v-if="nativeToken"
-              :hasGreyBackground="true"
-              :symbol="nativeToken.symbol"
-              :rri="nativeToken.rri.toString()"
-            >
-            </token-symbol>
+      <div class="text-rGrayDarkest font-medium truncate font-mono md:hidden overflow-hidden truncate pb-10 -mt-4">{{ address.toString() }}</div>
+      <!-- desktop component -->
+      <div class="hidden md:flex">
+        <div class="border border-rGray rounded-md flex flex-row mb-7 overflow-x-auto">
+          <img src="@/assets/token.svg" alt="token symbol" class="p-3 border-r border-rGray" />
+          <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
+            <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.totalTokens') }}</span>
+            <div class="flex flex-row items-end">
+              <big-amount :amount="availablePlusStakedAndUnstakedXRD" class="text-4xl font-thin mr-4 text-rGreen" />
+              <token-symbol
+                v-if="nativeToken"
+                :hasGreyBackground="true"
+                :symbol="nativeToken.symbol"
+                :rri="nativeToken.rri.toString()"
+              >
+              </token-symbol>
+            </div>
+          </div>
+          <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
+            <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.availableTokens') }}</span>
+            <div class="flex flex-row items-end">
+              <big-amount :amount="totalXRD" class="text-4xl font-thin mr-4 text-rBlack" />
+              <token-symbol
+                v-if="nativeToken"
+                :hasGreyBackground="true"
+                :symbol="nativeToken.symbol"
+                :rri="nativeToken.rri.toString()"
+              >
+              </token-symbol>
+            </div>
+          </div>
+          <div class="flex flex-col my-3 px-5 flex-1">
+            <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.stakedTokens') }}</span>
+            <div class="flex flex-row items-end">
+              <big-amount :amount="totalStakedAndUnstaked" class="text-4xl font-thin mr-4 text-rBlack" />
+              <token-symbol
+                v-if="nativeToken"
+                :hasGreyBackground="true"
+                :symbol="nativeToken.symbol"
+                :rri="nativeToken.rri.toString()"
+              >
+              </token-symbol>
+            </div>
           </div>
         </div>
-        <div class="flex flex-col my-3 px-5 border-r border-rGray flex-1">
-          <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.availableTokens') }}</span>
-          <div class="flex flex-row items-end">
-            <big-amount :amount="totalXRD" class="text-4xl font-thin mr-4 text-rBlack" />
+      </div>
+      <!-- mobile variant -->
+      <div class="md:hidden">
+        <div class="rounded-md border grid grid-cols-4 gap-4">
+          <img src="@/assets/token.svg" alt="token symbol" class="p-3" />
+          <div class="col-span-3">
+            <div class="text-lg b-4 text-rGrayDark font-light pt-3">{{ $t('wallet.totalTokens') }}</div>
+            <big-amount :amount="availablePlusStakedAndUnstakedXRD" class="text-lg font-thin mr-2 text-rGreen" />
             <token-symbol
               v-if="nativeToken"
               :hasGreyBackground="true"
@@ -46,12 +80,9 @@
               :rri="nativeToken.rri.toString()"
             >
             </token-symbol>
-          </div>
-        </div>
-        <div class="flex flex-col my-3 px-5 flex-1">
-          <span class="text-sm text-rGrayDark font-light">{{ $t('wallet.stakedTokens') }}</span>
-          <div class="flex flex-row items-end">
-            <big-amount :amount="totalStakedAndUnstaked" class="text-4xl font-thin mr-4 text-rBlack" />
+            <div class="border-b pt-4 mr-4"></div>
+            <div class="text-lg b-4 text-rGrayDark font-light pt-6">{{ $t('wallet.availableTokens') }}</div>
+            <big-amount :amount="totalXRD" class="text-lg font-thin mr-2 text-rBlack" />
             <token-symbol
               v-if="nativeToken"
               :hasGreyBackground="true"
@@ -59,11 +90,21 @@
               :rri="nativeToken.rri.toString()"
             >
             </token-symbol>
+            <div class="border-b pt-4 mr-4"></div>
+            <div class="text-lg b-4 text-rGrayDark font-light pt-6">{{ $t('wallet.stakedTokens') }}</div>
+            <big-amount :amount="totalStakedAndUnstaked" class="text-lg font-thin mr-2  text-rBlack" />
+            <token-symbol
+              v-if="nativeToken"
+              :hasGreyBackground="true"
+              :symbol="nativeToken.symbol"
+              :rri="nativeToken.rri.toString()"
+            >
+            </token-symbol>
+            <div class="pb-4"></div>
           </div>
         </div>
       </div>
     </div>
-
     <div class="max-w-4xl mx-auto mb-9 px-5">
       <div class="flex flex-row -mx-5">
         <div class="border border-rGray rounded-md p-5 mx-5 flex-1 overflow-x-auto" v-if="tokenBalanceIsValid">
@@ -83,7 +124,7 @@
       </div>
     </div>
     <template v-if="transactionHistoryIsValid && !transactionError">
-      <div class="max-w-4xl mx-auto px-5 mb-10">
+      <div class="max-w-4xl mx-auto px-5 mb-10 ">
         <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
         <paginated-transactions
           :transactions="transactionHistory.transactions"
