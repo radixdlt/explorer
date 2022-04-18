@@ -1,7 +1,8 @@
-FROM node:15.7.0 AS build-stage
+FROM node:16.13.1 AS build-stage
 WORKDIR /usr/src/app
-COPY package*.json ./
-RUN yarn install
+COPY package.json ./
+COPY yarn.lock ./
+RUN yarn --ignore-engines
 COPY . .
 RUN yarn build
 
