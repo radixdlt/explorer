@@ -9,15 +9,15 @@
   </template>
   <template v-else>
     <div class="max-w-4xl mx-auto px-5 py-6">
-      <h1 class="my-5 flex justify-between">
-        <div>
+      <h1 class="my-5 flex flex-col gap-2">
+        <div class="flex justify-between">
           <span class="text-rGrayDark pr-5">{{ $t('transaction.transactionIdLabel') }}</span>
-          <span class="text-rGrayDarkest font-medium truncate font-mono">{{transaction.txID.toString()}}</span>
-        </div>
-        <div class="flex text-rGrayDark text-xs items-center">
           <click-to-copy :text="transaction.txID.toString()">
             <span>{{ $t('wallet.copyAddress') }}</span>
           </click-to-copy>
+        </div>
+        <div class="flex text-rGrayDark text-xs items-center">
+          <span class="text-rGrayDarkest font-medium truncate ... font-mono">{{transaction.txID.toString()}}</span>
         </div>
       </h1>
       <div class="bg-rOffwhite border border-rGray rounded-md mb-5">
