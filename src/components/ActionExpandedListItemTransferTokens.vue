@@ -12,7 +12,7 @@
       <dt class=" flex justify-between text-sm font-light text-rGrayDark text-left">
         {{ $t('transaction.toLabel') }} <span><click-to-copy :text="action.to_account.toString()" /></span>
       </dt>
-      <dd class="font-light text-sm text-rBlack mt-0 col-span-3 break-words">
+      <dd class="font-light text-sm text-rBlack mt-0 col-span-3 break-words font-mono">
         <router-link class="text-rBlue font-mono" :to="`/accounts/${action.to_account.toString()}`">{{ action.to_account.toString() }}</router-link>
       </dd>
     </div>
@@ -20,7 +20,7 @@
       <dt class="text-sm font-light text-rGrayDark text-left flex justify-between">
         {{ $t('transaction.fromLabel') }} <span><click-to-copy :text="action.from_account.toString()" /></span>
       </dt>
-      <dd class="font-lighttext-sm text-rBlack mt-0 col-span-3 break-words">
+      <dd class="font-lighttext-sm text-rBlack mt-0 col-span-3 break-words font-mono">
         <router-link class="text-rBlue font-mono" :to="`/accounts/${action.from_account.toString()}`">{{ action.from_account.toString() }}</router-link>
       </dd>
     </div>
