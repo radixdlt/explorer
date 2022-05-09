@@ -1,37 +1,35 @@
 <template>
-  <dl class="border border-rGray rounded-md bg-white mb-5">
-    <div class="grid grid-cols-4 gap-4">
-      <dt class="py-4 py-5 text-sm font-light text-rGrayDark text-right">
+  <dl class="border border-rGray rounded-md bg-white mb-5 divide-y divide-gray-200">
+    <div class="p-5 flex flex-col gap-2">
+      <dt class="text-sm font-light text-rGrayDark text-left">
         {{ $t('transaction.typeLabel') }}
       </dt>
-      <dd class="py-4 py-5 font-light mt-1 border-b border-rGray text-sm text-rBlack mt-0 col-span-3 inline-flex items-center">
+      <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center">
         {{ action.type  }}
       </dd>
     </div>
-    <div class="grid grid-cols-4 gap-4">
-      <dt class="py-4 py-5  text-sm font-light text-rGrayDark text-right">
-        {{ $t('transaction.fromLabel') }}
+    <div class="p-5 flex flex-col gap-2">
+      <dt class="text-sm font-light text-rGrayDark text-left flex justify-between">
+        {{ $t('transaction.fromLabel') }} <span><click-to-copy :text="action.to_account.toString()" /></span>
       </dt>
-      <dd class="py-4 py-5 font-light mt-1 border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto">
+      <dd class="font-light text-sm text-rBlack mt-0 col-span-3 break-words font-mono">
         <router-link class="text-rBlue font-mono" :to="`/accounts/${action.to_account.toString()}`">{{ action.to_account.toString() }}</router-link>
-        <click-to-copy :text="action.to_account.toString()" />
       </dd>
     </div>
-    <div class="grid grid-cols-4 gap-4">
-      <dt class="py-4 py-5  text-sm font-light text-rGrayDark text-right">
-        {{ $t('transaction.validatorLabel') }}
+    <div class="p-5 flex flex-col gap-2">
+      <dt class="text-sm font-light text-rGrayDark text-left flex justify-between">
+        {{ $t('transaction.validatorLabel') }} <span><click-to-copy :text="action.from_validator.toString()" /></span>
       </dt>
-      <dd class="py-4 py-5 font-light mt-1 border-b border-rGray text-sm text-rBlack mt-0 col-span-3 flex flex-row overflow-x-auto font-mono">
+      <dd class="font-light text-sm text-rBlack mt-0 col-span-3 break-words font-mono">
         <router-link class="text-rBlue font-mono" :to="`/validators/${action.from_validator.toString()}`">{{ action.from_validator.toString() }}</router-link>
-        <click-to-copy :text="action.from_validator.toString()" />
       </dd>
     </div>
-    <div class="grid grid-cols-4 gap-4">
-      <dt class="py-4 py-5 text-sm font-light text-rGrayDark flex flex-row items-center justify-end">
+    <div class="p-5 flex flex-col gap-2">
+      <dt class="text-sm font-light text-rGrayDark flex flex-row items-center">
         {{ $t('transaction.amountLabel') }}
       </dt>
-      <dd class="py-4 py-5  font-light mt-1 text-sm text-rBlack mt-0 col-span-3 flex flex-row items-center overflow-x-auto">
-        <big-amount :amount="action.amount" :format="false" class="text-2xl mr-4 font-thin" />
+      <dd class="font-light text-sm text-rBlack mt-0 col-span-3 flex flex-row items-center">
+        <big-amount :amount="action.amount" :format="false" class="text-lg mr-4 font-thin" />
         <token-symbol
           :hasGreyBackground="true"
           :symbol="action.rri.name.toUpperCase()"
