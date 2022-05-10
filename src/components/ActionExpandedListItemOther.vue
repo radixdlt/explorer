@@ -1,10 +1,10 @@
 <template>
-  <dl class="border border-rGray rounded-md bg-white mb-5">
-    <div class="grid grid-cols-4 gap-4">
-      <dt class="py-5 text-sm font-light text-rGrayDarkerer text-right">
+  <dl class="border border-rGray rounded-md bg-white mb-5 divide-y divide-gray-200">
+    <div class="p-5 flex flex-col gap-2">
+      <dt class="text-sm font-light text-rGrayDarkerer text-left">
         {{ $t('transaction.typeLabel') }}
       </dt>
-      <dd class="py-5 font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center">
+      <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center">
         {{ action.type  }}
       </dd>
     </div>
