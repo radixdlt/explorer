@@ -35,9 +35,9 @@
           />
         </div>
       </div>
-      <div v-if="messageState" class="text-sm px-3 py-2 bg-rGrayLightest bg-opacity-60 flex items-center">
+      <div v-if="decodedMessage" class="text-sm px-3 py-2 bg-rGrayLightest bg-opacity-60 flex items-center">
         <div class="h-5 w-6 flex items-center justify-center -ml-1 mr-1">
-          <svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5" v-if="showMessageLock">
+          <svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5" v-if="isEncrypted">
             <path d="M2.04883 4.93512V3.79987C2.04883 2.25355 3.30238 1 4.8487 1C6.39502 1 7.64857 2.25355 7.64857 3.79987V4.93512" stroke="#7A99AC" stroke-width="1.5" stroke-miterlimit="10"/>
             <path d="M1 11.4001V4.84473H2.13447H7.58739H8.72185V11.0556H2.60558" stroke="#7A99AC" stroke-width="1.5" stroke-miterlimit="10"/>
           </svg>
@@ -49,8 +49,7 @@
           </svg>
         </div>
 
-        <span v-if="messageState == 'plaintext'">{{ transaction.message }}</span>
-        <span v-if="messageState == 'encrypted'" class="text-rGrayDark italic">Encrypted message</span>
+        <transaction-message v-if="transaction.message" :message="transaction.message" />
       </div>
     </div>
   </div>
@@ -58,15 +57,17 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from 'vue'
-import { ExecutedTransaction, ExecutedAction, ActionType, Message } from '@radixdlt/application'
+import { ExecutedTransaction, ExecutedAction, ActionType } from '@radixdlt/application'
 import { DateTime } from 'luxon'
 import ActionListItemStakeTokens from '@/components/ActionListItemStakeTokens.vue'
 import ActionListItemUnstakeTokens from '@/components/ActionListItemUnstakeTokens.vue'
 import ActionListItemTransferTokens from '@/components/ActionListItemTransferTokens.vue'
 import ActionListItemOther from '@/components/ActionListItemOther.vue'
+import TransactionMessage from './TransactionMessage.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import { AccountAddressT } from '@radixdlt/account'
 import { formatTransactionAddressForDisplay } from '@/helpers/formatter'
+import { decodeMessage, isEncrypted } from '@/helpers/message'
 
 export default defineComponent({
   components: {
@@ -74,7 +75,8 @@ export default defineComponent({
     ActionListItemTransferTokens,
     ActionListItemUnstakeTokens,
     ActionListItemOther,
-    ClickToCopy
+    ClickToCopy,
+    TransactionMessage
   },
 
   props: {
@@ -132,14 +134,14 @@ export default defineComponent({
       })
     },
 
-    messageState (): string | null {
-      if (!this.transaction.message) { return null }
-      if (Message.isEncrypted(this.transaction.message)) { return 'encrypted' }
-      return 'plaintext'
+    decodedMessage (): string | false | null {
+      if (!this.transaction.message) return null
+      return decodeMessage(this.transaction.message)
     },
 
-    showMessageLock (): boolean {
-      return this.messageState === 'encrypted'
+    isEncrypted (): boolean {
+      if (!this.transaction.message) return false
+      return isEncrypted(this.transaction.message)
     }
   }
 })

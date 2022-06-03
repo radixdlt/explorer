@@ -34,8 +34,7 @@
               {{ $t('transaction.messageLabel') }}
             </dt>
             <dd class="font-light text-sm text-rBlack mt-0 col-span-3">
-              <span v-if="messageState == 'plaintext'">{{ transaction.message }}</span>
-              <span v-if="messageState == 'encrypted'" class="text-rGrayDarker italic">Encrypted message</span>
+              <transaction-message v-if="transaction && transaction.message" :message="transaction.message" />
             </dd>
           </div>
 
@@ -79,7 +78,7 @@
 
 <script lang="ts">
 import { defineComponent, Ref, watch, ref, computed } from 'vue'
-import { TransactionIdentifier, Message } from '@radixdlt/application'
+import { TransactionIdentifier, Message, ExecutedTransaction } from '@radixdlt/application'
 import { firstValueFrom } from 'rxjs'
 import { useRouter } from 'vue-router'
 import { DateTime } from 'luxon'
@@ -89,9 +88,9 @@ import ActionExpandedListItemStakeTokens from '@/components/ActionExpandedListIt
 import ActionExpandedListItemUnstakeTokens from '@/components/ActionExpandedListItemUnstakeTokens.vue'
 import ActionExpandedListItemTransferTokens from '@/components/ActionExpandedListItemTransferTokens.vue'
 import ActionExpandedListItemOther from '@/components/ActionExpandedListItemOther.vue'
+import TransactionMessage from '@/components/TransactionMessage.vue'
 import LoadingIcon from '@/components/LoadingIcon.vue'
 import useRadix from '@/composables/useRadix'
-import Observed from '@/helpers/observed'
 import TokenSymbol from '@/components/TokenSymbol.vue'
 
 export default defineComponent({
@@ -103,6 +102,7 @@ export default defineComponent({
     BigAmount,
     ClickToCopy,
     LoadingIcon,
+    TransactionMessage,
     TokenSymbol
   },
 
@@ -115,7 +115,7 @@ export default defineComponent({
 
   setup (props) {
     const { radix, network, nativeToken } = useRadix()
-    const transaction: Ref<Observed<ReturnType<typeof radix.ledger.getTransaction>> | null> = ref(null)
+    const transaction: Ref<ExecutedTransaction | null> = ref(null)
     const error: Ref<Error | null> = ref(null)
     const loading: Ref<boolean> = ref(true)
     const router = useRouter()
@@ -127,10 +127,10 @@ export default defineComponent({
         if (initialIdentifier.isErr()) {
           throw Error('Invalid Address')
         }
-        transaction.value = await firstValueFrom(radix.ledger.getTransaction(initialIdentifier.value, network.value))
+        transaction.value = await firstValueFrom(radix.ledger.getTransaction(initialIdentifier.value, network.value)) as ExecutedTransaction
         loading.value = false
       } catch (e) {
-        error.value = e
+        error.value = e as Error
       }
     }
 
