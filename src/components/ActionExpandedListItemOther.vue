@@ -12,9 +12,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType, watch } from 'vue'
+import { defineComponent, PropType } from 'vue'
 import { ExecutedOtherAction } from '@radixdlt/application'
-import { useRouter } from 'vue-router'
 
 const ActionExpandedListItemOther = defineComponent({
   props: {

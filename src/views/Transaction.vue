@@ -130,9 +130,6 @@ export default defineComponent({
         }
         transaction.value = await firstValueFrom(radix.ledger.getTransaction(initialIdentifier.value, network.value)) as ExecutedTransaction
         loading.value = false
-        // FAILED transaction
-        console.log(transaction.value)
-        console.log(transaction.value.status)
       } catch (e) {
         error.value = e as Error
       }
@@ -166,10 +163,8 @@ export default defineComponent({
       return Message.isEncrypted(transaction.value.message) ? 'encrypted' : 'plaintext'
     })
 
-    // computed property to get transaction status?
     const transactionStatus = computed(() => {
       if (!transaction.value) { return null }
-      // console.log(transaction.value.status)
       return transaction.value.status
     })
 
