@@ -148,7 +148,7 @@ export default defineComponent({
 
     watch(() => transaction.value, () => {
       if (!transaction.value) { return null }
-      if (transaction.value.status === 'FAILED') {
+      if (transaction.value.status === 'PENDING') {
         router.push({ path: '404', query: { term: props.transactionId } })
       }
     })
