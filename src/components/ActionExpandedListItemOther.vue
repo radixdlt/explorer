@@ -5,7 +5,7 @@
         {{ $t('transaction.typeLabel') }}
       </dt>
       <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center">
-        {{ action.type  }} - <span class="text-red-600 font-bold">Transaction Status: {{ transactionStatus }}</span>
+        {{ action.type  }}
       </dd>
     </div>
   </dl>
@@ -20,10 +20,6 @@ const ActionExpandedListItemOther = defineComponent({
     action: {
       type: Object as PropType<ExecutedOtherAction>,
       required: true
-    },
-    transactionStatus: {
-      type: String,
-      required: false
     }
   }
 })
