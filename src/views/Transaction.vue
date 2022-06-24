@@ -149,6 +149,13 @@ export default defineComponent({
       router.push({ path: '/404', query: { term: props.transactionId } })
     })
 
+    watch(() => transaction.value, () => {
+      if (!transaction.value) { return null }
+      if (transaction.value.status === 'FAILED') {
+        router.push({ path: '404', query: { term: props.transactionId } })
+      }
+    })
+
     const sentAt = computed(() => {
       if (!transaction.value) return ''
       return DateTime.fromJSDate(transaction.value.sentAt).toLocaleString(DateTime.DATETIME_SHORT)
@@ -162,7 +169,7 @@ export default defineComponent({
     // computed property to get transaction status?
     const transactionStatus = computed(() => {
       if (!transaction.value) { return null }
-      console.log(transaction.value.status)
+      // console.log(transaction.value.status)
       return transaction.value.status
     })
 

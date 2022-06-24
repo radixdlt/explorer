@@ -12,8 +12,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType } from 'vue'
+import { defineComponent, PropType, watch } from 'vue'
 import { ExecutedOtherAction } from '@radixdlt/application'
+import { useRouter } from 'vue-router'
 
 const ActionExpandedListItemOther = defineComponent({
   props: {
@@ -23,7 +24,7 @@ const ActionExpandedListItemOther = defineComponent({
     },
     transactionStatus: {
       type: String,
-      required: true
+      required: false
     }
   }
 })
