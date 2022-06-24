@@ -212,7 +212,6 @@ export default defineComponent({
       const params = { size: PAGE_SIZE, address: address.value, cursor }
       const data = await firstValueFrom(radix.ledger.transactionHistory(params))
       transactionHistory.value = data
-
       transactionHistoryIsValid.value = true
       if (data.cursor && data.transactions.length === PAGE_SIZE) {
         canGoNext.value = true
