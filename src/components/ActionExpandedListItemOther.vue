@@ -5,7 +5,7 @@
         {{ $t('transaction.typeLabel') }}
       </dt>
       <dd class="font-light text-sm text-rBlack mt-0 col-span-3 inline-flex items-center">
-        {{ action.type  }}
+        {{ action.type  }} - <span class="text-red-600 font-bold">Transaction Status: {{ transactionStatus }}</span>
       </dd>
     </div>
   </dl>
@@ -15,14 +15,18 @@
 import { defineComponent, PropType } from 'vue'
 import { ExecutedOtherAction } from '@radixdlt/application'
 
-const ActionExpandedListItemUnstakeTokens = defineComponent({
+const ActionExpandedListItemOther = defineComponent({
   props: {
     action: {
       type: Object as PropType<ExecutedOtherAction>,
+      required: true
+    },
+    transactionStatus: {
+      type: String,
       required: true
     }
   }
 })
 
-export default ActionExpandedListItemUnstakeTokens
+export default ActionExpandedListItemOther
 </script>

@@ -32,6 +32,7 @@
             v-else
             :action="action"
             :index="i"
+            :transactionStatus="transactionStatus"
           />
         </div>
       </div>
@@ -142,6 +143,11 @@ export default defineComponent({
     isEncrypted (): boolean {
       if (!this.transaction.message) return false
       return isEncrypted(this.transaction.message)
+    },
+
+    transactionStatus (): string {
+      if (!this.transaction.status) { return '' }
+      return this.transaction.status
     }
   }
 })
