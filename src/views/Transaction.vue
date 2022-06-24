@@ -19,7 +19,7 @@
           <span class="text-rGrayDarkest font-medium truncate ... font-mono">{{transaction.txID.toString()}}</span>
         </div>
       </h1>
-      <div class="bg-rOffwhite border border-rGray rounded-md mb-5">
+      <div :class="{'border-red-500 border rounded-md mb-5': transactionStatus === 'FAILED', 'bg-rOffwhite border border-rGray rounded-md mb-5': transactionStatus !== 'FAILED'}">
         <dl class="divide-y divide-gray-200">
           <div v-if="transactionStatus === 'FAILED'" class="p-5 flex flex-col gap-2">
             <dt class="text-sm font-light text-red-500 text-left">
