@@ -212,6 +212,27 @@ export default defineComponent({
       const params = { size: PAGE_SIZE, address: address.value, cursor }
       const data = await firstValueFrom(radix.ledger.transactionHistory(params))
       transactionHistory.value = data
+
+      // console.log(data.transactions)
+
+      // iterate over transaction history, then iterate again over each transactions properties
+      let csvContent = 'data.transactions:text/csv;charset=utf-8,'
+      data.transactions.forEach(el => {
+        const { fee, message, sentAt, status, txID } = el
+        console.log('transactions array -> ', el)
+        console.log('fee: ', fee)
+        console.log('message: ', message)
+        console.log('sentAt: ', sentAt)
+        console.log('status: ', status)
+        console.log('txID: ', txID.__hex)
+        Object.entries(el).forEach(obj => {
+          const row = obj.join(',')
+          csvContent += row + '\r\n'
+        })
+      })
+
+      console.log(csvContent)
+
       transactionHistoryIsValid.value = true
       if (data.cursor && data.transactions.length === PAGE_SIZE) {
         canGoNext.value = true
