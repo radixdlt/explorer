@@ -211,6 +211,7 @@ export default defineComponent({
       if (!address.value) return
       const params = { size: PAGE_SIZE, address: address.value, cursor }
       const data = await firstValueFrom(radix.ledger.transactionHistory(params))
+      // try a while to continue getting 30 transactions until you get them all ??
       transactionHistory.value = data
 
       // console.log(data.transactions)
@@ -226,6 +227,7 @@ export default defineComponent({
         console.log('status: ', status)
         console.log('txID: ', txID.__hex)
         Object.entries(el).forEach(obj => {
+          // if a key is equal to amount, try flat map
           const row = obj.join(',')
           csvContent += row + '\r\n'
         })
