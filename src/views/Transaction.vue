@@ -19,8 +19,16 @@
           <span class="text-rGrayDarkest font-medium truncate ... font-mono">{{transaction.txID.toString()}}</span>
         </div>
       </h1>
-      <div class="bg-rOffwhite border border-rGray rounded-md mb-5">
+      <div :class="{'border-red-500 border rounded-md mb-5': transactionStatus === 'FAILED', 'bg-rOffwhite border border-rGray rounded-md mb-5': transactionStatus !== 'FAILED'}">
         <dl class="divide-y divide-gray-200">
+          <div v-if="transactionStatus === 'FAILED'" class="p-5 flex flex-col gap-2">
+            <dt class="text-sm font-light text-red-500 text-left">
+              Status:
+            </dt>
+            <dd class="font-light text-sm text-red-500 font-bold mt-0 col-span-3">
+              {{ transactionStatus }}
+            </dd>
+          </div>
           <div class="p-5 flex flex-col gap-2">
             <dt class="text-sm font-light text-rGrayDarker text-left">
               {{ $t('transaction.dateLabel') }}
@@ -68,8 +76,9 @@
           :action="action"
         />
         <action-expanded-list-item-other
-          v-else-if="action.type === 'Other'"
+          v-else-if="action.type === 'Other' && transactionStatus === 'CONFIRMED'"
           :action="action"
+          :transactionStatus="transactionStatus"
         />
       </div>
     </div>
@@ -145,6 +154,13 @@ export default defineComponent({
       router.push({ path: '/404', query: { term: props.transactionId } })
     })
 
+    watch(() => transaction.value, () => {
+      if (!transaction.value) { return null }
+      if (transaction.value.status === 'PENDING') {
+        router.push({ path: '404', query: { term: props.transactionId } })
+      }
+    })
+
     const sentAt = computed(() => {
       if (!transaction.value) return ''
       return DateTime.fromJSDate(transaction.value.sentAt).toLocaleString(DateTime.DATETIME_SHORT)
@@ -155,9 +171,14 @@ export default defineComponent({
       return Message.isEncrypted(transaction.value.message) ? 'encrypted' : 'plaintext'
     })
 
+    const transactionStatus = computed(() => {
+      if (!transaction.value) { return null }
+      return transaction.value.status
+    })
+
     const showMessageLock = computed(() => messageState.value === 'encrypted')
 
-    return { transaction, error, loading, sentAt, messageState, showMessageLock, nativeToken }
+    return { transaction, error, loading, sentAt, messageState, showMessageLock, nativeToken, transactionStatus }
   }
 })
 </script>

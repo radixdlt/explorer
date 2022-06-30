@@ -15,7 +15,7 @@
 import { defineComponent, PropType } from 'vue'
 import { ExecutedOtherAction } from '@radixdlt/application'
 
-const ActionExpandedListItemUnstakeTokens = defineComponent({
+const ActionExpandedListItemOther = defineComponent({
   props: {
     action: {
       type: Object as PropType<ExecutedOtherAction>,
@@ -24,5 +24,5 @@ const ActionExpandedListItemUnstakeTokens = defineComponent({
   }
 })
 
-export default ActionExpandedListItemUnstakeTokens
+export default ActionExpandedListItemOther
 </script>
