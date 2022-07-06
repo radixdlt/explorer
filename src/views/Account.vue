@@ -147,7 +147,7 @@
 
 <script lang="ts">
 import { ComputedRef, defineComponent, Ref, watch, ref, computed } from 'vue'
-import { Token, Amount, AmountT, AccountAddress, AccountAddressT } from '@radixdlt/application'
+import { Token, Amount, AmountT, AccountAddress, AccountAddressT, SimpleExecutedTransaction, TransactionHistoryRequestInput } from '@radixdlt/application'
 import { firstValueFrom } from 'rxjs'
 import { useRouter } from 'vue-router'
 import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
@@ -186,7 +186,7 @@ export default defineComponent({
     const activeStakes: Ref<Observed<ReturnType<typeof radix.ledger.stakesForAddress>> | null> = ref(null)
     const activeUnstakes: Ref<Observed<ReturnType<typeof radix.ledger.unstakesForAddress>> | null> = ref(null)
     const transactionHistory: Ref<Observed<ReturnType<typeof radix.ledger.transactionHistory>>> = ref({ cursor: '', transactions: [] })
-    const allTransactionHistory: Ref<Observed<ReturnType<typeof radix.ledger.transactionHistory>>> = ref({ cursor: '', transactions: [] })
+    const allTransactionHistory: Ref<SimpleExecutedTransaction[]> = ref([])
 
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
@@ -227,11 +227,10 @@ export default defineComponent({
       }
     }
 
-    const handleExportTransactions = () => {
+    const handleExportTransactions = async () => {
       console.log('connected')
-      fetchDataByAccount(props.accountId).then(() => {
-        fetchAllTransactions()
-      })
+      const allTransactions = await fetchAllTransactions()
+      console.log(allTransactions, 'from export')
     }
 
     const fetchDataByAccount = async (accountId: string) => {
@@ -242,43 +241,52 @@ export default defineComponent({
       copyOfAddress.value = initialAddress.value
     }
 
-    let count = 0
-
     // get all user transactions
-    const fetchAllTransactions = async (cursor?: string) => {
+    const fetchAllTransactions = async () => {
+      const allCursorStack: string[] = []
+      const allFetchedTransactions = []
+      let latestPage = []
       // get all transactions correspoinding to account Id
       // iterate over data returned from fetch transactions
       console.log('inside fetch all transactions')
       if (!address.value) return
-      const params = { size: PAGE_SIZE, address: address.value, cursor }
+      const params = { size: PAGE_SIZE, address: address.value }
       const data = await firstValueFrom(radix.ledger.transactionHistory(params))
-      allTransactionHistory.value = data
+      latestPage = data.transactions
+      allFetchedTransactions.push(data.transactions)
+      allCursorStack.push(data.cursor)
+
+      // allTransactionHistory.value =
       // allTransactions.value = data
 
-      transactionHistoryIsValid.value = true
-      if (data.cursor && data.transactions.length === PAGE_SIZE) {
-        canGoNext.value = true
-      } else {
-        canGoNext.value = false
-      }
+      // transactionHistoryIsValid.value = true
+      // if (data.cursor && data.transactions.length === PAGE_SIZE) {
+      //   canGoNext.value = true
+      // } else {
+      //   canGoNext.value = false
+      // }
 
       // iterate over batches of 30 transactions
       // causes infitite loop, what is the condition for the while loop?
-      while (data.cursor && data.transactions.length === PAGE_SIZE) {
+      let nextData
+      while (latestPage.length === PAGE_SIZE) {
+        const nextParams: TransactionHistoryRequestInput = { size: PAGE_SIZE, address: address.value, cursor: allCursorStack[allCursorStack.length - 1] }
+        const nextData = await firstValueFrom(radix.ledger.transactionHistory(nextParams))
+        latestPage = nextData.transactions
+        // allFetchedTransactions = [...allFetchedTransactions, ...nextData.transactions]
+        allFetchedTransactions.push(...nextData.transactions)
+        allCursorStack.push(nextData.cursor)
         console.log('inside while loop')
-        count++
-        cursorStack.value.push(transactionHistory.value.cursor)
         // fetchAllTransactions(cursorStack.value[cursorStack.value.length - 1])
       }
-    }
 
-    console.log(count)
+      console.log('got all the data', allFetchedTransactions.length)
+      return allFetchedTransactions
+    }
 
     try {
       fetchDataForAccount(props.accountId).then(() => {
         fetchTransactions()
-        // get all transactions
-        // fetchAllTransactions()
       })
     } catch (e) {
       router.push({ path: '/404', query: { term: props.accountId } })
