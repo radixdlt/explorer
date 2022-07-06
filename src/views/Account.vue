@@ -126,6 +126,7 @@
     <template v-if="transactionHistoryIsValid && !transactionError">
       <div class="max-w-4xl mx-auto px-5 mb-10 ">
         <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
+        <button class="bg-blue-700 text-white cursor-pointer" @click="handleExportTransactions">Download Transactions</button>
         <paginated-transactions
           :transactions="transactionHistory.transactions"
           :activeAddress="address"
@@ -185,6 +186,7 @@ export default defineComponent({
     const activeStakes: Ref<Observed<ReturnType<typeof radix.ledger.stakesForAddress>> | null> = ref(null)
     const activeUnstakes: Ref<Observed<ReturnType<typeof radix.ledger.unstakesForAddress>> | null> = ref(null)
     const transactionHistory: Ref<Observed<ReturnType<typeof radix.ledger.transactionHistory>>> = ref({ cursor: '', transactions: [] })
+    const allTransactionHistory: Ref<Observed<ReturnType<typeof radix.ledger.transactionHistory>>> = ref({ cursor: '', transactions: [] })
 
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
@@ -194,6 +196,9 @@ export default defineComponent({
     const transactionError: Ref<Error | null> = ref(null)
     const canGoNext: Ref<boolean> = ref(false)
     const cursorStack: Ref<string[]> = ref([])
+
+    // copy of refs
+    const copyOfAddress: Ref<AccountAddressT | null> = ref(null)
 
     const fetchDataForAccount = async (accountId: string) => {
       const initialAddress = AccountAddress.fromUnsafe(accountId)
@@ -214,27 +219,6 @@ export default defineComponent({
       // try a while to continue getting 30 transactions until you get them all ??
       transactionHistory.value = data
 
-      // console.log(data.transactions)
-
-      // iterate over transaction history, then iterate again over each transactions properties
-      let csvContent = 'data.transactions:text/csv;charset=utf-8,'
-      data.transactions.forEach(el => {
-        const { fee, message, sentAt, status, txID } = el
-        console.log('transactions array -> ', el)
-        console.log('fee: ', fee)
-        console.log('message: ', message)
-        console.log('sentAt: ', sentAt)
-        console.log('status: ', status)
-        console.log('txID: ', txID.__hex)
-        Object.entries(el).forEach(obj => {
-          // if a key is equal to amount, try flat map
-          const row = obj.join(',')
-          csvContent += row + '\r\n'
-        })
-      })
-
-      console.log(csvContent)
-
       transactionHistoryIsValid.value = true
       if (data.cursor && data.transactions.length === PAGE_SIZE) {
         canGoNext.value = true
@@ -243,9 +227,58 @@ export default defineComponent({
       }
     }
 
+    const handleExportTransactions = () => {
+      console.log('connected')
+      fetchDataByAccount(props.accountId).then(() => {
+        fetchAllTransactions()
+      })
+    }
+
+    const fetchDataByAccount = async (accountId: string) => {
+      const initialAddress = AccountAddress.fromUnsafe(accountId)
+      if (initialAddress.isErr()) {
+        throw Error('Invalid Address')
+      }
+      copyOfAddress.value = initialAddress.value
+    }
+
+    let count = 0
+
+    // get all user transactions
+    const fetchAllTransactions = async (cursor?: string) => {
+      // get all transactions correspoinding to account Id
+      // iterate over data returned from fetch transactions
+      console.log('inside fetch all transactions')
+      if (!address.value) return
+      const params = { size: PAGE_SIZE, address: address.value, cursor }
+      const data = await firstValueFrom(radix.ledger.transactionHistory(params))
+      allTransactionHistory.value = data
+      // allTransactions.value = data
+
+      transactionHistoryIsValid.value = true
+      if (data.cursor && data.transactions.length === PAGE_SIZE) {
+        canGoNext.value = true
+      } else {
+        canGoNext.value = false
+      }
+
+      // iterate over batches of 30 transactions
+      // causes infitite loop, what is the condition for the while loop?
+      while (data.cursor && data.transactions.length === PAGE_SIZE) {
+        console.log('inside while loop')
+        count++
+        cursorStack.value.push(transactionHistory.value.cursor)
+        // fetchAllTransactions(cursorStack.value[cursorStack.value.length - 1])
+      }
+    }
+
+    console.log(count)
+
     try {
       fetchDataForAccount(props.accountId).then(() => {
         fetchTransactions()
+        // get all transactions
+        // fetchAllTransactions()
       })
     } catch (e) {
       router.push({ path: '/404', query: { term: props.accountId } })
@@ -326,7 +359,8 @@ export default defineComponent({
       availablePlusStakedAndUnstakedXRD,
       otherTokenBalances,
       handleNextPage,
-      handlePreviousPage
+      handlePreviousPage,
+      handleExportTransactions
     }
   }
 })
