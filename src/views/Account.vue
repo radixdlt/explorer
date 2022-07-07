@@ -230,7 +230,49 @@ export default defineComponent({
     const handleExportTransactions = async () => {
       console.log('connected')
       const allTransactions = await fetchAllTransactions()
-      console.log(allTransactions, 'from export')
+      const csv = 'sentAt, txID, fee, message, status, amount, from account, to account, type, \n'
+      let csvContent
+      // const temp = []
+      // console.log(allTransactions, 'from export')
+      if (allTransactions) {
+        allTransactions.forEach(transactions => {
+          if (Array.isArray(transactions)) {
+            transactions.forEach(transaction => {
+              // console.log(transaction)
+              const { sentAt, txID, fee, message, status, actions } = transaction
+              const newActions = [...actions]
+              newActions.forEach(action => {
+                const { type } = action
+                console.log(action)
+              })
+            })
+          }
+          // const { action } = transaction
+          // if (Array.isArray(Object.values(transaction))) {
+          //   transaction.forEach(sub => {
+          //     // console.log(sub)
+          //     const { txID, sentAt, status, message } = sub
+          //   })
+          // } else {
+          //   const { txID, sentAt, status, message } = transaction
+          //   // console.log(transaction)
+          //   // temp.push(sentAt, txID.__hex, status, message, '\r\n')
+          //   // csv += sentAt + ',' + txID.__hex + ',' + status + ',' + message + '\r\n'
+          //   // console.log(Object.values(transaction))
+          //   // csvContent = Object.values(transaction).toString()
+          //   csvContent = sentAt + ',' + txID.__hex + ',' + status + '\r\n'
+          //   csv += csvContent + '\n'
+          // }
+        })
+        // console.log(csv)
+      }
+      // download Transactions
+      // var hiddenElement = document.createElement('a')
+      // hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv)
+      // hiddenElement.target = '_blank'
+      // // provide the name for the CSV file to be downloaded
+      // hiddenElement.download = 'transactions.csv'
+      // hiddenElement.click()
     }
 
     const fetchDataByAccount = async (accountId: string) => {
