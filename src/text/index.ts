@@ -87,7 +87,8 @@ const messages = {
       navSettings: 'Wallet Settings',
       recentTransactions: 'Recent Transactions',
       transactionsError: 'We are unable to load recent transactions.',
-      additionalBalances: 'Additional Balances'
+      additionalBalances: 'Additional Balances',
+      exportCSVLabel: 'Export CSV of Recent Transactions'
     },
     history: {
       historyHeading: 'History',
