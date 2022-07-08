@@ -254,8 +254,9 @@ export default defineComponent({
                 if (type === 'TokenTransfer') {
                   // still need toAccount, fromAccount
                   const { amount, rri } = action as ExecutedTransferTokensAction
-                  console.log(rri.name)
-                  csvContent += ',,,,,' + type + rri.name + ',,,' + asBigNumber(amount) + '\n'
+                  // console.log(rri.name)
+                  const num: string = asBigNumber(amount)
+                  csvContent += ',,,,,' + type + ',' + rri.name + ',,' + num + '\n'
                 }
                 // else if (type === 'StakeTokens') {
                 //   const { amount } = actions as ExecutedStakeTokensAction
