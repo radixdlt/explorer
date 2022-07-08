@@ -224,7 +224,7 @@ export default defineComponent({
       if (!address.value) return
       const params = { size: PAGE_SIZE, address: address.value, cursor }
       const data = await firstValueFrom(radix.ledger.transactionHistory(params))
-      // try a while to continue getting 30 transactions until you get them all ??
+
       transactionHistory.value = data
 
       transactionHistoryIsValid.value = true
@@ -240,27 +240,21 @@ export default defineComponent({
       const allTransactions = await fetchAllTransactions()
       let csv = 'sentAt, txID, fee, message, status, type, name, to account, from account, amount, \n'
       let csvContent: string
-      const temp = []
+      // const temp = []
       console.log(allTransactions, 'from export')
       if (allTransactions) {
         allTransactions.forEach(transactions => {
           if (Array.isArray(transactions)) {
             transactions.forEach(transaction => {
-              // console.log(transaction)
               const { sentAt, txID, fee, message, status, actions } = transaction
               const newActions = [...actions]
               // iterate over actions array
               newActions.forEach(action => {
-                // console.log(Object.keys(action))
                 const { type } = action as ExecutedAction
-                // console.log(type)
-                // console.log(typeof action)
                 if (type === 'TokenTransfer') {
-                  // toAccount, fromAccount
+                  // still need toAccount, fromAccount
                   const { amount, rri } = action as ExecutedTransferTokensAction
                   console.log(rri.name)
-                  // console.log(asBigNumber(amount))
-                  // convert amount into BigNumber??
                   csvContent += ',,,,,' + type + rri.name + ',,,' + asBigNumber(amount) + '\n'
                 }
                 // else if (type === 'StakeTokens') {
@@ -312,8 +306,7 @@ export default defineComponent({
       const allCursorStack: string[] = []
       const allFetchedTransactions = []
       let latestPage = []
-      // get all transactions correspoinding to account Id
-      // iterate over data returned from fetch transactions
+
       console.log('inside fetch all transactions')
       if (!address.value) return
       const params = { size: PAGE_SIZE, address: address.value }
@@ -322,28 +315,16 @@ export default defineComponent({
       allFetchedTransactions.push(data.transactions)
       allCursorStack.push(data.cursor)
 
-      // allTransactionHistory.value =
-      // allTransactions.value = data
-
-      // transactionHistoryIsValid.value = true
-      // if (data.cursor && data.transactions.length === PAGE_SIZE) {
-      //   canGoNext.value = true
-      // } else {
-      //   canGoNext.value = false
-      // }
-
-      // iterate over batches of 30 transactions
-      // causes infitite loop, what is the condition for the while loop?
       let nextData
+
+      // iterate over data returned from fetch transactions
       while (latestPage.length === PAGE_SIZE) {
         const nextParams: TransactionHistoryRequestInput = { size: PAGE_SIZE, address: address.value, cursor: allCursorStack[allCursorStack.length - 1] }
         const nextData = await firstValueFrom(radix.ledger.transactionHistory(nextParams))
         latestPage = nextData.transactions
-        // allFetchedTransactions = [...allFetchedTransactions, ...nextData.transactions]
         allFetchedTransactions.push(...nextData.transactions)
         allCursorStack.push(nextData.cursor)
         console.log('inside while loop')
-        // fetchAllTransactions(cursorStack.value[cursorStack.value.length - 1])
       }
 
       console.log('got all the data', allFetchedTransactions.length)
