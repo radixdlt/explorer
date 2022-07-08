@@ -230,9 +230,9 @@ export default defineComponent({
     const handleExportTransactions = async () => {
       console.log('connected')
       const allTransactions = await fetchAllTransactions()
-      const csv = 'sentAt, txID, fee, message, status, amount, from account, to account, type, \n'
-      let csvContent
-      // const temp = []
+      let csv = 'sentAt, txID, fee, message, status, type, to account, from account, amount, \n'
+      let csvContent: string
+      const temp = []
       // console.log(allTransactions, 'from export')
       if (allTransactions) {
         allTransactions.forEach(transactions => {
@@ -241,28 +241,28 @@ export default defineComponent({
               // console.log(transaction)
               const { sentAt, txID, fee, message, status, actions } = transaction
               const newActions = [...actions]
+              // iterate over actions array
               newActions.forEach(action => {
+                // console.log(Object.keys(action))
                 const { type } = action
-                console.log(action)
+                console.log(type)
+                console.log(typeof action)
+                if (type === 'TokenTransfer') {
+                  const { amount, toAccount, fromAccount } = action
+                } else if (type === 'UnstakeTokens') {
+                  // const { fromValidator, toAccount, amount } = actions
+                }
+                csvContent += ',,,,,' + action.type + ',' + '\n'
+                // console.log(action)
               })
             })
+          } else {
+            // console.log(transactions)
+            const { actions, fee, message, sentAt, status, txID } = transactions
+            // temp.push(sentAt, txID.__hex, fee, message, status, '\r\n')
+            csv += sentAt + ',' + txID.__hex + ',' + fee + ',' + message + ',' + status + '\n'
+            csv += csvContent
           }
-          // const { action } = transaction
-          // if (Array.isArray(Object.values(transaction))) {
-          //   transaction.forEach(sub => {
-          //     // console.log(sub)
-          //     const { txID, sentAt, status, message } = sub
-          //   })
-          // } else {
-          //   const { txID, sentAt, status, message } = transaction
-          //   // console.log(transaction)
-          //   // temp.push(sentAt, txID.__hex, status, message, '\r\n')
-          //   // csv += sentAt + ',' + txID.__hex + ',' + status + ',' + message + '\r\n'
-          //   // console.log(Object.values(transaction))
-          //   // csvContent = Object.values(transaction).toString()
-          //   csvContent = sentAt + ',' + txID.__hex + ',' + status + '\r\n'
-          //   csv += csvContent + '\n'
-          // }
         })
         // console.log(csv)
       }
