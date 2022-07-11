@@ -250,7 +250,7 @@ export default defineComponent({
             if (type === 'TokenTransfer') {
               // console.log('TokenTransfer')
               // still need toAccount, fromAccount cant destructure name has _ ??
-              const { amount, rri, from_account, to_ccount } = action as ExecutedTransferTokensAction
+              const { amount, rri, from_account, to_account } = action as ExecutedTransferTokensAction
               const { name } = rri
               // const num: string = asBigNumber(amount)
               // console.log(type, rri.name)
