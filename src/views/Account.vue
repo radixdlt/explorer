@@ -124,7 +124,7 @@
       </div>
     </div>
     <template v-if="transactionHistoryIsValid && !transactionError">
-      <div class="max-w-4xl mx-auto px-5 mb-10 ">
+      <div class="max-w-4xl mx-auto px-5 mb-10 relative">
         <div class="flex justify-between items-center">
           <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
           <button class="flex items-center mb-8 gap-1 cursor-pointer" @click="handleExportTransactions">
@@ -133,6 +133,53 @@
             </svg>
             <span class="text-rGrayDark underline"> {{ $t('wallet.exportCSVLabel') }}</span>
             </button>
+        </div>
+        <div class="w-96 absolute bg-white right-5 rounded-md shadow-lg border z-50">
+          <h2 class="px-4 py-2 text-sm text-rGrayDark border-b">Export CSV of Recent Transactions</h2>
+          <div class="flex items-center justify-between p-4 border-b">
+            <span>Last Week</span>
+            <button>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.3331 5.83325L17.4998 9.99992L13.3331 14.1666" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17.5 10L7.5 10" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-between p-4 border-b">
+            <span>Last Month</span>
+            <button>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.3331 5.83325L17.4998 9.99992L13.3331 14.1666" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17.5 10L7.5 10" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-between p-4 border-b">
+            <span>Last Year</span>
+            <button>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.3331 5.83325L17.4998 9.99992L13.3331 14.1666" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17.5 10L7.5 10" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-between p-4">
+            <span>Custom:</span>
+            <input type="date" name="from" id="from" class="border-none text-sm text-rGrayDark cursor-pointer">
+            <span>to</span>
+            <input type="date" name="to" id="to" class="border-none text-sm text-rGrayDark cursor-pointer">
+            <!-- only show enabled if both inputs have a value -->
+            <button disabled>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.3331 5.83325L17.4998 9.99992L13.3331 14.1666" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17.5 10L7.5 10" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            </button>
+          </div>
         </div>
         <paginated-transactions
           :transactions="transactionHistory.transactions"
@@ -235,26 +282,41 @@ export default defineComponent({
       }
     }
 
+    const handleDate = () => {
+      const date = new Date()
+      console.log(date.getMonth())
+    }
+
     const handleExportTransactions = async () => {
       const allTransactions = await fetchAllTransactions()
       let csv = 'sentAt, txID, fee, message, status, type, name, to account, from account, amount, \n'
       let csvContent = ''
+      const date = new Date()
+      console.log(date)
       console.log(allTransactions, 'from export')
       if (allTransactions) {
+        const filteredTransactions = allTransactions.filter(transaction => {
+          const { sentAt } = transaction
+          const transactionDate = new Date(sentAt)
+          console.log((date.getTime() - transactionDate.getTime()) / 86400000)
+          return ((date.getTime() - transactionDate.getTime()) / 86400000) <= 31
+        })
+        console.log(filteredTransactions)
         allTransactions.forEach(transaction => {
           const { sentAt, txID, fee, message, status, actions } = transaction
           // iterate over actions array
           actions.forEach(action => {
-            console.log(action)
-            const { type } = action as ExecutedAction
+            // console.log(action)
+            const { type } = action
             if (type === 'TokenTransfer') {
-              // console.log('TokenTransfer')
               // still need toAccount, fromAccount cant destructure name has _ ??
-              const { amount, rri, from_account, to_account } = action as ExecutedTransferTokensAction
+              const { amount, rri } = action as ExecutedTransferTokensAction
               const { name } = rri
-              // const num: string = asBigNumber(amount)
+              // how to keep the comma in the amount, once its converted to a big number it adds commas, which forces the amount to spread across columns
+              const num: string = asBigNumber(amount)
               // console.log(type, rri.name)
-              csvContent += ',,,,,' + type + ',' + name + ',,,' + amount + '\n'
+              // csvContent += ',,,,,' + type + ',' + name + ',' + action.to_account.toString() + ',' + action.from_account.toString() + ',' + amount + '\n'
+              csvContent += ',,,,,' + type + ',' + name + ',' + ',' + ',' + amount + '\n'
             } else if (type === 'StakeTokens') {
               // console.log('StakeTokens')
               const { amount, rri } = actions as unknown as ExecutedStakeTokensAction
@@ -268,7 +330,7 @@ export default defineComponent({
               // fromValidator, toAccount
               // rri is undefined for unstake tokens ??
               const { amount, rri } = actions as unknown as ExecutedUnstakeTokensAction
-              console.log('unstake action: ', action, rri)
+              // console.log('unstake action: ', action, rri)
               // console.log(rri)
               // const { name } = rri
               // const num: string = asBigNumber(amount)
@@ -281,18 +343,18 @@ export default defineComponent({
             }
           })
 
-          csv += sentAt + ',' + txID.__hex + ',' + fee + ',' + message + ',' + status + '\n'
+          csv += sentAt.toLocaleDateString() + ',' + txID.__hex + ',' + asBigNumber(fee) + ',' + message + ',' + status + '\n'
           csv += csvContent
         })
         // console.log(csv)
       }
       // download Transactions
-      var hiddenElement = document.createElement('a')
-      hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv)
-      hiddenElement.target = '_blank'
-      // provide the name for the CSV file to be downloaded
-      hiddenElement.download = 'transactions.csv'
-      hiddenElement.click()
+      // const hiddenElement = document.createElement('a')
+      // hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv)
+      // hiddenElement.target = '_blank'
+      // // provide the name for the CSV file to be downloaded
+      // hiddenElement.download = 'transactions.csv'
+      // hiddenElement.click()
     }
 
     const fetchDataByAccount = async (accountId: string) => {
