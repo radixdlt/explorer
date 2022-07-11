@@ -310,32 +310,44 @@ export default defineComponent({
             const { type } = action
             if (type === 'TokenTransfer') {
               // still need toAccount, fromAccount cant destructure name has _ ??
-              const { amount, rri } = action as ExecutedTransferTokensAction
+              // const { amount, rri } = action as ExecutedTransferTokensAction
+              // const { name } = rri
+              const transfer = action as ExecutedTransferTokensAction
+              const { amount, rri } = transfer
               const { name } = rri
+              const toAccount = transfer.to_account.toString()
+              const fromAccount = transfer.from_account.toString()
               // how to keep the comma in the amount, once its converted to a big number it adds commas, which forces the amount to spread across columns
               const num: string = asBigNumber(amount)
               // console.log(type, rri.name)
-              // csvContent += ',,,,,' + type + ',' + name + ',' + action.to_account.toString() + ',' + action.from_account.toString() + ',' + amount + '\n'
-              csvContent += ',,,,,' + type + ',' + name + ',' + ',' + ',' + amount + '\n'
+              csvContent += ',,,,,' + type + ',' + name + ',' + toAccount + ',' + fromAccount + ',' + amount + '\n'
+              // csvContent += ',,,,,' + type + ',' + name + ',' + ',' + ',' + amount + '\n'
             } else if (type === 'StakeTokens') {
               // console.log('StakeTokens')
-              const { amount, rri } = actions as unknown as ExecutedStakeTokensAction
-              // console.log(rri)
+              const transfer = actions as unknown as ExecutedStakeTokensAction
+              const { amount, rri } = transfer
               const { name } = rri
+              const fromAccount = transfer.from_account.toString()
+              const toValidator = transfer.to_validator.toString()
+              // console.log(rri)
               // const num: string = asBigNumber(amount)
               // console.log(type, rri.name)
-              csvContent += ',,,,,' + type + ',' + name + ',,,' + amount + '\n'
+              csvContent += ',,,,,' + type + ',' + name + ',' + toValidator + ',' + fromAccount + ',' + amount + '\n'
             } else if (type === 'UnstakeTokens') {
               console.log('UntakeTokens')
               // fromValidator, toAccount
               // rri is undefined for unstake tokens ??
-              const { amount, rri } = actions as unknown as ExecutedUnstakeTokensAction
+              const transfer = actions as unknown as ExecutedUnstakeTokensAction
+              const { amount, rri } = transfer
+              // const { name } = rri
+              // const toAccount = transfer.to_account.toString()
+              // const fromValidator = transfer.from_validator.toString()
               // console.log('unstake action: ', action, rri)
               // console.log(rri)
               // const { name } = rri
               // const num: string = asBigNumber(amount)
               // console.log(type, rri.name)
-              csvContent += ',,,,,' + type + ',' + '????' + ',,,' + amount + '\n'
+              // csvContent += ',,,,,' + type + ',' + name + ',' + toAccount + ',' + fromValidator + ',' + amount + '\n'
             } else if (type === 'Other') {
               console.log('Other')
               // const { amount } = actions as unknown as ExecutedOtherAction
@@ -349,12 +361,12 @@ export default defineComponent({
         // console.log(csv)
       }
       // download Transactions
-      // const hiddenElement = document.createElement('a')
-      // hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv)
-      // hiddenElement.target = '_blank'
-      // // provide the name for the CSV file to be downloaded
-      // hiddenElement.download = 'transactions.csv'
-      // hiddenElement.click()
+      const hiddenElement = document.createElement('a')
+      hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv)
+      hiddenElement.target = '_blank'
+      // provide the name for the CSV file to be downloaded
+      hiddenElement.download = 'transactions.csv'
+      hiddenElement.click()
     }
 
     const fetchDataByAccount = async (accountId: string) => {
