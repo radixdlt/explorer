@@ -245,19 +245,18 @@ export default defineComponent({
           const { sentAt, txID, fee, message, status, actions } = transaction
           // iterate over actions array
           actions.forEach(action => {
-            // console.log(action)
+            console.log(action)
             const { type } = action as ExecutedAction
             if (type === 'TokenTransfer') {
-              console.log('TokenTransfer')
+              // console.log('TokenTransfer')
               // still need toAccount, fromAccount cant destructure name has _ ??
-              const { amount, rri } = action as ExecutedTransferTokensAction
-              // console.log(rri)
+              const { amount, rri, from_account, to_ccount } = action as ExecutedTransferTokensAction
               const { name } = rri
               // const num: string = asBigNumber(amount)
               // console.log(type, rri.name)
               csvContent += ',,,,,' + type + ',' + name + ',,,' + amount + '\n'
             } else if (type === 'StakeTokens') {
-              console.log('StakeTokens')
+              // console.log('StakeTokens')
               const { amount, rri } = actions as unknown as ExecutedStakeTokensAction
               // console.log(rri)
               const { name } = rri
@@ -274,7 +273,7 @@ export default defineComponent({
               // const { name } = rri
               // const num: string = asBigNumber(amount)
               // console.log(type, rri.name)
-              csvContent += ',,,,,' + type + ',' + '?' + ',,,' + amount + '\n'
+              csvContent += ',,,,,' + type + ',' + '????' + ',,,' + amount + '\n'
             } else if (type === 'Other') {
               console.log('Other')
               // const { amount } = actions as unknown as ExecutedOtherAction
