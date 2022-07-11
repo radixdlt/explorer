@@ -236,52 +236,54 @@ export default defineComponent({
     }
 
     const handleExportTransactions = async () => {
-      console.log('connected')
       const allTransactions = await fetchAllTransactions()
       let csv = 'sentAt, txID, fee, message, status, type, name, to account, from account, amount, \n'
-      let csvContent: string
-      // const temp = []
+      let csvContent = ''
       console.log(allTransactions, 'from export')
       if (allTransactions) {
-        allTransactions.forEach(transactions => {
-          if (Array.isArray(transactions)) {
-            transactions.forEach(transaction => {
-              const { sentAt, txID, fee, message, status, actions } = transaction
-              const newActions = [...actions]
-              // iterate over actions array
-              newActions.forEach(action => {
-                const { type } = action as ExecutedAction
-                if (type === 'TokenTransfer') {
-                  // still need toAccount, fromAccount
-                  const { amount, rri } = action as ExecutedTransferTokensAction
-                  // console.log(rri.name)
-                  const num: string = asBigNumber(amount)
-                  csvContent += ',,,,,' + type + ',' + rri.name + ',,' + num + '\n'
-                }
-                // else if (type === 'StakeTokens') {
-                //   const { amount } = actions as ExecutedStakeTokensAction
-                //   csvContent += ',,,,,' + type + ',,,' + asBigNumber(amount) + '\n'
-                // }
-                //  else if (type === 'UnstakeTokens') {
-                //   // fromValidator, toAccount
-                //   const { amount } = actions as ExecutedUnstakeTokensAction
-                //   csvContent += ',,,,,' + action.type + ',,,' + amount + '\n'
-                // }
-                // else if (type === 'Other') {
-                // const { amount } = actions as ExecutedOtherAction
-                // csvContent += ',,,,,' + action.type + ',,,' + amount + '\n'
-                // }
-                // csvContent += ',,,,,' + action.type + ',,,' + amount + '\n'
-                // console.log(action)
-              })
-            })
-          } else {
-            // console.log(transactions)
-            const { actions, fee, message, sentAt, status, txID } = transactions
-            // temp.push(sentAt, txID.__hex, fee, message, status, '\r\n')
-            csv += sentAt + ',' + txID.__hex + ',' + fee + ',' + message + ',' + status + '\n'
-            csv += csvContent
-          }
+        allTransactions.forEach(transaction => {
+          const { sentAt, txID, fee, message, status, actions } = transaction
+          // iterate over actions array
+          actions.forEach(action => {
+            // console.log(action)
+            const { type } = action as ExecutedAction
+            if (type === 'TokenTransfer') {
+              console.log('TokenTransfer')
+              // still need toAccount, fromAccount cant destructure name has _ ??
+              const { amount, rri } = action as ExecutedTransferTokensAction
+              // console.log(rri)
+              const { name } = rri
+              // const num: string = asBigNumber(amount)
+              // console.log(type, rri.name)
+              csvContent += ',,,,,' + type + ',' + name + ',,,' + amount + '\n'
+            } else if (type === 'StakeTokens') {
+              console.log('StakeTokens')
+              const { amount, rri } = actions as unknown as ExecutedStakeTokensAction
+              // console.log(rri)
+              const { name } = rri
+              // const num: string = asBigNumber(amount)
+              // console.log(type, rri.name)
+              csvContent += ',,,,,' + type + ',' + name + ',,,' + amount + '\n'
+            } else if (type === 'UnstakeTokens') {
+              console.log('UntakeTokens')
+              // fromValidator, toAccount
+              // rri is undefined for unstake tokens ??
+              const { amount, rri } = actions as unknown as ExecutedUnstakeTokensAction
+              console.log('unstake action: ', action, rri)
+              // console.log(rri)
+              // const { name } = rri
+              // const num: string = asBigNumber(amount)
+              // console.log(type, rri.name)
+              csvContent += ',,,,,' + type + ',' + '?' + ',,,' + amount + '\n'
+            } else if (type === 'Other') {
+              console.log('Other')
+              // const { amount } = actions as unknown as ExecutedOtherAction
+              // csvContent += ',,,,,' + action.type + ',,,' + amount + '\n'
+            }
+          })
+
+          csv += sentAt + ',' + txID.__hex + ',' + fee + ',' + message + ',' + status + '\n'
+          csv += csvContent
         })
         // console.log(csv)
       }
@@ -313,7 +315,7 @@ export default defineComponent({
       const params = { size: PAGE_SIZE, address: address.value }
       const data = await firstValueFrom(radix.ledger.transactionHistory(params))
       latestPage = data.transactions
-      allFetchedTransactions.push(data.transactions)
+      allFetchedTransactions.push(...data.transactions)
       allCursorStack.push(data.cursor)
 
       let nextData
