@@ -168,9 +168,9 @@
           </div>
           <div class="flex items-center justify-between p-4">
             <span>Custom:</span>
-            <input type="date" name="from" id="from" v-model="toDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
+            <input type="date" name="from" id="from" v-model="fromDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
             <span>to</span>
-            <input type="date" name="to" id="to" v-model="fromDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
+            <input type="date" name="to" id="to" v-model="toDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
             <!-- only show enabled if both inputs have a value -->
             <button :disabled="showDisabledSVG" @click="handleTypeOfExport('custom')">
               <svg v-if="showDisabledSVG" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -184,6 +184,14 @@
                 <path d="M17.5 10L7.5 10" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
+          </div>
+          <div v-if="showDateError" class="flex items-center justify-center text-xs text-rRed pb-4">
+            <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.4026 2.25166L2.46176 10.5C2.3599 10.6764 2.30599 10.8764 2.30542 11.0801C2.30485 11.2838 2.35763 11.4842 2.45851 11.6611C2.55939 11.8381 2.70485 11.9856 2.88043 12.0889C3.056 12.1922 3.25556 12.2478 3.45926 12.25H13.3409C13.5446 12.2478 13.7442 12.1922 13.9198 12.0889C14.0953 11.9856 14.2408 11.8381 14.3417 11.6611C14.4426 11.4842 14.4953 11.2838 14.4948 11.0801C14.4942 10.8764 14.4403 10.6764 14.3384 10.5L9.3976 2.25166C9.2936 2.08023 9.14718 1.93848 8.97246 1.84011C8.79774 1.74174 8.60061 1.69006 8.4001 1.69006C8.19958 1.69006 8.00246 1.74174 7.82773 1.84011C7.65301 1.93848 7.50659 2.08023 7.4026 2.25166Z" fill="#EF4136"/>
+              <path d="M8.3999 9.91669H8.4074" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.3999 5.25V7.58333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>please enter a valid date range</span>
           </div>
         </div>
         <paginated-transactions
@@ -207,7 +215,7 @@
 <script lang="ts">
 import { ComputedRef, defineComponent, Ref, watch, ref, computed } from 'vue'
 import { Token, Amount, AmountT, AccountAddress, AccountAddressT, SimpleExecutedTransaction, TransactionHistoryRequestInput, ExecutedTransferTokensAction, ExecutedUnstakeTokensAction, ExecutedStakeTokensAction, ExecutedOtherAction, ExecutedAction, ExecutedTransaction } from '@radixdlt/application'
-import { firstValueFrom } from 'rxjs'
+import { firstValueFrom, from } from 'rxjs'
 import { useRouter } from 'vue-router'
 import PaginatedTransactions from '@/components/PaginatedTransactions.vue'
 import BigAmount, { asBigNumber } from '@/components/BigAmount.vue'
@@ -263,6 +271,7 @@ export default defineComponent({
     const toDate: Ref<Date | string> = ref('')
     const fromDate: Ref<Date | string> = ref('')
     const showDisabledSVG = ref(true)
+    const showDateError = ref(false)
 
     // copy of refs
     const copyOfAddress: Ref<AccountAddressT | null> = ref(null)
@@ -485,6 +494,7 @@ export default defineComponent({
         return true
       } else {
         showDisabledSVG.value = true
+        showDateError.value = false
         return false
       }
     }
@@ -497,13 +507,31 @@ export default defineComponent({
       } else if (type === 'year') {
         console.log(type)
       } else if (type === 'custom') {
-        console.log(type)
+        // console.log(type, fromDate.value, toDate.value, getTodaysDate())
+        // console.log('check for error')
+        checkForValidDates()
       }
     }
-    // last week
-    // last month
-    // last year
-    // custom date range
+
+    const checkForValidDates = () => {
+      const currentDate = getTodaysDate()
+      console.log(toDate.value > currentDate)
+      console.log(fromDate.value < currentDate)
+      // fix this conditional
+      if (fromDate.value > currentDate || toDate.value > currentDate || fromDate.value > toDate.value) {
+        showDateError.value = true
+        // fix this conditional
+      } else if (fromDate.value === currentDate && toDate.value === currentDate) {
+        console.log('both days match')
+        showDateError.value = false
+      }
+    }
+
+    const getTodaysDate = () => {
+      const date = new Date()
+      console.log('todays date ->', date.toDateString())
+      return date.toDateString()
+    }
 
     return {
       accountError,
@@ -532,6 +560,8 @@ export default defineComponent({
       toggleCustomExportButtonEnabled,
       handleTypeOfExport,
       showDisabledSVG,
+      getTodaysDate,
+      showDateError,
       toDate,
       fromDate
     }
