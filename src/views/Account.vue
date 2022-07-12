@@ -214,6 +214,7 @@ import useRadix from '@/composables/useRadix'
 import { Decoded } from '@radixdlt/application/dist/api/open-api/_types'
 import Observed from '@/helpers/observed'
 import BigNumber from 'bignumber.js'
+import PapaParse from 'papaparse'
 
 const PAGE_SIZE = 30
 
@@ -287,87 +288,140 @@ export default defineComponent({
       console.log(date.getMonth())
     }
 
+    const fieldsFor = (action: ExecutedAction) => {
+      const transferAction = action as ExecutedTransferTokensAction
+      const stakeAction = action as ExecutedStakeTokensAction
+      const unstakeAction = action as ExecutedUnstakeTokensAction
+      const otherAction = action as ExecutedOtherAction
+      switch (action.type) {
+        case 'TokenTransfer':
+          return {
+            amount: asBigNumber(transferAction.amount),
+            toAccount: transferAction.to_account.toString(),
+            fromAccount: transferAction.from_account.toString(),
+            rri: transferAction.rri.name
+          }
+        case 'StakeTokens':
+          return {
+            amount: asBigNumber(stakeAction.amount),
+            validator: stakeAction.to_validator.toString(),
+            fromAccount: stakeAction.from_account.toString(),
+            rri: stakeAction.rri.name
+          }
+        case 'UnstakeTokens':
+          return {
+            amount: asBigNumber(stakeAction.amount),
+            validator: unstakeAction.from_validator.toString(),
+            toAccount: unstakeAction.to_account.toString(),
+            rri: stakeAction.rri.name
+          }
+        case 'Other':
+          return {}
+      }
+    }
+
     const handleExportTransactions = async () => {
       const allTransactions = await fetchAllTransactions()
-      let csv = 'sentAt, txID, fee, message, status, type, name, to account, from account, amount, \n'
-      let csvContent = ''
       const date = new Date()
-      console.log(date)
+      // console.log(date)
       console.log(allTransactions, 'from export')
       if (allTransactions) {
-        const filteredTransactions = allTransactions.filter(transaction => {
-          const { sentAt } = transaction
-          const transactionDate = new Date(sentAt)
-          console.log((date.getTime() - transactionDate.getTime()) / 86400000)
-          return ((date.getTime() - transactionDate.getTime()) / 86400000) <= 31
-        })
-        console.log(filteredTransactions)
-        allTransactions.forEach(transaction => {
-          const { sentAt, txID, fee, message, status, actions } = transaction
-          // iterate over actions array
-          actions.forEach(action => {
-            // console.log(action)
-            const { type } = action
-            if (type === 'TokenTransfer') {
-              // still need toAccount, fromAccount cant destructure name has _ ??
-              // const { amount, rri } = action as ExecutedTransferTokensAction
-              // const { name } = rri
-              const transfer = action as ExecutedTransferTokensAction
-              const { amount, rri } = transfer
-              const { name } = rri
-              const toAccount = transfer.to_account.toString()
-              const fromAccount = transfer.from_account.toString()
-              // how to keep the comma in the amount, once its converted to a big number it adds commas, which forces the amount to spread across columns
-              const num: string = asBigNumber(amount)
-              // console.log(type, rri.name)
-              csvContent += ',,,,,' + type + ',' + name + ',' + toAccount + ',' + fromAccount + ',' + amount + '\n'
-              // csvContent += ',,,,,' + type + ',' + name + ',' + ',' + ',' + amount + '\n'
-            } else if (type === 'StakeTokens') {
-              // console.log('StakeTokens')
-              const transfer = actions as unknown as ExecutedStakeTokensAction
-              const { amount, rri } = transfer
-              const { name } = rri
-              const fromAccount = transfer.from_account.toString()
-              const toValidator = transfer.to_validator.toString()
-              // console.log(rri)
-              // const num: string = asBigNumber(amount)
-              // console.log(type, rri.name)
-              csvContent += ',,,,,' + type + ',' + name + ',' + toValidator + ',' + fromAccount + ',' + amount + '\n'
-            } else if (type === 'UnstakeTokens') {
-              console.log('UntakeTokens')
-              // fromValidator, toAccount
-              // rri is undefined for unstake tokens ??
-              const transfer = actions as unknown as ExecutedUnstakeTokensAction
-              const { amount, rri } = transfer
-              // const { name } = rri
-              // const toAccount = transfer.to_account.toString()
-              // const fromValidator = transfer.from_validator.toString()
-              // console.log('unstake action: ', action, rri)
-              // console.log(rri)
-              // const { name } = rri
-              // const num: string = asBigNumber(amount)
-              // console.log(type, rri.name)
-              // csvContent += ',,,,,' + type + ',' + name + ',' + toAccount + ',' + fromValidator + ',' + amount + '\n'
-            } else if (type === 'Other') {
-              console.log('Other')
-              // const { amount } = actions as unknown as ExecutedOtherAction
-              // csvContent += ',,,,,' + action.type + ',,,' + amount + '\n'
-            }
-          })
+        // const filteredTransactions = allTransactions.filter(transaction => {
+        //   const { sentAt } = transaction
+        //   const transactionDate = new Date(sentAt)
+        //   // console.log((date.getTime() - transactionDate.getTime()) / 86400000)
+        //   return ((date.getTime() - transactionDate.getTime()) / 86400000) <= 31
+        // })
+        // console.log(filteredTransactions)
 
-          csv += sentAt.toLocaleDateString() + ',' + txID.__hex + ',' + asBigNumber(fee) + ',' + message + ',' + status + '\n'
-          csv += csvContent
+        const dataForCsv = allTransactions.flatMap(transaction => {
+          const common = {
+            sentAt: transaction.sentAt,
+            txId: transaction.txID,
+            fee: asBigNumber(transaction.fee),
+            message: transaction.message,
+            status: transaction.status
+          }
+
+          return transaction.actions.map((action) => {
+            const extra = fieldsFor(action)
+            return { ...common, type: action.type, ...extra }
+          })
         })
-        // console.log(csv)
+        const data = PapaParse.unparse(dataForCsv, {
+          columns: ['sentAt', 'txId', 'fee', 'message', 'status', 'type', 'rri', 'toAccount', 'fromAccount', 'validator', 'amount']
+        })
+        const hiddenElement = document.createElement('a')
+        hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(data)
+        hiddenElement.target = '_blank'
+        // provide the name for the CSV file to be downloaded
+        hiddenElement.download = 'transactions.csv'
+        hiddenElement.click()
       }
-      // download Transactions
-      const hiddenElement = document.createElement('a')
-      hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv)
-      hiddenElement.target = '_blank'
-      // provide the name for the CSV file to be downloaded
-      hiddenElement.download = 'transactions.csv'
-      hiddenElement.click()
     }
+    //   allTransactions.forEach(transaction => {
+    //     const { sentAt, txID, fee, message, status, actions } = transaction
+    //     // iterate over actions array
+    //     actions.forEach(action => {
+    //       // console.log(action)
+    //       const { type } = action
+    //       if (type === 'TokenTransfer') {
+    //         // still need toAccount, fromAccount cant destructure name has _ ??
+    //         // const { amount, rri } = action as ExecutedTransferTokensAction
+    //         // const { name } = rri
+    //         const transfer = action as ExecutedTransferTokensAction
+    //         const { amount, rri } = transfer
+    //         const { name } = rri
+    //         const toAccount = transfer.to_account.toString()
+    //         const fromAccount = transfer.from_account.toString()
+    //         // how to keep the comma in the amount, once its converted to a big number it adds commas, which forces the amount to spread across columns
+    //         const num: string = asBigNumber(amount)
+    //         // console.log(type, rri.name)
+    //         csvContent += ',,,,,' + type + ',' + name + ',' + toAccount + ',' + fromAccount + ',' + amount + '\n'
+    //         // csvContent += ',,,,,' + type + ',' + name + ',' + ',' + ',' + amount + '\n'
+    //       } else if (type === 'StakeTokens') {
+    //         // console.log('StakeTokens')
+    //         const transfer = action as unknown as ExecutedStakeTokensAction
+    //         const { amount, rri } = transfer
+    //         const { name } = rri
+    //         const fromAccount = transfer.from_account.toString()
+    //         const toValidator = transfer.to_validator.toString()
+    //         // console.log(rri)
+    //         // const num: string = asBigNumber(amount)
+    //         // console.log(type, rri.name)
+    //         csvContent += ',,,,,' + type + ',' + name + ',' + toValidator + ',' + fromAccount + ',' + amount + '\n'
+    //       } else if (type === 'UnstakeTokens') {
+    //         console.log('UntakeTokens')
+    //         // fromValidator, toAccount
+    //         // rri is undefined for unstake tokens ??
+    //         const transfer = action as unknown as ExecutedUnstakeTokensAction
+    //         const { amount, rri } = transfer
+    //         console.log('this rri-> ', transfer.rri)
+    //         console.log('amount ->', transfer.amount)
+    //         const name = transfer.rri.name
+    //         // console.log(name)
+    //         // const { name } = rri
+    //         const toAccount = transfer.to_account.toString()
+    //         const fromValidator = transfer.from_validator.toString()
+    //         // console.log('unstake action: ', transfer.rri)
+    //         // console.log(rri)
+    //         // const { name } = rri
+    //         // const num: string = asBigNumber(amount)
+    //         // console.log(type, rri.name)
+    //         csvContent += ',,,,,' + type + ',' + name + ',' + toAccount + ',' + fromValidator + ',' + amount + '\n'
+    //       } else if (type === 'Other') {
+    //         console.log('Other')
+    //         const other = action as unknown as ExecutedOtherAction
+    //         csvContent += ',,,,,' + type + ',,,' + ',' + '\n'
+    //       }
+    //     })
+
+    //     csv += sentAt.toLocaleDateString() + ',' + txID.__hex + ',' + asBigNumber(fee) + ',' + message + ',' + status + '\n'
+    //     csv += csvContent
+    //   })
+    //   // console.log(csv)
+    // }
+    // download Transactions
 
     const fetchDataByAccount = async (accountId: string) => {
       const initialAddress = AccountAddress.fromUnsafe(accountId)
@@ -378,13 +432,13 @@ export default defineComponent({
     }
 
     // get all user transactions
-    const fetchAllTransactions = async () => {
+    const fetchAllTransactions = async (): Promise<SimpleExecutedTransaction[]> => {
       const allCursorStack: string[] = []
       const allFetchedTransactions = []
       let latestPage = []
 
       console.log('inside fetch all transactions')
-      if (!address.value) return
+      if (!address.value) return []
       const params = { size: PAGE_SIZE, address: address.value }
       const data = await firstValueFrom(radix.ledger.transactionHistory(params))
       latestPage = data.transactions
