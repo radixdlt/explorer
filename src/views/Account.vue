@@ -138,7 +138,7 @@
           <h2 class="px-4 py-2 text-sm text-rGrayDark border-b">Export CSV of Recent Transactions</h2>
           <div class="flex items-center justify-between p-4 border-b">
             <span>Last Week</span>
-            <button>
+            <button @click="handleTypeOfExport('week')">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M13.3331 5.83325L17.4998 9.99992L13.3331 14.1666" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -148,7 +148,7 @@
           </div>
           <div class="flex items-center justify-between p-4 border-b">
             <span>Last Month</span>
-            <button>
+            <button @click="handleTypeOfExport('month')">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M13.3331 5.83325L17.4998 9.99992L13.3331 14.1666" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -158,7 +158,7 @@
           </div>
           <div class="flex items-center justify-between p-4 border-b">
             <span>Last Year</span>
-            <button>
+            <button @click="handleTypeOfExport('year')">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M13.3331 5.83325L17.4998 9.99992L13.3331 14.1666" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -168,16 +168,21 @@
           </div>
           <div class="flex items-center justify-between p-4">
             <span>Custom:</span>
-            <input type="date" name="from" id="from" class="border-none text-sm text-rGrayDark cursor-pointer">
+            <input type="date" name="from" id="from" v-model="toDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
             <span>to</span>
-            <input type="date" name="to" id="to" class="border-none text-sm text-rGrayDark cursor-pointer">
+            <input type="date" name="to" id="to" v-model="fromDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
             <!-- only show enabled if both inputs have a value -->
-            <button disabled>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M13.3331 5.83325L17.4998 9.99992L13.3331 14.1666" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M17.5 10L7.5 10" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <button :disabled="showDisabledSVG" @click="handleTypeOfExport('custom')">
+              <svg v-if="showDisabledSVG" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13.3333 5.83331L17.4999 9.99998L13.3333 14.1666" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M17.5 10L7.5 10" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg v-else width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" >
+                <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13.3331 5.83325L17.4998 9.99992L13.3331 14.1666" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M17.5 10L7.5 10" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </button>
           </div>
         </div>
@@ -242,7 +247,7 @@ export default defineComponent({
     const activeStakes: Ref<Observed<ReturnType<typeof radix.ledger.stakesForAddress>> | null> = ref(null)
     const activeUnstakes: Ref<Observed<ReturnType<typeof radix.ledger.unstakesForAddress>> | null> = ref(null)
     const transactionHistory: Ref<Observed<ReturnType<typeof radix.ledger.transactionHistory>>> = ref({ cursor: '', transactions: [] })
-    const allTransactionHistory: Ref<SimpleExecutedTransaction[]> = ref([])
+    // const allTransactionHistory: Ref<SimpleExecutedTransaction[]> = ref([])
 
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
@@ -252,7 +257,12 @@ export default defineComponent({
     const transactionError: Ref<Error | null> = ref(null)
     const canGoNext: Ref<boolean> = ref(false)
     const cursorStack: Ref<string[]> = ref([])
+
     const showExportDropdown: Ref<boolean> = ref(false)
+    const showCustomExportButtonEnabled: Ref<boolean> = ref(false)
+    const toDate: Ref<Date | string> = ref('')
+    const fromDate: Ref<Date | string> = ref('')
+    const showDisabledSVG = ref(true)
 
     // copy of refs
     const copyOfAddress: Ref<AccountAddressT | null> = ref(null)
@@ -465,8 +475,35 @@ export default defineComponent({
 
     // toggle dropdown
     const toggleExportDropdown = () => {
-      showExportDropdown.value = true
+      showExportDropdown.value = !showExportDropdown.value
     }
+
+    const toggleCustomExportButtonEnabled = () => {
+      console.log(toDate.value, fromDate.value)
+      if (toDate.value && fromDate.value) {
+        showDisabledSVG.value = false
+        return true
+      } else {
+        showDisabledSVG.value = true
+        return false
+      }
+    }
+
+    const handleTypeOfExport = (type: string) => {
+      if (type === 'week') {
+        console.log(type)
+      } else if (type === 'month') {
+        console.log(type)
+      } else if (type === 'year') {
+        console.log(type)
+      } else if (type === 'custom') {
+        console.log(type)
+      }
+    }
+    // last week
+    // last month
+    // last year
+    // custom date range
 
     return {
       accountError,
@@ -489,8 +526,14 @@ export default defineComponent({
       handleNextPage,
       handlePreviousPage,
       handleExportTransactions,
+      showExportDropdown,
+      showCustomExportButtonEnabled,
       toggleExportDropdown,
-      showExportDropdown
+      toggleCustomExportButtonEnabled,
+      handleTypeOfExport,
+      showDisabledSVG,
+      toDate,
+      fromDate
     }
   }
 })
