@@ -125,19 +125,19 @@
     </div>
     <template v-if="transactionHistoryIsValid && !transactionError">
       <div class="max-w-4xl mx-auto px-5 mb-10 relative">
-        <div class="flex justify-between items-center">
+        <div class="flex justify-between items-center text-sm md:text-base">
           <h1 class="mb-8">{{ $t('wallet.recentTransactions')}}</h1>
           <button class="flex items-center mb-8 gap-1 cursor-pointer" @click="toggleExportDropdown">
-            <svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg width="14" height="17" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7 0V3.5H10.5L7 0ZM6.125 3.5V0H1.3125C0.587617 0 0 0.587617 0 1.3125V12.6875C0 13.4121 0.587617 14 1.3125 14H9.1875C9.91238 14 10.5 13.4124 10.5 12.6875V4.375H7.02461C6.51602 4.375 6.125 3.98398 6.125 3.5ZM3.5 7.65625C3.5 7.77656 3.40156 7.875 3.28125 7.875H3.0625C2.81914 7.875 2.625 8.06914 2.625 8.3125V9.1875C2.625 9.43086 2.81914 9.625 3.0625 9.625H3.28125C3.40156 9.625 3.5 9.72344 3.5 9.84375V10.2812C3.5 10.4016 3.40156 10.5 3.28125 10.5H3.0625C2.33789 10.5 1.75 9.91211 1.75 9.1875V8.3125C1.75 7.58789 2.33789 7 3.0625 7H3.28125C3.40156 7 3.5 7.09844 3.5 7.21875V7.65625ZM4.71133 10.5H4.375C4.25537 10.5 4.15625 10.4009 4.15625 10.2812V9.84375C4.15625 9.72344 4.25469 9.625 4.375 9.625H4.70996C4.87402 9.625 4.99379 9.5293 4.99379 9.44385C4.99379 9.40967 4.97328 9.37207 4.93568 9.33789L4.3374 8.8252C4.10977 8.62695 3.97578 8.34805 3.97578 8.05547C3.97578 7.47578 4.49531 7 5.13516 7H5.46875C5.58838 7 5.6875 7.09912 5.6875 7.21875V7.65625C5.6875 7.77656 5.58906 7.875 5.46875 7.875H5.13516C4.97109 7.875 4.85133 7.9707 4.85133 8.05615C4.85133 8.09033 4.87184 8.12793 4.90943 8.16211L5.50771 8.6748C5.73672 8.87305 5.87002 9.15332 5.87002 9.44371C5.86797 10.0242 5.34844 10.5 4.71133 10.5ZM7.875 7.7875V7.21875C7.875 7.09844 7.97344 7 8.09375 7H8.53125C8.65156 7 8.75 7.09844 8.75 7.21875V7.78613C8.75 8.75684 8.39781 9.67285 7.75879 10.36C7.67812 10.448 7.56055 10.5 7.4375 10.5C7.31445 10.5 7.19824 10.4487 7.11621 10.3599C6.47773 9.67422 6.125 8.7582 6.125 7.7875V7.21875C6.125 7.09844 6.22344 7 6.34375 7H6.78125C6.90156 7 7 7.09844 7 7.21875V7.78613C7 8.3434 7.15723 8.88672 7.4375 9.34145C7.71914 8.88672 7.875 8.34258 7.875 7.7875Z" fill="#7A99AC"/>
             </svg>
-            <span class="text-rGrayDark underline"> {{ $t('wallet.exportCSVLabel') }}</span>
-            </button>
+            <span class="text-rGrayDark underline hidden md:block"> {{ $t('wallet.exportCSVLabel') }}</span>
+          </button>
         </div>
-        <div v-if="showExportDropdown" class="w-96 absolute bg-white right-5 rounded-md shadow-lg border z-50">
-          <h2 class="px-4 py-2 text-sm text-rGrayDark border-b">{{ $t('exportCSVLabel') }}</h2>
+        <div v-if="showExportDropdown" class="w-11/12 md:w-96 absolute md:right-5 bg-white  rounded-md shadow-lg border z-50">
+          <h2 class="px-4 py-2 text-sm text-rGrayDark border-b md:hidden">{{ $t('wallet.exportCSVLabel') }}</h2>
           <div class="flex items-center justify-between p-4 border-b">
-            <span>{{ $t('lastWeekLabel') }}</span>
+            <span class="text-sm md:text-base">{{ $t('wallet.lastWeekLabel') }}</span>
             <button @click="handleTypeOfExport('week')">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -147,7 +147,7 @@
             </button>
           </div>
           <div class="flex items-center justify-between p-4 border-b">
-            <span>{{ $t('lastMonthLabel') }}</span>
+            <span class="text-sm md:text-base">{{ $t('wallet.lastMonthLabel') }}</span>
             <button @click="handleTypeOfExport('month')">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -157,7 +157,7 @@
             </button>
           </div>
           <div class="flex items-center justify-between p-4 border-b">
-            <span>{{ $t('lastYearLabel') }}</span>
+            <span class="text-sm md:text-base">{{ $t('wallet.lastYearLabel') }}</span>
             <button @click="handleTypeOfExport('year')">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -167,10 +167,10 @@
             </button>
           </div>
           <div class="flex items-center justify-between p-4">
-            <span>{{ $t('customDateLabel') }}</span>
+            <span class="text-sm md:text-base">{{ $t('wallet.customDateLabel') }}</span>
             <input type="date" name="from" id="from" v-model="fromDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
             <span>to</span>
-            <input type="date" name="to" id="to" v-model="toDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
+            <input type="date" name="to" id="to" v-model="toDate" @change="toggleCustomExportButtonEnabled" class="border-none focus:text-rGrayDark text-sm text-rGrayDark cursor-pointer">
             <button :disabled="showDisabledSVG" @click="handleTypeOfExport('custom')">
               <svg v-if="showDisabledSVG" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
