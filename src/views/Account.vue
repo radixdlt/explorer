@@ -304,11 +304,6 @@ export default defineComponent({
       }
     }
 
-    const handleDate = () => {
-      const date = new Date()
-      console.log(date.getMonth())
-    }
-
     const fieldsFor = (action: ExecutedAction) => {
       const transferAction = action as ExecutedTransferTokensAction
       const stakeAction = action as ExecutedStakeTokensAction
@@ -341,23 +336,16 @@ export default defineComponent({
       }
     }
 
-    // pass in from and too date to use inside of the filter
+    // takes in 2 dates to filter transactions based on sentAt property
     const handleExportTransactions = async (minDate: Date, maxDate: Date) => {
-      console.log('min -> ', minDate, 'max -> ', maxDate)
       const allTransactions = await fetchAllTransactions()
       const date = new Date()
-      // console.log(date)
-      // console.log(allTransactions, 'from export')
       if (allTransactions) {
         const filteredTransactions = allTransactions.filter(transaction => {
           const { sentAt } = transaction
-          const transactionDate = new Date(sentAt)
-          // console.log((date.getTime() - transactionDate.getTime()) / 86400000)
           return sentAt >= minDate && sentAt <= maxDate
         })
-        console.log(filteredTransactions)
 
-        // const dataForCsv = allTransactions.flatMap(transaction => {
         const dataForCsv = filteredTransactions.flatMap(transaction => {
           const common = {
             sentAt: transaction.sentAt,
@@ -375,21 +363,13 @@ export default defineComponent({
         const data = PapaParse.unparse(dataForCsv, {
           columns: ['sentAt', 'txId', 'fee', 'message', 'status', 'type', 'rri', 'toAccount', 'fromAccount', 'validator', 'amount']
         })
+        // download csv
         const hiddenElement = document.createElement('a')
         hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(data)
         hiddenElement.target = '_blank'
-        // provide the name for the CSV file to be downloaded
         hiddenElement.download = 'transactions.csv'
         hiddenElement.click()
       }
-    }
-
-    const fetchDataByAccount = async (accountId: string) => {
-      const initialAddress = AccountAddress.fromUnsafe(accountId)
-      if (initialAddress.isErr()) {
-        throw Error('Invalid Address')
-      }
-      copyOfAddress.value = initialAddress.value
     }
 
     // get all user transactions
@@ -398,7 +378,6 @@ export default defineComponent({
       const allFetchedTransactions = []
       let latestPage = []
 
-      console.log('inside fetch all transactions')
       if (!address.value) return []
       const params = { size: PAGE_SIZE, address: address.value }
       const data = await firstValueFrom(radix.ledger.transactionHistory(params))
@@ -406,19 +385,17 @@ export default defineComponent({
       allFetchedTransactions.push(...data.transactions)
       allCursorStack.push(data.cursor)
 
-      let nextData
+      // let nextData
 
-      // iterate over data returned from fetch transactions
+      // iterate over data returned from fetch transactions to get all transactions
       while (latestPage.length === PAGE_SIZE) {
         const nextParams: TransactionHistoryRequestInput = { size: PAGE_SIZE, address: address.value, cursor: allCursorStack[allCursorStack.length - 1] }
         const nextData = await firstValueFrom(radix.ledger.transactionHistory(nextParams))
         latestPage = nextData.transactions
         allFetchedTransactions.push(...nextData.transactions)
         allCursorStack.push(nextData.cursor)
-        console.log('inside while loop')
       }
 
-      console.log('got all the data', allFetchedTransactions.length)
       return allFetchedTransactions
     }
 
@@ -486,12 +463,11 @@ export default defineComponent({
       return data
     })
 
-    // toggle dropdown
-    const toggleExportDropdown = () => {
+    const toggleExportDropdown = (): void => {
       showExportDropdown.value = !showExportDropdown.value
     }
 
-    const toggleCustomExportButtonEnabled = () => {
+    const toggleCustomExportButtonEnabled = (): boolean => {
       console.log(toDate.value, fromDate.value)
       if (toDate.value && fromDate.value) {
         showDisabledSVG.value = false
@@ -506,39 +482,25 @@ export default defineComponent({
     const handleTypeOfExport = (type: string) => {
       const todaysDate = getTodaysDate()
       if (type === 'week') {
-        // console.log(type)
         const lastWeekDate = subWeeks(todaysDate, 1)
         handleExportTransactions(lastWeekDate, todaysDate)
-        // console.log(lastWeekDate, todaysDate)
-        // subtract a week from todays date
       } else if (type === 'month') {
-        // console.log(type)
         const lastMonthDate = subMonths(todaysDate, 1)
         handleExportTransactions(lastMonthDate, todaysDate)
-        // console.log(lastMonthDate)
-        // subtract a month from todays date
       } else if (type === 'year') {
-        // console.log(type)
         const lastYearDate = subYears(todaysDate, 1)
         handleExportTransactions(lastYearDate, todaysDate)
-        // console.log(lastYearDate)
-        // subtract a year from todays date
       } else if (type === 'custom') {
-        // console.log('custom')
         const isValidDate = checkForValidDates()
         if (isValidDate) {
-          // send in to/from date
-          // console.log(fromDate.value, toDate.value)
           const convertedFromDate = new Date(fromDate.value)
           const convertedToDate = new Date(toDate.value)
           handleExportTransactions(convertedFromDate, convertedToDate)
-          // console.log(convertedFromDate, convertedToDate)
         }
-        // if both custom dates are valid, pass in to handleExport
       }
     }
 
-    const checkForValidDates = () => {
+    const checkForValidDates = (): boolean => {
       const currentDate = getTodaysDate()
       if (fromDate.value > currentDate || toDate.value > currentDate || fromDate.value > toDate.value) {
         showDateError.value = true
@@ -549,9 +511,8 @@ export default defineComponent({
       }
     }
 
-    const getTodaysDate = () => {
+    const getTodaysDate = (): Date => {
       const date = new Date()
-      // console.log('todays date ->', date)
       return date
     }
 
