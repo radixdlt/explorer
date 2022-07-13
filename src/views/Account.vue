@@ -507,22 +507,16 @@ export default defineComponent({
       } else if (type === 'year') {
         console.log(type)
       } else if (type === 'custom') {
-        // console.log(type, fromDate.value, toDate.value, getTodaysDate())
-        // console.log('check for error')
+        console.log('custom')
         checkForValidDates()
       }
     }
 
     const checkForValidDates = () => {
       const currentDate = getTodaysDate()
-      console.log(toDate.value > currentDate)
-      console.log(fromDate.value < currentDate)
-      // fix this conditional
       if (fromDate.value > currentDate || toDate.value > currentDate || fromDate.value > toDate.value) {
         showDateError.value = true
-        // fix this conditional
       } else {
-        console.log('valid ')
         showDateError.value = false
       }
     }
