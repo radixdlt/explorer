@@ -343,7 +343,7 @@ export default defineComponent({
 
     // pass in from and too date to use inside of the filter
     const handleExportTransactions = async (minDate: Date, maxDate: Date) => {
-      console.log(minDate, maxDate)
+      console.log('min -> ', minDate, 'max -> ', maxDate)
       const allTransactions = await fetchAllTransactions()
       const date = new Date()
       // console.log(date)
@@ -507,16 +507,32 @@ export default defineComponent({
       if (type === 'week') {
         console.log(type)
         const lastWeekDate = subWeeks(todaysDate, 1)
+        handleExportTransactions(lastWeekDate, todaysDate)
+        console.log(lastWeekDate, todaysDate)
         // subtract a week from todays date
       } else if (type === 'month') {
         console.log(type)
+        const lastMonthDate = subMonths(todaysDate, 1)
+        handleExportTransactions(lastMonthDate, todaysDate)
+        console.log(lastMonthDate)
         // subtract a month from todays date
       } else if (type === 'year') {
         console.log(type)
+        const lastYearDate = subYears(todaysDate, 1)
+        handleExportTransactions(lastYearDate, todaysDate)
+        console.log(lastYearDate)
         // subtract a year from todays date
       } else if (type === 'custom') {
         console.log('custom')
-        checkForValidDates()
+        const isValidDate = checkForValidDates()
+        if (isValidDate) {
+          // send in to/from date
+          console.log(fromDate.value, toDate.value)
+          const convertedFromDate = new Date(fromDate.value)
+          const convertedToDate = new Date(toDate.value)
+          handleExportTransactions(convertedFromDate, convertedToDate)
+          console.log(convertedFromDate, convertedToDate)
+        }
         // if both custom dates are valid, pass in to handleExport
       }
     }
@@ -525,14 +541,16 @@ export default defineComponent({
       const currentDate = getTodaysDate()
       if (fromDate.value > currentDate || toDate.value > currentDate || fromDate.value > toDate.value) {
         showDateError.value = true
+        return false
       } else {
         showDateError.value = false
+        return true
       }
     }
 
     const getTodaysDate = () => {
       const date = new Date()
-      console.log('todays date ->', date)
+      // console.log('todays date ->', date)
       return date
     }
 
