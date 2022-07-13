@@ -229,6 +229,7 @@ import Observed from '@/helpers/observed'
 import BigNumber from 'bignumber.js'
 import PapaParse from 'papaparse'
 import { subWeeks, subMonths, subYears } from 'date-fns'
+import isAfter from 'date-fns/isAfter'
 
 const PAGE_SIZE = 30
 
@@ -474,6 +475,7 @@ export default defineComponent({
     }
 
     const toggleCustomExportButtonEnabled = (): boolean => {
+      showDateError.value = ''
       if (toDate.value && fromDate.value) {
         showDisabledSVG.value = false
         return true
@@ -484,6 +486,8 @@ export default defineComponent({
     }
 
     const handleTypeOfExport = (type: string) => {
+      showDateError.value = ''
+      // clear date values
       const todaysDate = getTodaysDate()
       if (type === 'week') {
         const lastWeekDate = subWeeks(todaysDate, 1)
@@ -495,8 +499,8 @@ export default defineComponent({
         const lastYearDate = subYears(todaysDate, 1)
         handleExportTransactions(lastYearDate, todaysDate)
       } else if (type === 'custom') {
-        const isValidDate = checkForValidDates()
-        if (isValidDate) {
+        // const isValidDate = checkForValidDates()
+        if (checkForValidDates()) {
           const convertedFromDate = new Date(fromDate.value)
           const convertedToDate = new Date(toDate.value)
           handleExportTransactions(convertedFromDate, convertedToDate)
@@ -508,11 +512,19 @@ export default defineComponent({
 
     const checkForValidDates = (): boolean => {
       const currentDate = getTodaysDate()
-      if (fromDate.value > currentDate || toDate.value > currentDate || fromDate.value > toDate.value) {
-        showDateError.value = ''
+      const convertedFromDate = new Date(fromDate.value)
+      const convertedToDate = new Date(toDate.value)
+      // if first date is after second
+      // if first date is after current date
+      // if second date is after current date
+      const a = isAfter(convertedFromDate, convertedToDate)
+      const b = isAfter(convertedFromDate, currentDate)
+      const c = isAfter(convertedToDate, currentDate)
+      if (a || b || c) {
+        showDateError.value = 'date'
         return false
       } else {
-        showDateError.value = 'date'
+        showDateError.value = ''
         return true
       }
     }
