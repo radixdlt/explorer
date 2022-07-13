@@ -347,7 +347,6 @@ export default defineComponent({
         })
 
         if (!filteredTransactions.length) {
-          // show error message
           showDateError.value = 'empty'
         } else {
           // close dropdown
@@ -393,8 +392,6 @@ export default defineComponent({
       latestPage = data.transactions
       allFetchedTransactions.push(...data.transactions)
       allCursorStack.push(data.cursor)
-
-      // let nextData
 
       // iterate over data returned from fetch transactions to get all transactions
       while (latestPage.length === PAGE_SIZE) {
