@@ -184,13 +184,14 @@
               </svg>
             </button>
           </div>
-          <div v-if="showDateError" class="flex items-center justify-center text-xs text-rRed pb-4">
+          <div v-if="showDateError === 'date' || showDateError === 'empty'" class="flex items-center justify-center text-xs text-rRed pb-4">
             <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7.4026 2.25166L2.46176 10.5C2.3599 10.6764 2.30599 10.8764 2.30542 11.0801C2.30485 11.2838 2.35763 11.4842 2.45851 11.6611C2.55939 11.8381 2.70485 11.9856 2.88043 12.0889C3.056 12.1922 3.25556 12.2478 3.45926 12.25H13.3409C13.5446 12.2478 13.7442 12.1922 13.9198 12.0889C14.0953 11.9856 14.2408 11.8381 14.3417 11.6611C14.4426 11.4842 14.4953 11.2838 14.4948 11.0801C14.4942 10.8764 14.4403 10.6764 14.3384 10.5L9.3976 2.25166C9.2936 2.08023 9.14718 1.93848 8.97246 1.84011C8.79774 1.74174 8.60061 1.69006 8.4001 1.69006C8.19958 1.69006 8.00246 1.74174 7.82773 1.84011C7.65301 1.93848 7.50659 2.08023 7.4026 2.25166Z" fill="#EF4136"/>
               <path d="M8.3999 9.91669H8.4074" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M8.3999 5.25V7.58333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>{{ $t('enterValidDateErrorMessage') }}</span>
+            <span v-if="showDateError === 'date'">{{ $t('wallet.enterValidDateErrorMessage') }}</span>
+            <span v-if="showDateError === 'empty'">{{ $t('wallet.noTransactionsFoundMessage') }}</span>
           </div>
         </div>
         <paginated-transactions
@@ -271,7 +272,7 @@ export default defineComponent({
     const toDate: Ref<Date | string> = ref('')
     const fromDate: Ref<Date | string> = ref('')
     const showDisabledSVG = ref(true)
-    const showDateError = ref(false)
+    const showDateError = ref('')
 
     // copy of refs
     const copyOfAddress: Ref<AccountAddressT | null> = ref(null)
@@ -345,29 +346,38 @@ export default defineComponent({
           return sentAt >= minDate && sentAt <= maxDate
         })
 
-        const dataForCsv = filteredTransactions.flatMap(transaction => {
-          const common = {
-            sentAt: transaction.sentAt,
-            txId: transaction.txID,
-            fee: asBigNumber(transaction.fee),
-            message: transaction.message,
-            status: transaction.status
-          }
+        if (!filteredTransactions.length) {
+          // show error message
+          showDateError.value = 'empty'
+        } else {
+          // close dropdown
+          showDateError.value = ''
+          toggleExportDropdown()
+          const dataForCsv = filteredTransactions.flatMap(transaction => {
+            const common = {
+              sentAt: transaction.sentAt,
+              txId: transaction.txID,
+              fee: asBigNumber(transaction.fee),
+              message: transaction.message,
+              status: transaction.status
+            }
 
-          return transaction.actions.map((action) => {
-            const extra = fieldsFor(action)
-            return { ...common, type: action.type, ...extra }
+            return transaction.actions.map((action) => {
+              const extra = fieldsFor(action)
+              return { ...common, type: action.type, ...extra }
+            })
           })
-        })
-        const data = PapaParse.unparse(dataForCsv, {
-          columns: ['sentAt', 'txId', 'fee', 'message', 'status', 'type', 'rri', 'toAccount', 'fromAccount', 'validator', 'amount']
-        })
-        // download csv
-        const hiddenElement = document.createElement('a')
-        hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(data)
-        hiddenElement.target = '_blank'
-        hiddenElement.download = 'transactions.csv'
-        hiddenElement.click()
+          const data = PapaParse.unparse(dataForCsv, {
+            columns: ['sentAt', 'txId', 'fee', 'message', 'status', 'type', 'rri', 'toAccount', 'fromAccount', 'validator', 'amount']
+          })
+
+          // download csv
+          const hiddenElement = document.createElement('a')
+          hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(data)
+          hiddenElement.target = '_blank'
+          hiddenElement.download = 'transactions.csv'
+          hiddenElement.click()
+        }
       }
     }
 
@@ -467,13 +477,11 @@ export default defineComponent({
     }
 
     const toggleCustomExportButtonEnabled = (): boolean => {
-      console.log(toDate.value, fromDate.value)
       if (toDate.value && fromDate.value) {
         showDisabledSVG.value = false
         return true
       } else {
         showDisabledSVG.value = true
-        showDateError.value = false
         return false
       }
     }
@@ -495,6 +503,8 @@ export default defineComponent({
           const convertedFromDate = new Date(fromDate.value)
           const convertedToDate = new Date(toDate.value)
           handleExportTransactions(convertedFromDate, convertedToDate)
+        } else {
+          showDateError.value = 'date'
         }
       }
     }
@@ -502,10 +512,10 @@ export default defineComponent({
     const checkForValidDates = (): boolean => {
       const currentDate = getTodaysDate()
       if (fromDate.value > currentDate || toDate.value > currentDate || fromDate.value > toDate.value) {
-        showDateError.value = true
+        showDateError.value = ''
         return false
       } else {
-        showDateError.value = false
+        showDateError.value = 'date'
         return true
       }
     }

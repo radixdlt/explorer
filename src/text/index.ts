@@ -93,7 +93,8 @@ const messages = {
       lastMonthLabel: 'Last Month',
       lastYearLabel: 'Last Year',
       customDateLabel: 'Custom:',
-      enterValidDateErrorMessage: 'please enter a valid date range'
+      enterValidDateErrorMessage: 'please enter a valid date range',
+      noTransactionsFoundMessage: 'there were no transactions within this range'
     },
     history: {
       historyHeading: 'History',
