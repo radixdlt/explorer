@@ -135,9 +135,9 @@
             </button>
         </div>
         <div v-if="showExportDropdown" class="w-96 absolute bg-white right-5 rounded-md shadow-lg border z-50">
-          <h2 class="px-4 py-2 text-sm text-rGrayDark border-b">Export CSV of Recent Transactions</h2>
+          <h2 class="px-4 py-2 text-sm text-rGrayDark border-b">{{ $t('exportCSVLabel') }}</h2>
           <div class="flex items-center justify-between p-4 border-b">
-            <span>Last Week</span>
+            <span>{{ $t('lastWeekLabel') }}</span>
             <button @click="handleTypeOfExport('week')">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -147,7 +147,7 @@
             </button>
           </div>
           <div class="flex items-center justify-between p-4 border-b">
-            <span>Last Month</span>
+            <span>{{ $t('lastMonthLabel') }}</span>
             <button @click="handleTypeOfExport('month')">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -157,7 +157,7 @@
             </button>
           </div>
           <div class="flex items-center justify-between p-4 border-b">
-            <span>Last Year</span>
+            <span>{{ $t('lastYearLabel') }}</span>
             <button @click="handleTypeOfExport('year')">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -167,11 +167,10 @@
             </button>
           </div>
           <div class="flex items-center justify-between p-4">
-            <span>Custom:</span>
+            <span>{{ $t('customDateLabel') }}</span>
             <input type="date" name="from" id="from" v-model="fromDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
             <span>to</span>
             <input type="date" name="to" id="to" v-model="toDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
-            <!-- only show enabled if both inputs have a value -->
             <button :disabled="showDisabledSVG" @click="handleTypeOfExport('custom')">
               <svg v-if="showDisabledSVG" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -191,7 +190,7 @@
               <path d="M8.3999 9.91669H8.4074" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M8.3999 5.25V7.58333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>please enter a valid date range</span>
+            <span>{{ $t('enterValidDateErrorMessage') }}</span>
           </div>
         </div>
         <paginated-transactions
