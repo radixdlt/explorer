@@ -309,7 +309,6 @@ export default defineComponent({
       const transferAction = action as ExecutedTransferTokensAction
       const stakeAction = action as ExecutedStakeTokensAction
       const unstakeAction = action as ExecutedUnstakeTokensAction
-      const otherAction = action as ExecutedOtherAction
       switch (action.type) {
         case 'TokenTransfer':
           return {
@@ -349,8 +348,9 @@ export default defineComponent({
 
         if (!filteredTransactions.length) {
           showDateError.value = 'empty'
+          fromDate.value = ''
+          toDate.value = ''
         } else {
-          // close dropdown
           showDateError.value = ''
           toggleExportDropdown()
           const dataForCsv = filteredTransactions.flatMap(transaction => {
@@ -487,7 +487,6 @@ export default defineComponent({
 
     const handleTypeOfExport = (type: string) => {
       showDateError.value = ''
-      // clear date values
       const todaysDate = getTodaysDate()
       if (type === 'week') {
         const lastWeekDate = subWeeks(todaysDate, 1)
@@ -499,7 +498,6 @@ export default defineComponent({
         const lastYearDate = subYears(todaysDate, 1)
         handleExportTransactions(lastYearDate, todaysDate)
       } else if (type === 'custom') {
-        // const isValidDate = checkForValidDates()
         if (checkForValidDates()) {
           const convertedFromDate = new Date(fromDate.value)
           const convertedToDate = new Date(toDate.value)
