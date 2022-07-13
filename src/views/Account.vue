@@ -347,17 +347,18 @@ export default defineComponent({
       const allTransactions = await fetchAllTransactions()
       const date = new Date()
       // console.log(date)
-      console.log(allTransactions, 'from export')
+      // console.log(allTransactions, 'from export')
       if (allTransactions) {
-        // const filteredTransactions = allTransactions.filter(transaction => {
-        //   const { sentAt } = transaction
-        //   const transactionDate = new Date(sentAt)
-        //   // console.log((date.getTime() - transactionDate.getTime()) / 86400000)
-        //   return ((date.getTime() - transactionDate.getTime()) / 86400000) <= 31
-        // })
-        // console.log(filteredTransactions)
+        const filteredTransactions = allTransactions.filter(transaction => {
+          const { sentAt } = transaction
+          const transactionDate = new Date(sentAt)
+          // console.log((date.getTime() - transactionDate.getTime()) / 86400000)
+          return sentAt >= minDate && sentAt <= maxDate
+        })
+        console.log(filteredTransactions)
 
-        const dataForCsv = allTransactions.flatMap(transaction => {
+        // const dataForCsv = allTransactions.flatMap(transaction => {
+        const dataForCsv = filteredTransactions.flatMap(transaction => {
           const common = {
             sentAt: transaction.sentAt,
             txId: transaction.txID,
@@ -505,33 +506,33 @@ export default defineComponent({
     const handleTypeOfExport = (type: string) => {
       const todaysDate = getTodaysDate()
       if (type === 'week') {
-        console.log(type)
+        // console.log(type)
         const lastWeekDate = subWeeks(todaysDate, 1)
         handleExportTransactions(lastWeekDate, todaysDate)
-        console.log(lastWeekDate, todaysDate)
+        // console.log(lastWeekDate, todaysDate)
         // subtract a week from todays date
       } else if (type === 'month') {
-        console.log(type)
+        // console.log(type)
         const lastMonthDate = subMonths(todaysDate, 1)
         handleExportTransactions(lastMonthDate, todaysDate)
-        console.log(lastMonthDate)
+        // console.log(lastMonthDate)
         // subtract a month from todays date
       } else if (type === 'year') {
-        console.log(type)
+        // console.log(type)
         const lastYearDate = subYears(todaysDate, 1)
         handleExportTransactions(lastYearDate, todaysDate)
-        console.log(lastYearDate)
+        // console.log(lastYearDate)
         // subtract a year from todays date
       } else if (type === 'custom') {
-        console.log('custom')
+        // console.log('custom')
         const isValidDate = checkForValidDates()
         if (isValidDate) {
           // send in to/from date
-          console.log(fromDate.value, toDate.value)
+          // console.log(fromDate.value, toDate.value)
           const convertedFromDate = new Date(fromDate.value)
           const convertedToDate = new Date(toDate.value)
           handleExportTransactions(convertedFromDate, convertedToDate)
-          console.log(convertedFromDate, convertedToDate)
+          // console.log(convertedFromDate, convertedToDate)
         }
         // if both custom dates are valid, pass in to handleExport
       }
