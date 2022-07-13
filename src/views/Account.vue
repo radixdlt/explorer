@@ -228,6 +228,7 @@ import { Decoded } from '@radixdlt/application/dist/api/open-api/_types'
 import Observed from '@/helpers/observed'
 import BigNumber from 'bignumber.js'
 import PapaParse from 'papaparse'
+import { subWeeks, subMonths, subYears } from 'date-fns'
 
 const PAGE_SIZE = 30
 
@@ -340,7 +341,9 @@ export default defineComponent({
       }
     }
 
-    const handleExportTransactions = async () => {
+    // pass in from and too date to use inside of the filter
+    const handleExportTransactions = async (minDate: Date, maxDate: Date) => {
+      console.log(minDate, maxDate)
       const allTransactions = await fetchAllTransactions()
       const date = new Date()
       // console.log(date)
@@ -500,15 +503,21 @@ export default defineComponent({
     }
 
     const handleTypeOfExport = (type: string) => {
+      const todaysDate = getTodaysDate()
       if (type === 'week') {
         console.log(type)
+        const lastWeekDate = subWeeks(todaysDate, 1)
+        // subtract a week from todays date
       } else if (type === 'month') {
         console.log(type)
+        // subtract a month from todays date
       } else if (type === 'year') {
         console.log(type)
+        // subtract a year from todays date
       } else if (type === 'custom') {
         console.log('custom')
         checkForValidDates()
+        // if both custom dates are valid, pass in to handleExport
       }
     }
 
@@ -523,8 +532,8 @@ export default defineComponent({
 
     const getTodaysDate = () => {
       const date = new Date()
-      console.log('todays date ->', date.toDateString())
-      return date.toDateString()
+      console.log('todays date ->', date)
+      return date
     }
 
     return {
