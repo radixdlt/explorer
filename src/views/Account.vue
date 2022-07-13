@@ -521,8 +521,8 @@ export default defineComponent({
       if (fromDate.value > currentDate || toDate.value > currentDate || fromDate.value > toDate.value) {
         showDateError.value = true
         // fix this conditional
-      } else if (fromDate.value === currentDate && toDate.value === currentDate) {
-        console.log('both days match')
+      } else {
+        console.log('valid ')
         showDateError.value = false
       }
     }
