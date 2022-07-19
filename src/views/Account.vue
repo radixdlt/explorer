@@ -262,7 +262,6 @@ export default defineComponent({
     const activeUnstakes: Ref<Observed<ReturnType<typeof radix.ledger.unstakesForAddress>> | null> = ref(null)
     const transactionHistory: Ref<Observed<ReturnType<typeof radix.ledger.transactionHistory>>> = ref({ cursor: '', transactions: [] })
     const showLoader: Ref<boolean> = ref(false)
-    // const allTransactionHistory: Ref<SimpleExecutedTransaction[]> = ref([])
 
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
@@ -279,9 +278,6 @@ export default defineComponent({
     const fromDate: Ref<Date | string> = ref('')
     const showDisabledSVG = ref(true)
     const showDateError = ref('')
-
-    // copy of refs
-    const copyOfAddress: Ref<AccountAddressT | null> = ref(null)
 
     const fetchDataForAccount = async (accountId: string) => {
       const initialAddress = AccountAddress.fromUnsafe(accountId)
@@ -345,7 +341,10 @@ export default defineComponent({
     const handleExportTransactions = async (minDate: Date, maxDate: Date) => {
       showLoader.value = true
       const allTransactions = await fetchAllTransactions()
-      const date = new Date()
+      const columnsForCSV = {
+        columns: ['sentAt', 'txId', 'fee', 'message', 'status', 'type', 'rri', 'toAccount', 'fromAccount', 'validator', 'amount']
+      }
+
       if (allTransactions) {
         const filteredTransactions = allTransactions.filter(transaction => {
           const { sentAt } = transaction
@@ -357,35 +356,34 @@ export default defineComponent({
           showDateError.value = 'empty'
           fromDate.value = ''
           toDate.value = ''
-        } else {
-          showDateError.value = ''
-          // toggleExportDropdown()
-          const dataForCsv = filteredTransactions.flatMap(transaction => {
-            const common = {
-              sentAt: transaction.sentAt,
-              txId: transaction.txID,
-              fee: asBigNumber(transaction.fee),
-              message: transaction.message,
-              status: transaction.status
-            }
-
-            return transaction.actions.map((action) => {
-              const extra = fieldsFor(action)
-              return { ...common, type: action.type, ...extra }
-            })
-          })
-          const data = PapaParse.unparse(dataForCsv, {
-            columns: ['sentAt', 'txId', 'fee', 'message', 'status', 'type', 'rri', 'toAccount', 'fromAccount', 'validator', 'amount']
-          })
-
-          // download csv
-          const hiddenElement = document.createElement('a')
-          hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(data)
-          hiddenElement.target = '_blank'
-          hiddenElement.download = 'transactions.csv'
-          hiddenElement.click()
-          showLoader.value = false
+          return
         }
+
+        showDateError.value = ''
+        const dataForCsv = filteredTransactions.flatMap(transaction => {
+          const common = {
+            sentAt: transaction.sentAt,
+            txId: transaction.txID,
+            fee: asBigNumber(transaction.fee),
+            message: transaction.message,
+            status: transaction.status
+          }
+
+          return transaction.actions.map((action) => {
+            const extra = fieldsFor(action)
+            return { ...common, type: action.type, ...extra }
+          })
+        })
+        const csvConfig = PapaParse.unparse(dataForCsv, columnsForCSV)
+
+        // download csv
+        const hiddenElement = document.createElement('a')
+        hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvConfig)
+        hiddenElement.target = '_blank'
+        hiddenElement.download = 'transactions.csv'
+        hiddenElement.click()
+        showLoader.value = false
+        toggleExportDropdown()
       }
     }
 
@@ -495,7 +493,7 @@ export default defineComponent({
 
     const handleTypeOfExport = (type: string) => {
       showDateError.value = ''
-      const todaysDate = getTodaysDate()
+      const todaysDate = new Date()
       if (type === 'week') {
         const lastWeekDate = subWeeks(todaysDate, 1)
         handleExportTransactions(lastWeekDate, todaysDate)
@@ -517,7 +515,7 @@ export default defineComponent({
     }
 
     const checkForValidDates = (): boolean => {
-      const currentDate = getTodaysDate()
+      const currentDate = new Date()
       const convertedFromDate = new Date(fromDate.value)
       const convertedToDate = new Date(toDate.value)
       // if first date is after second
@@ -533,11 +531,6 @@ export default defineComponent({
         showDateError.value = ''
         return true
       }
-    }
-
-    const getTodaysDate = (): Date => {
-      const date = new Date()
-      return date
     }
 
     return {
@@ -567,7 +560,6 @@ export default defineComponent({
       toggleCustomExportButtonEnabled,
       handleTypeOfExport,
       showDisabledSVG,
-      getTodaysDate,
       showDateError,
       showLoader,
       toDate,

@@ -4,7 +4,7 @@ const messages = {
   en: {
     general: {
       loading: 'Loading...',
-      downloading: 'Downloading...'
+      downloading: 'Searching Transactions...'
     },
     validations: {
       default: '%{field} is invalid',
