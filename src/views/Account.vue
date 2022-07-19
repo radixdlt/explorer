@@ -193,6 +193,10 @@
             <span v-if="showDateError === 'date'">{{ $t('wallet.enterValidDateErrorMessage') }}</span>
             <span v-if="showDateError === 'empty'">{{ $t('wallet.noTransactionsFoundMessage') }}</span>
           </div>
+          <div v-else-if="showLoader" class="flex border justify-center py-2 gap-2">
+            <span>{{ $t('general.downloading') }} </span>
+            <loading-icon class="text-rGrayDark" />
+          </div>
         </div>
         <paginated-transactions
           :transactions="transactionHistory.transactions"
@@ -257,6 +261,7 @@ export default defineComponent({
     const activeStakes: Ref<Observed<ReturnType<typeof radix.ledger.stakesForAddress>> | null> = ref(null)
     const activeUnstakes: Ref<Observed<ReturnType<typeof radix.ledger.unstakesForAddress>> | null> = ref(null)
     const transactionHistory: Ref<Observed<ReturnType<typeof radix.ledger.transactionHistory>>> = ref({ cursor: '', transactions: [] })
+    const showLoader: Ref<boolean> = ref(false)
     // const allTransactionHistory: Ref<SimpleExecutedTransaction[]> = ref([])
 
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
@@ -338,6 +343,7 @@ export default defineComponent({
 
     // takes in 2 dates to filter transactions based on sentAt property
     const handleExportTransactions = async (minDate: Date, maxDate: Date) => {
+      showLoader.value = true
       const allTransactions = await fetchAllTransactions()
       const date = new Date()
       if (allTransactions) {
@@ -347,12 +353,13 @@ export default defineComponent({
         })
 
         if (!filteredTransactions.length) {
+          showLoader.value = false
           showDateError.value = 'empty'
           fromDate.value = ''
           toDate.value = ''
         } else {
           showDateError.value = ''
-          toggleExportDropdown()
+          // toggleExportDropdown()
           const dataForCsv = filteredTransactions.flatMap(transaction => {
             const common = {
               sentAt: transaction.sentAt,
@@ -377,6 +384,7 @@ export default defineComponent({
           hiddenElement.target = '_blank'
           hiddenElement.download = 'transactions.csv'
           hiddenElement.click()
+          showLoader.value = false
         }
       }
     }
@@ -561,6 +569,7 @@ export default defineComponent({
       showDisabledSVG,
       getTodaysDate,
       showDateError,
+      showLoader,
       toDate,
       fromDate
     }

@@ -3,7 +3,8 @@ import { createI18n } from 'vue-i18n'
 const messages = {
   en: {
     general: {
-      loading: 'Loading...'
+      loading: 'Loading...',
+      downloading: 'Downloading...'
     },
     validations: {
       default: '%{field} is invalid',
