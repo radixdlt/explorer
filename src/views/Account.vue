@@ -134,7 +134,14 @@
             <span class="text-rGrayDark underline hidden md:block"> {{ $t('wallet.exportCSVLabel') }}</span>
           </button>
         </div>
-        <div v-if="showExportDropdown" class="w-11/12 md:w-96 absolute md:right-5 bg-white  rounded-md shadow-lg border z-50">
+        <!-- loader -->
+        <div v-if="showLoader" class="w-11/12 md:w-96 absolute right-5 bg-white rounded-md border z-50 h-60">
+          <div class="flex flex-col justify-center items-center">
+            <loading-icon-large class="text-rBlue" />
+            <span>{{ $t('general.downloading') }} </span>
+          </div>
+        </div>
+        <div v-if="showExportDropdown" class="w-11/12 md:w-96 absolute right-5 bg-white rounded-md shadow-lg border z-40 h-60">
           <h2 class="px-4 py-2 text-sm text-rGrayDark border-b md:hidden">{{ $t('wallet.exportCSVLabel') }}</h2>
           <div class="flex items-center justify-between p-4 border-b">
             <span class="text-sm md:text-base">{{ $t('wallet.lastWeekLabel') }}</span>
@@ -193,10 +200,11 @@
             <span v-if="showDateError === 'date'">{{ $t('wallet.enterValidDateErrorMessage') }}</span>
             <span v-if="showDateError === 'empty'">{{ $t('wallet.noTransactionsFoundMessage') }}</span>
           </div>
-          <div v-else-if="showLoader" class="flex border justify-center py-2 gap-2">
+          <!-- loader -->
+          <!-- <div v-else-if="showLoader" class="flex border justify-center py-2 gap-2 top-0">
             <span>{{ $t('general.downloading') }} </span>
             <loading-icon class="text-rGrayDark" />
-          </div>
+          </div> -->
         </div>
         <paginated-transactions
           :transactions="transactionHistory.transactions"
@@ -226,6 +234,7 @@ import BigAmount, { asBigNumber } from '@/components/BigAmount.vue'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import TokenSymbol from '@/components/TokenSymbol.vue'
 import LoadingIcon from '@/components/LoadingIcon.vue'
+import LoadingIconLarge from '@/components/LoadingIconLarge.vue'
 import { add } from '@/helpers/arithmetic'
 import useRadix from '@/composables/useRadix'
 import { Decoded } from '@radixdlt/application/dist/api/open-api/_types'
@@ -244,6 +253,7 @@ export default defineComponent({
     BigAmount,
     ClickToCopy,
     LoadingIcon,
+    LoadingIconLarge,
     PaginatedTransactions,
     TokenSymbol
   },
@@ -261,7 +271,7 @@ export default defineComponent({
     const activeStakes: Ref<Observed<ReturnType<typeof radix.ledger.stakesForAddress>> | null> = ref(null)
     const activeUnstakes: Ref<Observed<ReturnType<typeof radix.ledger.unstakesForAddress>> | null> = ref(null)
     const transactionHistory: Ref<Observed<ReturnType<typeof radix.ledger.transactionHistory>>> = ref({ cursor: '', transactions: [] })
-    const showLoader: Ref<boolean> = ref(false)
+    const showLoader: Ref<boolean> = ref(true)
 
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
