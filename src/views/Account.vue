@@ -135,13 +135,24 @@
           </button>
         </div>
         <!-- loader -->
-        <div v-if="showLoader" class="w-11/12 md:w-96 absolute right-5 bg-white rounded-md border z-50 h-60">
-          <div class="flex flex-col justify-center items-center">
+        <div v-if="showLoader" class="w-11/12 md:w-96 absolute right-5 bg-white rounded-md border z-50 h-64">
+          <div class="flex flex-col justify-center items-center h-full gap-4">
             <loading-icon-large class="text-rBlue" />
+            <svg width="51" height="58" viewBox="0 0 51 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_4503_69758)">
+              <path d="M24.1951 10V22H36.2927L24.1951 10ZM21.1707 22V10H4.53659C2.03107 10 0 12.0147 0 14.5V53.5C0 55.9844 2.03107 58 4.53659 58H31.7561C34.2616 58 36.2927 55.9853 36.2927 53.5V25H24.2802C22.5223 25 21.1707 23.6594 21.1707 22ZM12.0976 36.25C12.0976 36.6625 11.7573 37 11.3415 37H10.5854C9.74421 37 9.07317 37.6656 9.07317 38.5V41.5C9.07317 42.3344 9.74421 43 10.5854 43H11.3415C11.7573 43 12.0976 43.3375 12.0976 43.75V45.25C12.0976 45.6625 11.7573 46 11.3415 46H10.5854C8.08079 46 6.04878 43.9844 6.04878 41.5V38.5C6.04878 36.0156 8.08079 34 10.5854 34H11.3415C11.7573 34 12.0976 34.3375 12.0976 34.75V36.25ZM16.2845 46H15.122C14.7085 46 14.3659 45.6602 14.3659 45.25V43.75C14.3659 43.3375 14.7061 43 15.122 43H16.2797C16.8468 43 17.2608 42.6719 17.2608 42.3789C17.2608 42.2617 17.1899 42.1328 17.0599 42.0156L14.992 40.2578C14.2052 39.5781 13.7421 38.6219 13.7421 37.6188C13.7421 35.6313 15.5378 34 17.7494 34H18.9024C19.3159 34 19.6585 34.3398 19.6585 34.75V36.25C19.6585 36.6625 19.3183 37 18.9024 37H17.7494C17.1823 37 16.7684 37.3281 16.7684 37.6211C16.7684 37.7383 16.8392 37.8672 16.9692 37.9844L19.0371 39.7422C19.8287 40.4219 20.2894 41.3828 20.2894 42.3784C20.2823 44.3687 18.4866 46 16.2845 46ZM27.2195 36.7V34.75C27.2195 34.3375 27.5598 34 27.9756 34H29.4878C29.9037 34 30.2439 34.3375 30.2439 34.75V36.6953C30.2439 40.0234 29.0266 43.1641 26.8178 45.52C26.539 45.8219 26.1326 46 25.7073 46C25.282 46 24.8803 45.8242 24.5968 45.5195C22.3899 43.1688 21.1707 40.0281 21.1707 36.7V34.75C21.1707 34.3375 21.511 34 21.9268 34H23.439C23.8549 34 24.1951 34.3375 24.1951 34.75V36.6953C24.1951 38.6059 24.7386 40.4688 25.7073 42.0278C26.6808 40.4688 27.2195 38.6031 27.2195 36.7Z" fill="#00C389"/>
+              </g>
+              <path d="M34 9.06897L38.3333 14L48 3" stroke="#00C389" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+              <clipPath id="clip0_4503_69758">
+              <rect width="36.2927" height="48" fill="white" transform="translate(0 10)"/>
+              </clipPath>
+              </defs>
+            </svg>
             <span>{{ $t('general.downloading') }} </span>
           </div>
         </div>
-        <div v-if="showExportDropdown" class="w-11/12 md:w-96 absolute right-5 bg-white rounded-md shadow-lg border z-40 h-60">
+        <div v-if="showExportDropdown" class="w-11/12 md:w-96 absolute right-5 bg-white rounded-md shadow-lg border z-40 h-64">
           <h2 class="px-4 py-2 text-sm text-rGrayDark border-b md:hidden">{{ $t('wallet.exportCSVLabel') }}</h2>
           <div class="flex items-center justify-between p-4 border-b">
             <span class="text-sm md:text-base">{{ $t('wallet.lastWeekLabel') }}</span>
@@ -173,33 +184,36 @@
             </svg>
             </button>
           </div>
-          <div class="flex items-center justify-between p-4">
-            <span class="text-sm md:text-base">{{ $t('wallet.customDateLabel') }}</span>
-            <input type="date" name="from" id="from" v-model="fromDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
-            <span>to</span>
-            <input type="date" name="to" id="to" v-model="toDate" @change="toggleCustomExportButtonEnabled" class="border-none focus:text-rGrayDark text-sm text-rGrayDark cursor-pointer">
-            <button :disabled="showDisabledSVG" @click="handleTypeOfExport('custom')">
-              <svg v-if="showDisabledSVG" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M13.3333 5.83331L17.4999 9.99998L13.3333 14.1666" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M17.5 10L7.5 10" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <div class="flex flex-col p-4">
+            <div class="flex items-center justify-center">
+              <span class="text-sm md:text-base">{{ $t('wallet.customDateLabel') }}</span>
+              <input type="date" name="from" id="from" v-model="fromDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
+              <span>to</span>
+              <input type="date" name="to" id="to" v-model="toDate" @change="toggleCustomExportButtonEnabled" class="border-none focus:text-rGrayDark text-sm text-rGrayDark cursor-pointer">
+              <button :disabled="showDisabledSVG" @click="handleTypeOfExport('custom')">
+                <svg v-if="showDisabledSVG" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M13.3333 5.83331L17.4999 9.99998L13.3333 14.1666" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M17.5 10L7.5 10" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <svg v-else width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" >
+                  <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M13.3331 5.83325L17.4998 9.99992L13.3331 14.1666" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M17.5 10L7.5 10" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div v-if="showDateError === 'date' || showDateError === 'empty'" class="flex items-center bg-white border-md justify-center text-xs text-rRed pb-4">
+              <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.4026 2.25166L2.46176 10.5C2.3599 10.6764 2.30599 10.8764 2.30542 11.0801C2.30485 11.2838 2.35763 11.4842 2.45851 11.6611C2.55939 11.8381 2.70485 11.9856 2.88043 12.0889C3.056 12.1922 3.25556 12.2478 3.45926 12.25H13.3409C13.5446 12.2478 13.7442 12.1922 13.9198 12.0889C14.0953 11.9856 14.2408 11.8381 14.3417 11.6611C14.4426 11.4842 14.4953 11.2838 14.4948 11.0801C14.4942 10.8764 14.4403 10.6764 14.3384 10.5L9.3976 2.25166C9.2936 2.08023 9.14718 1.93848 8.97246 1.84011C8.79774 1.74174 8.60061 1.69006 8.4001 1.69006C8.19958 1.69006 8.00246 1.74174 7.82773 1.84011C7.65301 1.93848 7.50659 2.08023 7.4026 2.25166Z" fill="#EF4136"/>
+                <path d="M8.3999 9.91669H8.4074" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.3999 5.25V7.58333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <svg v-else width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" >
-                <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M13.3331 5.83325L17.4998 9.99992L13.3331 14.1666" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M17.5 10L7.5 10" stroke="#052CC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
+              <span v-if="showDateError === 'date'">{{ $t('wallet.enterValidDateErrorMessage') }}</span>
+              <span v-if="showDateError === 'empty'">{{ $t('wallet.noTransactionsFoundMessage') }}</span>
+            </div>
           </div>
-          <div v-if="showDateError === 'date' || showDateError === 'empty'" class="flex items-center justify-center text-xs text-rRed pb-4">
-            <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M7.4026 2.25166L2.46176 10.5C2.3599 10.6764 2.30599 10.8764 2.30542 11.0801C2.30485 11.2838 2.35763 11.4842 2.45851 11.6611C2.55939 11.8381 2.70485 11.9856 2.88043 12.0889C3.056 12.1922 3.25556 12.2478 3.45926 12.25H13.3409C13.5446 12.2478 13.7442 12.1922 13.9198 12.0889C14.0953 11.9856 14.2408 11.8381 14.3417 11.6611C14.4426 11.4842 14.4953 11.2838 14.4948 11.0801C14.4942 10.8764 14.4403 10.6764 14.3384 10.5L9.3976 2.25166C9.2936 2.08023 9.14718 1.93848 8.97246 1.84011C8.79774 1.74174 8.60061 1.69006 8.4001 1.69006C8.19958 1.69006 8.00246 1.74174 7.82773 1.84011C7.65301 1.93848 7.50659 2.08023 7.4026 2.25166Z" fill="#EF4136"/>
-              <path d="M8.3999 9.91669H8.4074" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M8.3999 5.25V7.58333" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span v-if="showDateError === 'date'">{{ $t('wallet.enterValidDateErrorMessage') }}</span>
-            <span v-if="showDateError === 'empty'">{{ $t('wallet.noTransactionsFoundMessage') }}</span>
-          </div>
+
           <!-- loader -->
           <!-- <div v-else-if="showLoader" class="flex border justify-center py-2 gap-2 top-0">
             <span>{{ $t('general.downloading') }} </span>
@@ -271,7 +285,7 @@ export default defineComponent({
     const activeStakes: Ref<Observed<ReturnType<typeof radix.ledger.stakesForAddress>> | null> = ref(null)
     const activeUnstakes: Ref<Observed<ReturnType<typeof radix.ledger.unstakesForAddress>> | null> = ref(null)
     const transactionHistory: Ref<Observed<ReturnType<typeof radix.ledger.transactionHistory>>> = ref({ cursor: '', transactions: [] })
-    const showLoader: Ref<boolean> = ref(true)
+    const showLoader: Ref<boolean> = ref(false)
 
     const tokenBalanceIsValid = ref(false) as Ref<boolean>
     const transactionHistoryIsValid = ref(false) as Ref<boolean>
@@ -393,7 +407,7 @@ export default defineComponent({
         hiddenElement.download = 'transactions.csv'
         hiddenElement.click()
         showLoader.value = false
-        toggleExportDropdown()
+        // toggleExportDropdown()
       }
     }
 
