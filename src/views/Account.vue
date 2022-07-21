@@ -408,7 +408,7 @@ export default defineComponent({
           showExportSuccess.value = false
           showLoader.value = false
           toggleExportDropdown()
-        }, 3000)
+        }, 4000)
       }
     }
 
