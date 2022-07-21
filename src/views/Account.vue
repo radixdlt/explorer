@@ -155,7 +155,7 @@
             <span>{{ $t('general.exportedSuccess') }} </span>
           </div>
         </div>
-        <div v-if="showExportDropdown" class="w-11/12 md:w-96 absolute right-5 bg-white rounded-md shadow-lg border z-40 h-64">
+        <div v-if="showExportDropdown" class="w-11/12 md:w-96 absolute right-4 md:right-5 bg-white rounded-md shadow-lg border z-40 h-72 md:h-64">
           <h2 class="px-4 py-2 text-sm text-rGrayDark border-b md:hidden">{{ $t('wallet.exportCSVLabel') }}</h2>
           <div class="flex items-center justify-between p-4 border-b">
             <span class="text-sm md:text-base">{{ $t('wallet.lastWeekLabel') }}</span>
