@@ -190,9 +190,9 @@
           <div class="flex flex-col p-4">
             <div class="flex items-center justify-center">
               <span class="text-sm md:text-base">{{ $t('wallet.customDateLabel') }}</span>
-              <input type="date" name="from" id="from" v-model="fromDate" @change="toggleCustomExportButtonEnabled" class="border-none text-sm text-rGrayDark cursor-pointer">
+              <input type="date" name="from" id="from" v-model="fromDate" @change="toggleCustomExportButtonEnabled" class="border-none text-xs md:text-sm text-rGrayDark cursor-pointer">
               <span>to</span>
-              <input type="date" name="to" id="to" v-model="toDate" @change="toggleCustomExportButtonEnabled" class="border-none focus:text-rGrayDark text-sm text-rGrayDark cursor-pointer">
+              <input type="date" name="to" id="to" v-model="toDate" @change="toggleCustomExportButtonEnabled" class="border-none focus:text-rGrayDark text-xs md:text-sm text-rGrayDark cursor-pointer">
               <button :disabled="showDisabledSVG" @click="handleTypeOfExport('custom')">
                 <svg v-if="showDisabledSVG" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M7.5 17.5L4.16667 17.5C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333L2.5 4.16667C2.5 3.72464 2.6756 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5L7.5 2.5" stroke="#DDE5ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -377,6 +377,7 @@ export default defineComponent({
           showDateError.value = 'empty'
           fromDate.value = ''
           toDate.value = ''
+          showDisabledSVG.value = true
           return
         }
 
@@ -407,6 +408,9 @@ export default defineComponent({
         setTimeout(() => {
           showExportSuccess.value = false
           showLoader.value = false
+          toDate.value = ''
+          fromDate.value = ''
+          showDisabledSVG.value = true
           toggleExportDropdown()
         }, 4000)
       }
