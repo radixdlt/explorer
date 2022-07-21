@@ -4,7 +4,8 @@ const messages = {
   en: {
     general: {
       loading: 'Loading...',
-      downloading: 'Exporting CSV...'
+      exporting: 'Exporting CSV...',
+      exportedSuccess: 'CSV Exported'
     },
     validations: {
       default: '%{field} is invalid',
