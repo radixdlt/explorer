@@ -3,7 +3,9 @@ import { createI18n } from 'vue-i18n'
 const messages = {
   en: {
     general: {
-      loading: 'Loading...'
+      loading: 'Loading...',
+      exporting: 'Exporting CSV...',
+      exportedSuccess: 'CSV Exported'
     },
     validations: {
       default: '%{field} is invalid',
@@ -87,7 +89,14 @@ const messages = {
       navSettings: 'Wallet Settings',
       recentTransactions: 'Recent Transactions',
       transactionsError: 'We are unable to load recent transactions.',
-      additionalBalances: 'Additional Balances'
+      additionalBalances: 'Additional Balances',
+      exportCSVLabel: 'Export CSV of Recent Transactions',
+      lastWeekLabel: 'Last Week',
+      lastMonthLabel: 'Last Month',
+      lastYearLabel: 'Last Year',
+      customDateLabel: 'Custom:',
+      enterValidDateErrorMessage: 'please enter a valid date range',
+      noTransactionsFoundMessage: 'there were no transactions within this range'
     },
     history: {
       historyHeading: 'History',
