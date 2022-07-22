@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "radixdlt-explorer-chart.fullname" . }}
+  name: {{ include "radixdlt-explorer.fullname" . }}
   labels:
-    {{- include "radixdlt-explorer-chart.labels" . | nindent 4 }}
+    {{- include "radixdlt-explorer.labels" . | nindent 4 }}
 spec:
   {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}
   {{- end }}
   selector:
     matchLabels:
-      {{- include "radixdlt-explorer-chart.selectorLabels" . | nindent 6 }}
+      {{- include "radixdlt-explorer.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       {{- with .Values.podAnnotations }}
@@ -18,13 +18,13 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        {{- include "radixdlt-explorer-chart.selectorLabels" . | nindent 8 }}
+        {{- include "radixdlt-explorer.selectorLabels" . | nindent 8 }}
     spec:
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      serviceAccountName: {{ include "radixdlt-explorer-chart.serviceAccountName" . }}
+      serviceAccountName: {{ include "radixdlt-explorer.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       containers:

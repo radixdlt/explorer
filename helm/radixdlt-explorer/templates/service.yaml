@@ -1,9 +1,9 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ include "radixdlt-explorer-chart.fullname" . }}
+  name: {{ include "radixdlt-explorer.fullname" . }}
   labels:
-    {{- include "radixdlt-explorer-chart.labels" . | nindent 4 }}
+    {{- include "radixdlt-explorer.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}
   ports:
@@ -12,4 +12,4 @@ spec:
       protocol: TCP
       name: http
   selector:
-    {{- include "radixdlt-explorer-chart.selectorLabels" . | nindent 4 }}
+    {{- include "radixdlt-explorer.selectorLabels" . | nindent 4 }}

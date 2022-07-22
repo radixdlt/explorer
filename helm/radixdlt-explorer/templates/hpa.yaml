@@ -2,14 +2,14 @@
 apiVersion: autoscaling/v2beta1
 kind: HorizontalPodAutoscaler
 metadata:
-  name: {{ include "radixdlt-explorer-chart.fullname" . }}
+  name: {{ include "radixdlt-explorer.fullname" . }}
   labels:
-    {{- include "radixdlt-explorer-chart.labels" . | nindent 4 }}
+    {{- include "radixdlt-explorer.labels" . | nindent 4 }}
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: {{ include "radixdlt-explorer-chart.fullname" . }}
+    name: {{ include "radixdlt-explorer.fullname" . }}
   minReplicas: {{ .Values.autoscaling.minReplicas }}
   maxReplicas: {{ .Values.autoscaling.maxReplicas }}
   metrics:
