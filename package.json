@@ -10,7 +10,7 @@
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
-    "@radixdlt/account": "3.0.7",
+    "@radixdlt/account": "3.0.10",
     "@radixdlt/application": "4.0.17",
     "@radixdlt/crypto": "2.1.11",
     "@radixdlt/networking": "2.1.13",
