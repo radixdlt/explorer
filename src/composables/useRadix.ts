@@ -10,23 +10,17 @@ export type ChosenNetworkT = {
 
 export const network = (networkName: Network): ChosenNetworkT => {
   switch (networkName) {
-    case 'mainnet':
-      return {
-        network: Network.MAINNET,
-        networkURL: 'https://mainnet.radixdlt.com',
-        preamble: HRP.mainnet.account
-      }
-    case 'stokenet':
-      return {
-        network: Network.STOKENET,
-        networkURL: 'https://stokenet.radixdlt.com',
-        preamble: HRP.stokenet.account
-      }
     case 'localnet':
       return {
         network: Network.LOCALNET,
         networkURL: 'http://localhost:8080',
         preamble: HRP.localnet.account
+      }
+    case 'mainnet':
+      return {
+        network: Network.MAINNET,
+        networkURL: 'https://mainnet.radixdlt.com',
+        preamble: HRP.mainnet.account
       }
     case 'milestonenet':
       return {
@@ -39,6 +33,12 @@ export const network = (networkName: Network): ChosenNetworkT => {
         network: Network.SANDPITNET,
         networkURL: 'https://sandpitnet-gateway.radixdlt.com',
         preamble: HRP.sandpitnet.account
+      }
+    case 'stokenet':
+      return {
+        network: Network.STOKENET,
+        networkURL: 'https://stokenet.radixdlt.com',
+        preamble: HRP.stokenet.account
       }
 
     default:
