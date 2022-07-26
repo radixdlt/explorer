@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@radixdlt/account": "3.0.10",
-    "@radixdlt/application": "4.0.17",
+    "@radixdlt/application": "4.0.18",
     "@radixdlt/crypto": "2.1.11",
     "@radixdlt/networking": "2.1.13",
     "@radixdlt/primitives": "3.0.6",
