@@ -1373,15 +1373,15 @@
     node-ipc "^9.1.1"
     ws "^7.3.1"
 
-"@radixdlt/account@3.0.10":
-  version "3.0.10"
-  resolved "https://registry.yarnpkg.com/@radixdlt/account/-/account-3.0.10.tgz#aae197c73f7312c8aa531f2335a4f128dfd17fa8"
-  integrity sha512-IWZ7WxMQoKHaDbYFFTYog4yQdNgZvQqwO6pcdhF6W6XJFjZjeGgsuOstmhTNlqHYINJ3ZvJp6zqYoh68VOIMbA==
+"@radixdlt/account@3.0.11":
+  version "3.0.11"
+  resolved "https://registry.yarnpkg.com/@radixdlt/account/-/account-3.0.11.tgz#e8753d9fd30f8f468b675e6f9c6db7f220a95601"
+  integrity sha512-fimall/iNfksyfL5YqgyhNVlCL28mR1j672PX+LE9souHJ6h2lTYL/kcrkheaQJ94+/iDaBARVLSZ4qZljXVLQ==
   dependencies:
-    "@radixdlt/crypto" "^2.1.13"
+    "@radixdlt/crypto" "^2.1.14"
     "@radixdlt/data-formats" "1.0.30"
-    "@radixdlt/hardware-wallet" "^2.1.16"
-    "@radixdlt/primitives" "^3.0.7"
+    "@radixdlt/hardware-wallet" "^2.1.17"
+    "@radixdlt/primitives" "^3.0.8"
     "@radixdlt/uint256" "1.1.0"
     "@radixdlt/util" "1.0.29"
     bech32 "^2.0.0"
@@ -1392,10 +1392,10 @@
     prelude-ts "^1.0.2"
     rxjs "7.0.0"
 
-"@radixdlt/application@4.0.18":
-  version "4.0.18"
-  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-4.0.18.tgz#c77db58d28d0a678271a99c7fbd477c7506c6366"
-  integrity sha512-DvTjFODoMZMcVkDnGsduWjKtVB/a5GXhatp8FDMyCjDU9/TcDdLbkEkevK8S6msmZpYsqfVhBs8cDi9w1eqq6Q==
+"@radixdlt/application@4.0.19":
+  version "4.0.19"
+  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-4.0.19.tgz#c327bc6488604b5945992ba0317eaa6d92cbd21d"
+  integrity sha512-vl1+qS20iaoxTXxjht2PuhAgGEa/uO4oymnowffaq7cd0YU9y+3Vz0aTpR5pwtZpDn1uepwiGmEBIXbr4v5kgQ==
   dependencies:
     "@open-rpc/mock-server" "1.7.2"
     "@open-rpc/schema-utils-js" "1.14.3"
@@ -1406,29 +1406,13 @@
     ramda "^0.27.1"
     rxjs "7.0.0"
 
-"@radixdlt/crypto@2.1.11":
-  version "2.1.11"
-  resolved "https://registry.yarnpkg.com/@radixdlt/crypto/-/crypto-2.1.11.tgz#faa6b49e01d5613af14eb1262213c995f33f8fe3"
-  integrity sha512-jVfCByaJT3Jo4+cV5BPBtJNX8+pTc50BOABQX5a7Y7+tlEGlFK7DEhHtECc8x5slLkY89z1NH42fMx8zZRJe8w==
+"@radixdlt/crypto@2.1.14", "@radixdlt/crypto@^2.1.14":
+  version "2.1.14"
+  resolved "https://registry.yarnpkg.com/@radixdlt/crypto/-/crypto-2.1.14.tgz#5944750cf2b3ffc9ac412db3bce0b6e39d3fde2b"
+  integrity sha512-4QEO36hcV4GbRm0t/7o6nQpRtn1nYGuEh/Ed9qv8YyTf9aag7ncJAEJXj7qePaGxD0BROTxtbSRqffrTbydh/g==
   dependencies:
     "@radixdlt/data-formats" "1.0.30"
-    "@radixdlt/primitives" "^3.0.6"
-    "@radixdlt/uint256" "1.1.0"
-    "@radixdlt/util" "1.0.29"
-    base-x "^3.0.8"
-    elliptic "^6.5.3"
-    neverthrow "^4.0.1"
-    node-forge "^0.10.0"
-    scrypt-js "^3.0.1"
-    uuid "^8.3.2"
-
-"@radixdlt/crypto@^2.1.13":
-  version "2.1.13"
-  resolved "https://registry.yarnpkg.com/@radixdlt/crypto/-/crypto-2.1.13.tgz#e299d81fe4618795a1ee8d7cd7a5cfc50f4d938a"
-  integrity sha512-av/eD9Ac0ZflFcujUzQVi85OWKlHwD1S46bq4g3ReszWhFq8OYNR86kVUG/aURe4eoL6MzH5HsIMCJgx7i4BmA==
-  dependencies:
-    "@radixdlt/data-formats" "1.0.30"
-    "@radixdlt/primitives" "^3.0.7"
+    "@radixdlt/primitives" "^3.0.8"
     "@radixdlt/uint256" "1.1.0"
     "@radixdlt/util" "1.0.29"
     base-x "^3.0.8"
@@ -1447,23 +1431,23 @@
     neverthrow "^4.0.1"
     ramda "^0.27.1"
 
-"@radixdlt/hardware-wallet@^2.1.16":
-  version "2.1.16"
-  resolved "https://registry.yarnpkg.com/@radixdlt/hardware-wallet/-/hardware-wallet-2.1.16.tgz#92d626f82079bb1cdc9a9645a6028ea0d89d8d6e"
-  integrity sha512-WlWVeH8PDSD+hd6UAsW6a29wC4NzJjBxI0QPfglUQlV4OQrXTInXSQj5Lu3fnwXBjS4ak7VflQPDrKfNPJQBBw==
+"@radixdlt/hardware-wallet@^2.1.17":
+  version "2.1.17"
+  resolved "https://registry.yarnpkg.com/@radixdlt/hardware-wallet/-/hardware-wallet-2.1.17.tgz#89123a5efa83fb946da6673f075cf3ecdd4b1610"
+  integrity sha512-KkNn/UlpzVc6MXSfU12JObawUPnGL4CfwHBDvI3bohXCATfGr0aPJxzWqDpPjmBvDEGxMK7drUYcY/KPIkeDiw==
   dependencies:
-    "@radixdlt/crypto" "^2.1.13"
-    "@radixdlt/primitives" "^3.0.7"
+    "@radixdlt/crypto" "^2.1.14"
+    "@radixdlt/primitives" "^3.0.8"
     "@radixdlt/util" "1.0.29"
     neverthrow "4.0.1"
     prelude-ts "^1.0.2"
     rxjs "7.0.0"
     uuid "^8.3.2"
 
-"@radixdlt/networking@2.1.13":
-  version "2.1.13"
-  resolved "https://registry.yarnpkg.com/@radixdlt/networking/-/networking-2.1.13.tgz#c85d38821811b139cf4234e35e311391def9244b"
-  integrity sha512-fM+Kfyd1iSmctRagnpgQw4WeWM+SOGNXudYE7UCw+GblLaOaRUZwLFrwOffOZ5P2M0qg4ggcVL05SQ2FqUuX2Q==
+"@radixdlt/networking@2.1.16":
+  version "2.1.16"
+  resolved "https://registry.yarnpkg.com/@radixdlt/networking/-/networking-2.1.16.tgz#f1fb8590ae2ede99dddef0f71db6c3506e5614e4"
+  integrity sha512-s2SnPADblNQB0duaTbB4TrLO6i0lvQGQ/bdoUWubyw0C7K557AFmwgoDeOOH2W8ideuVm73mmS1Bz+vf6n1q/Q==
   dependencies:
     "@open-rpc/client-js" "1.6.2"
     "@open-rpc/schema-utils-js" "1.14.3"
@@ -1481,22 +1465,10 @@
   resolved "https://registry.yarnpkg.com/@radixdlt/open-rpc-spec/-/open-rpc-spec-1.0.19.tgz#7392359e28a11f652c2501c25b3d4048cb68a0f9"
   integrity sha512-pcrUTk66h6jDXpq5Ly6uHpktO/lW5lCzdC7YqwsGfXzdFOLcRC8eCC9Teh9k6zH1gvMRyqid9gLRTE7nP2/L8A==
 
-"@radixdlt/primitives@3.0.6", "@radixdlt/primitives@^3.0.6":
-  version "3.0.6"
-  resolved "https://registry.yarnpkg.com/@radixdlt/primitives/-/primitives-3.0.6.tgz#94f611860c0a9554f768212265067f8f7dbdbdac"
-  integrity sha512-tL7GqRtBNbEdmc5eNdq73eieO9zKm7HL4Zl4thjPCGkRsQcuaVMXfbC1nourl2Egh+p+q07STDdn4iobMbr2iA==
-  dependencies:
-    "@radixdlt/data-formats" "1.0.30"
-    "@radixdlt/uint256" "1.1.0"
-    "@radixdlt/util" "1.0.29"
-    bn.js "^5.1.3"
-    long "^4.0.0"
-    neverthrow "^4.0.1"
-
-"@radixdlt/primitives@^3.0.7":
-  version "3.0.7"
-  resolved "https://registry.yarnpkg.com/@radixdlt/primitives/-/primitives-3.0.7.tgz#ee2fb95a20568493d442718d2d13bf02d1acf3df"
-  integrity sha512-m5V/IxXl6+qCMFeB27Zw4QvUXaEOq7a154Y/CjzXXDdZtm0eAsTnrztUoh3doS6L7yTWLSIEeoDs4uz7M239Xw==
+"@radixdlt/primitives@3.0.8", "@radixdlt/primitives@^3.0.8":
+  version "3.0.8"
+  resolved "https://registry.yarnpkg.com/@radixdlt/primitives/-/primitives-3.0.8.tgz#64449b0e574a2ba1632318d98c35d0ebc30b3442"
+  integrity sha512-8CS8I5NkQndbeNrdUS0YG1ttcvQiYKBCbvuNkNV7AhfH+PqqPDKK2d/+h6OhxwEFAMG4EFNrrnFSBW8XY9kUjA==
   dependencies:
     "@radixdlt/data-formats" "1.0.30"
     "@radixdlt/uint256" "1.1.0"
