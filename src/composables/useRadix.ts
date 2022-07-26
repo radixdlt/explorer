@@ -28,6 +28,18 @@ export const network = (networkName: Network): ChosenNetworkT => {
         networkURL: 'https://milestonenet-gateway.radixdlt.com',
         preamble: HRP.milestonenet.account
       }
+    case 'rcnet':
+      return {
+        network: Network.RCNET,
+        networkURL: 'https://rcnet-gateway.radixdlt.com/',
+        preamble: HRP.rcnet.account
+      }
+    case 'releasenet':
+      return {
+        network: Network.RELEASENET,
+        networkURL: 'https://releasenet-gateway.radixdlt.com/',
+        preamble: HRP.releasenet.account
+      }
     case 'sandpitnet':
       return {
         network: Network.SANDPITNET,
