@@ -22,5 +22,5 @@ package: set-env
 	docker push $(REPO):$(TAG)
 
 .PHONY: publish
-publish:
+publish: package
 	docker push $(REPO):$(TAG)
