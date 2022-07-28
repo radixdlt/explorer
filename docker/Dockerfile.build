@@ -6,8 +6,5 @@ RUN yarn --ignore-engines
 COPY . .
 RUN yarn build
 
-FROM scratch AS export-stage
-COPY --from=build-stage /usr/src/app/dist /
-
 FROM nginx:alpine AS runner
 COPY --from=build-stage /usr/src/app/dist /usr/share/nginx/html
