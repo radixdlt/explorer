@@ -41,7 +41,9 @@ const messages = {
       createButton: 'Create a new wallet',
       restoreTitle: 'I already have a wallet',
       restoreContent: 'You have an existing wallet and know your recovery password or have a hardware wallet start here.',
-      restoreButton: 'Restore a previous wallet'
+      restoreButton: 'Restore a previous wallet',
+      recentTransactions: 'Recent Transactions',
+      moreTransactionsLabel: 'more actions for this transaction'
     },
     createWallet: {
       recoveryTitle: 'Recovery Phrase',
