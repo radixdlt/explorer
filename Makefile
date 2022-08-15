@@ -14,13 +14,16 @@ set-env:
 
 .PHONY: dist
 dist:set-env
-	DOCKER_BUILDKIT=1 docker build --output type=local,dest=dist -f docker/Dockerfile.build  .
+	DOCKER_BUILDKIT=1 docker build --output type=local,dest=dist -f docker/Dockerfile.build --target export-stage  .
 
 .PHONY: package
 package: set-env
 	DOCKER_BUILDKIT=1 docker build -t $(REPO):$(TAG) --target runner -f docker/Dockerfile.build .
-	docker push $(REPO):$(TAG)
 
 .PHONY: publish
 publish: package
 	docker push $(REPO):$(TAG)
+
+.PHONY: local-run
+local-run: package
+	docker run -it  -p 8080:8080 $(REPO):$(TAG)
