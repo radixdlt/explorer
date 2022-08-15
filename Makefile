@@ -26,4 +26,4 @@ publish: package
 
 .PHONY: local-run
 local-run: package
-	docker run -it  -p 8080:8080 $(REPO):$(TAG)
+	docker run -it  -p 8080:80 $(REPO):$(TAG)
