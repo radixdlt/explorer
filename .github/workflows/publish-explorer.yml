@@ -5,9 +5,18 @@ on:
         description: 'Network name'
         required: true
         default: 'stokenet'
+        type: choice
+        options:
+          - stokenet
+          - mainnet   
+          - rcnet
+          - milestonenet
+          - releasenet
+          - sandpitnet
+
 name: Deploy explorer
 jobs:
-  deploy_explorer:
+  deploy_explorer_prod:
     runs-on: ubuntu-latest
     steps:
     - name: Install build essentials
@@ -38,11 +47,6 @@ jobs:
                       export AWS_SECRET_ACCESS_KEY=${{ secrets.MAINNET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
                       export BUCKET_NAME="rpnv1-mainnet-explorer"
                   ;;
-                  sandpitnet)
-                      export AWS_ACCESS_KEY_ID=${{ secrets.SANDPITNET_EXPLORER_AWS_KEY_ID }}
-                      export AWS_SECRET_ACCESS_KEY=${{ secrets.SANDPITNET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
-                      export BUCKET_NAME="rpnv1-sandpitnet-explorer"
-                  ;;
               *)
                   echo "Invalid network name $network"
               esac
@@ -68,3 +72,72 @@ jobs:
           cache_purge ${{github.event.inputs.network_name}}
 
       if: ${{ github.event_name == 'workflow_dispatch' }}
+
+  deploy_explorer_olympia_explorer:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Install build essentials
+      run: sudo apt-get -y install build-essential
+    - name: Checkout
+      uses: actions/checkout@v2
+    - name: Build the distribution
+      run: |
+        export NETWORK="${{github.event.inputs.network_name}}"
+        NETWORK=$NETWORK make publish
+    - id: install-aws-cli
+      uses: unfor19/install-aws-cli-action@v1
+      with:
+        version: 2
+    - name: Upload the distribution files onto s3 bucket
+      run: |
+          set_AWS_params(){
+              # $1 testnetwork name
+              local network=$1
+              case "$network" in
+                  rcnet)
+                      export AWS_ACCESS_KEY_ID=${{ secrets.RCNET_EXPLORER_AWS_KEY_ID }}
+                      export AWS_SECRET_ACCESS_KEY=${{ secrets.RCNET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
+                      export BUCKET_NAME="rpnv1-rcnet-explorer"
+                  ;;
+                  milestonenet)
+                      export AWS_ACCESS_KEY_ID=${{ secrets.MILESTONENET_EXPLORER_AWS_KEY_ID }}
+                      export AWS_SECRET_ACCESS_KEY=${{ secrets.MILESTONENET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
+                      export BUCKET_NAME="rpnv1-milestonenet-explorer"
+                  ;;
+                  releasenet)
+                      export AWS_ACCESS_KEY_ID=${{ secrets.RELEASENET_EXPLORER_AWS_KEY_ID }}
+                      export AWS_SECRET_ACCESS_KEY=${{ secrets.RELEASENET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
+                      export BUCKET_NAME="rpnv1-releasenet-explorer"
+                  ;;                  
+                  sandpitnet)
+                      export AWS_ACCESS_KEY_ID=${{ secrets.SANDPITNET_EXPLORER_AWS_KEY_ID }}
+                      export AWS_SECRET_ACCESS_KEY=${{ secrets.SANDPITNET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
+                      export BUCKET_NAME="rpnv1-sandpitnet-explorer"
+                  ;;
+              *)
+                  echo "Invalid network name $network"
+              esac
+
+          }
+
+          cache_purge(){
+            # $1 network name
+            test_envs=("rcnet","milestonenet","releasenet","sandpitnet")
+
+            # check if the network is in test envs
+            if printf '%s\n' "${test_envs[@]}" | grep -q $1; then
+              curl -X POST "https://api.cloudflare.com/client/v4/zones/${{secrets.CLOUDFLARE_RADIXDLTCOM_ZONE_ID}}/purge_cache" \
+                -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_TOKEN_CACHE_PURGER }}" \
+                -H "Content-Type: application/json" \
+                --data '{"purge_everything":true}'
+            fi
+          }
+
+          export AWS_DEFAULT_REGION=eu-west-1
+          set_AWS_params ${{github.event.inputs.network_name}}
+          aws s3 sync  ./dist s3://${BUCKET_NAME}/ --delete
+          cache_purge ${{github.event.inputs.network_name}}
+
+      if: ${{ github.event_name == 'workflow_dispatch' }}
+
+
