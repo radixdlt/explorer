@@ -72,6 +72,33 @@ jobs:
           cache_purge ${{github.event.inputs.network_name}}
 
       if: ${{ github.event_name == 'workflow_dispatch' }}
+    
+  makefile_publish:
+    runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{ steps.export_tag.outputs.image_tag }} 
+      repo: ${{ steps.export_repo.outputs.repo }}         
+    steps:
+    - name: Install build essentials
+      run: sudo apt-get -y install build-essential
+    - name: install-aws-cli
+      uses: unfor19/install-aws-cli-action@v1
+      with:
+        version: 2      
+    - name: Checkout
+      uses: actions/checkout@v2
+    - name: Build,Publish the distribution
+      run: |
+        export NETWORK="${{github.event.inputs.network_name}}"
+        NETWORK=$NETWORK make publish
+    - name: Export Tag
+      id: export_tag
+      run: |
+        echo "::set-output name=image_tag::${{ env.TAG }}"
+    - name: Export Repo
+      id: export_repo
+      run: |
+        echo "::set-output name=repo::${{ env.REPO }}"
 
   deploy_explorer_olympia_explorer:
     runs-on: ubuntu-latest
@@ -88,56 +115,17 @@ jobs:
       uses: unfor19/install-aws-cli-action@v1
       with:
         version: 2
-    - name: Upload the distribution files onto s3 bucket
+    - name: Deploy olympia helm chart
+      env:
+        OLYMPIA_EXPLORER_ENVIRONMENT_NAME: ${{github.event.inputs.network_name}}
+        OLYMPIA_EXPLORER_IMAGE_TAG: ${{env.TAG}}    
       run: |
-          set_AWS_params(){
-              # $1 testnetwork name
-              local network=$1
-              case "$network" in
-                  rcnet)
-                      export AWS_ACCESS_KEY_ID=${{ secrets.RCNET_EXPLORER_AWS_KEY_ID }}
-                      export AWS_SECRET_ACCESS_KEY=${{ secrets.RCNET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
-                      export BUCKET_NAME="rpnv1-rcnet-explorer"
-                  ;;
-                  milestonenet)
-                      export AWS_ACCESS_KEY_ID=${{ secrets.MILESTONENET_EXPLORER_AWS_KEY_ID }}
-                      export AWS_SECRET_ACCESS_KEY=${{ secrets.MILESTONENET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
-                      export BUCKET_NAME="rpnv1-milestonenet-explorer"
-                  ;;
-                  releasenet)
-                      export AWS_ACCESS_KEY_ID=${{ secrets.RELEASENET_EXPLORER_AWS_KEY_ID }}
-                      export AWS_SECRET_ACCESS_KEY=${{ secrets.RELEASENET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
-                      export BUCKET_NAME="rpnv1-releasenet-explorer"
-                  ;;                  
-                  sandpitnet)
-                      export AWS_ACCESS_KEY_ID=${{ secrets.SANDPITNET_EXPLORER_AWS_KEY_ID }}
-                      export AWS_SECRET_ACCESS_KEY=${{ secrets.SANDPITNET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
-                      export BUCKET_NAME="rpnv1-sandpitnet-explorer"
-                  ;;
-              *)
-                  echo "Invalid network name $network"
-              esac
-
-          }
-
-          cache_purge(){
-            # $1 network name
-            test_envs=("rcnet","milestonenet","releasenet","sandpitnet")
-
-            # check if the network is in test envs
-            if printf '%s\n' "${test_envs[@]}" | grep -q $1; then
-              curl -X POST "https://api.cloudflare.com/client/v4/zones/${{secrets.CLOUDFLARE_RADIXDLTCOM_ZONE_ID}}/purge_cache" \
-                -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_TOKEN_CACHE_PURGER }}" \
-                -H "Content-Type: application/json" \
-                --data '{"purge_everything":true}'
-            fi
-          }
-
-          export AWS_DEFAULT_REGION=eu-west-1
-          set_AWS_params ${{github.event.inputs.network_name}}
-          aws s3 sync  ./dist s3://${BUCKET_NAME}/ --delete
-          cache_purge ${{github.event.inputs.network_name}}
-
+        aws eks --region eu-west-2 update-kubeconfig --name rdx-works-main-dev --alias rdx-works-main-dev
+        kubectl config get-contexts
+        cd helm/radixdlt-explorer
+        echo "Environment $OLYMPIA_EXPLORER_ENVIRONMENT_NAME"
+        echo "OLYMPIA_EXPLORER_IMAGE_TAG $OLYMPIA_EXPLORER_IMAGE_TAG"
+        helmfile --environment $OLYMPIA_EXPLORER_ENVIRONMENT_NAME apply
       if: ${{ github.event_name == 'workflow_dispatch' }}
 
 
