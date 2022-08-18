@@ -16,8 +16,64 @@ on:
 
 name: Deploy explorer
 jobs:
+  publish_image:
+    runs-on: ubuntu-latest
+    if: >
+      (github.event.inputs.network_name != "stokenet") ||
+      (github.event.inputs.network_name != "mainnet") 
+    name: Build, publish Docker image
+    outputs:
+      image_tag: ${{ steps.export_tag.outputs.image_tag }}
+    permissions:
+      id-token: write
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v1
+        with:
+          fetch-depth: 0
+      - name: Dump context
+        uses: crazy-max/ghaction-dump-context@v1
+      - name: Set environment variables
+        run: |
+          GH_EVENT_NAME="${{ github.event_name }}"
+          echo "RELEASE_VERSION=${{ github.event.release.tag_name }}"
+          docker_tag=${{ github.event.inputs.network_name }}
+          echo "TAG=$docker_tag"
+      - name: Install build essentials
+        run: sudo apt-get -y install build-essential
+      - name: Checkout
+        uses: actions/checkout@v2
+      - name: Build the distribution
+        run: |
+          export NETWORK="${{github.event.inputs.network_name}}"
+          NETWORK=$NETWORK make dist
+      - name: Export Tag
+        id: export_tag
+        run: |
+          echo "::set-output name=image_tag::${{ env.TAG }}"
+
+  deploy_explorer_rcnet:
+    if: >
+      (github.event.inputs.network_name == "rcnet") &&
+      (github.ref == 'refs/heads/main')
+     uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
+    needs:
+      - publish_image
+    with:
+      namespace: olympia-explorer-rcnet
+      aws_region: eu-west-2
+      role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-rcnet-deployer"
+      eks_cluster: rdx-works-main-dev
+      helmfile_extra_vars: >-
+        ci.tag=${{ needs.publish_image.outputs.image_tag }}
+
+
   deploy_explorer_prod:
     runs-on: ubuntu-latest
+    if: >
+      (github.event.inputs.network_name == "stokenet") ||
+      (github.event.inputs.network_name == "mainnet") 
     steps:
     - name: Install build essentials
       run: sudo apt-get -y install build-essential
@@ -47,7 +103,7 @@ jobs:
                       export AWS_SECRET_ACCESS_KEY=${{ secrets.MAINNET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
                       export BUCKET_NAME="rpnv1-mainnet-explorer"
                   ;;
-              *)
+              *) 
                   echo "Invalid network name $network"
               esac
 
@@ -73,59 +129,6 @@ jobs:
 
       if: ${{ github.event_name == 'workflow_dispatch' }}
     
-  makefile_publish:
-    runs-on: ubuntu-latest
-    outputs:
-      image_tag: ${{ steps.export_tag.outputs.image_tag }} 
-      repo: ${{ steps.export_repo.outputs.repo }}         
-    steps:
-    - name: Install build essentials
-      run: sudo apt-get -y install build-essential
-    - name: install-aws-cli
-      uses: unfor19/install-aws-cli-action@v1
-      with:
-        version: 2      
-    - name: Checkout
-      uses: actions/checkout@v2
-    - name: Build,Publish the distribution
-      run: |
-        export NETWORK="${{github.event.inputs.network_name}}"
-        NETWORK=$NETWORK make publish
-    - name: Export Tag
-      id: export_tag
-      run: |
-        echo "::set-output name=image_tag::${{ env.TAG }}"
-    - name: Export Repo
-      id: export_repo
-      run: |
-        echo "::set-output name=repo::${{ env.REPO }}"
-
-  deploy_explorer_olympia_explorer:
-    runs-on: ubuntu-latest
-    steps:
-    - name: Install build essentials
-      run: sudo apt-get -y install build-essential
-    - name: Checkout
-      uses: actions/checkout@v2
-    - name: Build the distribution
-      run: |
-        export NETWORK="${{github.event.inputs.network_name}}"
-        NETWORK=$NETWORK make publish
-    - id: install-aws-cli
-      uses: unfor19/install-aws-cli-action@v1
-      with:
-        version: 2
-    - name: Deploy olympia helm chart
-      env:
-        OLYMPIA_EXPLORER_ENVIRONMENT_NAME: ${{github.event.inputs.network_name}}
-        OLYMPIA_EXPLORER_IMAGE_TAG: ${{env.TAG}}    
-      run: |
-        aws eks --region eu-west-2 update-kubeconfig --name rdx-works-main-dev --alias rdx-works-main-dev
-        kubectl config get-contexts
-        cd helm/radixdlt-explorer
-        echo "Environment $OLYMPIA_EXPLORER_ENVIRONMENT_NAME"
-        echo "OLYMPIA_EXPLORER_IMAGE_TAG $OLYMPIA_EXPLORER_IMAGE_TAG"
-        helmfile --environment $OLYMPIA_EXPLORER_ENVIRONMENT_NAME apply
-      if: ${{ github.event_name == 'workflow_dispatch' }}
+  
 
 
