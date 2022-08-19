@@ -7,6 +7,9 @@ helmDefaults:
   createNamespace: false
 environments:
   rcnet: {}
+  milestonenet: {}
+  releasenet: {}
+  sandpitnet: {}
 releases:
 {{ $OLYMPIA_EXPLORER_NS := .Namespace }}
 {{ $OLYMPIA_EXPLORER_ENVIRONMENT_NAME := .StateValues.ci.environment }}
