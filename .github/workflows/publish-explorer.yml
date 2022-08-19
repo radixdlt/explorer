@@ -13,7 +13,9 @@ on:
           - milestonenet
           - releasenet
           - sandpitnet
-
+  push:
+    branches:
+      - main
 name: Deploy explorer
 jobs:
   publish_image:
@@ -66,10 +68,11 @@ jobs:
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.image_tag }}
+        ci.environment=${{ github.event.inputs.network_name }}
   deploy_explorer_milestonenet:
     if: >
       (github.event.inputs.network_name == "milestonenet") &&
-      (github.ref == 'refs/heads/main')
+      (github.event_name == 'workflow_dispatch')
      uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
     needs:
       - publish_image
@@ -80,10 +83,11 @@ jobs:
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.image_tag }}
+        ci.environment=${{ github.event.inputs.network_name }}
   deploy_explorer_sandpitnet:
     if: >
       (github.event.inputs.network_name == "sandpitnet") &&
-      (github.ref == 'refs/heads/main')
+      (github.event_name == 'workflow_dispatch')
      uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
     needs:
       - publish_image
@@ -94,10 +98,11 @@ jobs:
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.image_tag }}
+        ci.environment=${{ github.event.inputs.network_name }}
   deploy_explorer_releasenet:
     if: >
       (github.event.inputs.network_name == "releasenet") &&
-      (github.ref == 'refs/heads/main')
+      (github.event_name == 'workflow_dispatch')
      uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
     needs:
       - publish_image
@@ -108,11 +113,12 @@ jobs:
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.image_tag }}
+        ci.environment=${{ github.event.inputs.network_name }}
   deploy_explorer_prod:
     runs-on: ubuntu-latest
     if: >
-      (github.event.inputs.network_name == "stokenet") ||
-      (github.event.inputs.network_name == "mainnet") 
+      (github.event.inputs.network_name == "stokenet" && github.event_name == 'workflow_dispatch') ||
+      (github.event.inputs.network_name == "mainnet" && github.event_name == 'workflow_dispatch') 
     steps:
     - name: Install build essentials
       run: sudo apt-get -y install build-essential

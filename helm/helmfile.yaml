@@ -1,0 +1,28 @@
+helmDefaults:
+  verify: false
+  wait: false
+  timeout: 600
+  recreatePods: false
+  force: false
+  createNamespace: false
+environments:
+  rcnet: {}
+releases:
+{{ $OLYMPIA_EXPLORER_NS := .Namespace }}
+{{ $OLYMPIA_EXPLORER_ENVIRONMENT_NAME := .StateValues.ci.environment }}
+{{ $OLYMPIA_EXPLORER_IMAGE_TAG := .StateValues.ci.tag }}
+  - name: olympia-explorer
+    namespace: {{ $OLYMPIA_EXPLORER_NS }}
+    chart: ./radixdlt-explorer
+    values:
+
+      - environments/{{ .Environment.Name }}/values.yaml.gotmpl
+  # - name: developer-access
+  #   namespace: {{ $OLYMPIA_EXPLORER_NS }}
+  #   createNamespace: false
+  #   chart: ./developer-access
+  #   values:
+  #     - project: olympia-explorer
+  #     - category: dev
+  #     - mappedUser: dev-user
+
