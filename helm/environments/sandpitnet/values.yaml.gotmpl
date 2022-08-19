@@ -2,46 +2,13 @@
 image: 
     tag: {{$OLYMPIA_EXPLORER_IMAGE_TAG}}
 
-nameOverride: true
-fullnameOverride: " "    
-
-serviceAccount:
-  annotations:
-
-  name: " "
-
-podAnnotations: ""
-
-podSecurityContext: ""
-
-securityContext: ""
-
 ingress:
-  className: ""
   annotations:
     kubernetes.io/ingress.class: nginx
     kubernetes.io/tls-acme: "true"
   hosts:
-    - host: ""
-      paths:
-        - path: /
-          pathType: ""
-  tls: "[ ]"
-
-resources:
-  limits:
-    cpu: ""
-    memory: ""
-  requests:
-    cpu: ""
-    memory: ""
-
-nodeSelector: ""
-
-tolerations: ""
-
-affinity: ""
-
-
-
-
+    - host: sandpitnet-explorer.radixdlt.com
+  tls:
+    - secretName: self-signed-tls
+      hosts:
+        - sandpitnet-explorer.radixdlt.com
