@@ -67,7 +67,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-rcnet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.image_tag }}
+        ci.tag=${{ needs.publish_image.outputs.image_tag }},
         ci.environment=${{ github.event.inputs.network_name }}
   deploy_explorer_milestonenet:
     if: >
@@ -83,7 +83,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-milestonenet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.image_tag }}
+        ci.tag=${{ needs.publish_image.outputs.image_tag }},
         ci.environment=${{ github.event.inputs.network_name }}
   deploy_explorer_sandpitnet:
     if: >
@@ -99,7 +99,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-sandpitnet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.image_tag }}
+        ci.tag=${{ needs.publish_image.outputs.image_tag }},
         ci.environment=${{ github.event.inputs.network_name }}
   deploy_explorer_releasenet:
     if: >
@@ -115,7 +115,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-releasenet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.image_tag }}
+        ci.tag=${{ needs.publish_image.outputs.image_tag }},
         ci.environment=${{ github.event.inputs.network_name }}
   deploy_explorer_prod:
     runs-on: ubuntu-latest
