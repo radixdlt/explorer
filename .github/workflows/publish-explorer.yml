@@ -68,7 +68,7 @@ jobs:
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.image_tag }},
-        ci.environment=${{ github.event.inputs.network_name }}
+        ci.environment=rcnet
   deploy_explorer_milestonenet:
     if: >
       (github.event.inputs.network_name == 'milestonenet') &&
@@ -84,7 +84,7 @@ jobs:
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.image_tag }},
-        ci.environment=${{ github.event.inputs.network_name }}
+        ci.environment=milestonenet
   deploy_explorer_sandpitnet:
     if: >
       (github.event.inputs.network_name == 'sandpitnet') &&
@@ -100,7 +100,7 @@ jobs:
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.image_tag }},
-        ci.environment=${{ github.event.inputs.network_name }}
+        ci.environment=sandpitnet
   deploy_explorer_releasenet:
     if: >
       (github.event.inputs.network_name == 'releasenet') &&
@@ -116,7 +116,7 @@ jobs:
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.image_tag }},
-        ci.environment=${{ github.event.inputs.network_name }}
+        ci.environment=releasenet
   deploy_explorer_prod:
     runs-on: ubuntu-latest
     if: >
