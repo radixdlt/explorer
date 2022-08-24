@@ -19,7 +19,7 @@ releases:
     chart: ./radixdlt-explorer
     values:
 
-      - environments/{{ $OLYMPIA_EXPLORER_ENVIRONMENT_NAME }}/values.yaml.gotmpl
+      - environments/{{ .Environment.Name }}/values.yaml.gotmpl
   # - name: developer-access
   #   namespace: {{ $OLYMPIA_EXPLORER_NS }}
   #   createNamespace: false
