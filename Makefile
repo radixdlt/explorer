@@ -1,4 +1,4 @@
-NETWORK ?= stokenet
+NETWORK ?= rcnet
 REGISTRY ?= eu.gcr.io/dev-container-repo
 
 all:
