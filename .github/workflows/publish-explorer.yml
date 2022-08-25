@@ -48,11 +48,21 @@ jobs:
       - name: Build the distribution
         run: |
           export NETWORK="${{github.event.inputs.network_name}}"
-          NETWORK=$NETWORK make publish
+          NETWORK=$NETWORK make dist
       - name: Export Tag
         id: export_tag
         run: |
-          echo "::set-output name=image_tag::${{ env.TAG }}"
+          echo "::set-output name=image_tag::${{ env.TAG }}"          
+      - name: Login to GCR
+        uses: docker/login-action@v1
+        with:
+          registry: eu.gcr.io
+          username: _json_key
+          password: ${{ secrets.GCR_EU_DEV_JSON_KEY }}
+      - name: Docker push 
+        run: | 
+          docker push eu.gcr.io/dev-container-repo/radixdlt-explorer:${{ needs.export_tag.outputs.image_tag }}
+
   deploy_explorer_rcnet:
     if: >
       (github.event.inputs.network_name == 'rcnet')  &&
