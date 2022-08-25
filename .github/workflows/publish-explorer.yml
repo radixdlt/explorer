@@ -71,7 +71,7 @@ jobs:
         run: echo "${{ steps.branch.outputs.GITHUB_SHA_SHORT }}"         
       - name: Docker push 
         run: | 
-          docker push eu.gcr.io/dev-container-repo/radixdlt-explorer:${{github.event.inputs.network_name}}-${{ steps.branch.outputs.BRANCH_NAME }-${{ steps.branch.outputs.GITHUB_SHA_SHORT }}
+          docker push eu.gcr.io/dev-container-repo/radixdlt-explorer:${{github.event.inputs.network_name}}-${{ steps.branch.outputs.BRANCH_NAME }-${{ steps.hash.outputs.GITHUB_SHA_SHORT }}
 
   deploy_explorer_rcnet:
     if: >
