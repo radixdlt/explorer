@@ -63,15 +63,15 @@ jobs:
         id: branch
         run: BRANCH_NAME=$(echo $GITHUB_REF | cut -d'/' -f 3)
       - name: Check Branch
-        run: echo "${{ env.branch }}"
+        run: echo "${{ steps.branch.outputs.BRANCH_NAME }}"
       - name: Get Hash
         id: hash
-        run: echo "git_hash=$(git rev-parse --short "$GITHUB_SHA")" >> $GITHUB_HASH
+        run: GITHUB_SHA_SHORT=$(echo $GITHUB_SHA | cut -c1-7)
       - name: Check Hash
-        run: echo "${{ env.hash }}"          
+        run: echo "${{ steps.branch.outputs.GITHUB_SHA_SHORT }}"         
       - name: Docker push 
         run: | 
-          docker push eu.gcr.io/dev-container-repo/radixdlt-explorer:${{github.event.inputs.network_name}}-${{ env.branch }}-${{ env.hash }}
+          docker push eu.gcr.io/dev-container-repo/radixdlt-explorer:${{github.event.inputs.network_name}}-${{ steps.branch.outputs.BRANCH_NAME }-${{ steps.branch.outputs.GITHUB_SHA_SHORT }}
 
   deploy_explorer_rcnet:
     if: >
