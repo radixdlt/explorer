@@ -24,7 +24,6 @@ jobs:
      ( github.event.inputs.network_name != 'stokenet' && github.event.inputs.network_name != 'mainnet' ) && (github.event_name == 'workflow_dispatch')
     name: Build, publish Docker image
     outputs:
-      # image_tag: ${{ steps.export_tag.outputs.image_tag }}
       olympia_explorer_image_tag: ${{ steps.setup_tags.outputs.olympia_explorer_image_tag}}      
     permissions:
       id-token: write
@@ -56,10 +55,6 @@ jobs:
       - name: Check Image Name
         run: |
           docker images 
-      # - name: Export Tag
-      #   id: export_tag
-      #   run: |
-      #     echo "::set-output name=image_tag::${{ env.TAG }}"          
       - name: Login to GCR
         uses: docker/login-action@v1
         with:
