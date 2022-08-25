@@ -20,12 +20,3 @@ releases:
     values:
 
       - environments/{{ .Environment.Name }}/values.yaml.gotmpl
-  # - name: developer-access
-  #   namespace: {{ $OLYMPIA_EXPLORER_NS }}
-  #   createNamespace: false
-  #   chart: ./developer-access
-  #   values:
-  #     - project: olympia-explorer
-  #     - category: dev
-  #     - mappedUser: dev-user
-
