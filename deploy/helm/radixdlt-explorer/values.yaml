@@ -91,3 +91,6 @@ docker:
     region: eu-west-1
     name: eu.gcr.io/dev-container-repo
 
+docker_secret: 
+    enabled: false
+# Set it to true if you want to secret to be deployed. 
