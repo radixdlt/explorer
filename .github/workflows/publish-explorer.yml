@@ -48,7 +48,7 @@ jobs:
       - name: Build the distribution
         run: |
           export NETWORK="${{github.event.inputs.network_name}}"
-          NETWORK=$NETWORK make dist
+          NETWORK=$NETWORK make publish
       - name: Export Tag
         id: export_tag
         run: |
