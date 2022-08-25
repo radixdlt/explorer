@@ -49,10 +49,10 @@ jobs:
         run: sudo apt-get -y install build-essential
       - name: Checkout
         uses: actions/checkout@v2
-      - name: Build the distribution
+      - name: Build the package
         run: |
           export NETWORK="${{github.event.inputs.network_name}}"
-          NETWORK=$NETWORK make dist
+          NETWORK=$NETWORK make package
       - name: Check Image Name
         run: |
           docker images 
