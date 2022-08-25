@@ -53,6 +53,9 @@ jobs:
         run: |
           export NETWORK="${{github.event.inputs.network_name}}"
           NETWORK=$NETWORK make dist
+      - name: Check Image Name
+        run: |
+          docker images 
       # - name: Export Tag
       #   id: export_tag
       #   run: |
