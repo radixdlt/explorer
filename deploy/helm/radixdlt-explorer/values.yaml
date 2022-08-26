@@ -92,5 +92,5 @@ docker:
     name: eu.gcr.io/dev-container-repo
 
 docker_secret: 
-    enabled: false
+    enabled: true
 # Set it to true if you want to secret to be deployed. 
