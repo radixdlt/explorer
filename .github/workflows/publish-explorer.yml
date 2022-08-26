@@ -68,7 +68,7 @@ jobs:
   deploy_explorer_rcnet:
     if: >
       (github.event.inputs.network_name == 'rcnet')  &&
-      (github.ref == 'refs/heads/radixleo/DO-663')
+      (github.ref == 'refs/heads/main')
     uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
     needs:
       - publish_image
