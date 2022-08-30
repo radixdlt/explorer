@@ -4,7 +4,6 @@ on:
       network_name:
         description: 'Network name'
         required: true
-        default: 'stokenet'
         type: choice
         options:
           - stokenet
@@ -83,8 +82,7 @@ jobs:
         ci.environment=rcnet
   deploy_explorer_milestonenet:
     if: >
-      (github.event.inputs.network_name == 'milestonenet') &&
-      (github.event_name == 'workflow_dispatch')
+      (github.event.inputs.network_name == 'milestonenet')
     uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
     needs:
       - publish_image
@@ -99,8 +97,7 @@ jobs:
         ci.environment=milestonenet
   deploy_explorer_sandpitnet:
     if: >
-      (github.event.inputs.network_name == 'sandpitnet') &&
-      (github.event_name == 'workflow_dispatch')
+      (github.event.inputs.network_name == 'sandpitnet')
     uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
     needs:
       - publish_image
@@ -115,8 +112,7 @@ jobs:
         ci.environment=sandpitnet
   deploy_explorer_releasenet:
     if: >
-      (github.event.inputs.network_name == 'releasenet') &&
-      (github.event_name == 'workflow_dispatch')
+      (github.event.inputs.network_name == 'releasenet')
     uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
     needs:
       - publish_image
