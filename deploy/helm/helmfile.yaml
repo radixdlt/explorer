@@ -11,11 +11,7 @@ environments:
   releasenet: {}
   sandpitnet: {}
 releases:
-{{ $OLYMPIA_EXPLORER_NS := .Namespace }}
-{{ $OLYMPIA_EXPLORER_ENVIRONMENT_NAME := .StateValues.ci.environment }}
-{{ $OLYMPIA_EXPLORER_IMAGE_TAG := .StateValues.ci.tag }}
   - name: olympia-explorer
-    namespace: {{ $OLYMPIA_EXPLORER_NS }}
     chart: ./radixdlt-explorer
     values:
 

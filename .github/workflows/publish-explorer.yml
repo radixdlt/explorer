@@ -20,7 +20,7 @@ jobs:
   publish_image:
     runs-on: ubuntu-latest
     if: >
-     ( github.event.inputs.network_name != 'stokenet' && github.event.inputs.network_name != 'mainnet' ) && (github.event_name == 'workflow_dispatch')
+     ( github.event.inputs.network_name != 'stokenet' && github.event.inputs.network_name != 'mainnet' )
     name: Build, publish Docker image
     outputs:
       olympia_explorer_image_tag: ${{ steps.setup_tags.outputs.olympia_explorer_image_tag}}      
@@ -66,8 +66,7 @@ jobs:
 
   deploy_explorer_rcnet:
     if: >
-      (github.event.inputs.network_name == 'rcnet')  &&
-      (github.ref == 'refs/heads/main')
+      (github.event.inputs.network_name == 'rcnet') 
     uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
     needs:
       - publish_image
@@ -128,8 +127,7 @@ jobs:
   deploy_explorer_prod:
     runs-on: ubuntu-latest
     if: >
-      (github.event.inputs.network_name == 'stokenet' && github.event_name == 'workflow_dispatch') ||
-      (github.event.inputs.network_name == 'mainnet' && github.event_name == 'workflow_dispatch') 
+      (github.event.inputs.network_name == 'stokenet') || (github.event.inputs.network_name == 'mainnet') 
     steps:
     - name: Install build essentials
       run: sudo apt-get -y install build-essential
