@@ -4,6 +4,7 @@ on:
       network_name:
         description: 'Network name'
         required: true
+        default: 'rcnet'
         type: choice
         options:
           - stokenet
@@ -13,7 +14,7 @@ on:
           - releasenet
           - sandpitnet
   push:
-    branches:
+    branches: 
       - 'main'
 name: Deploy explorer
 jobs:
