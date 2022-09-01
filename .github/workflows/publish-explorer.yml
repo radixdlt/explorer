@@ -5,6 +5,7 @@ on:
         description: 'Network name'
         required: true
         type: choice
+        default: 'rcnet'        
         options:
           - stokenet
           - mainnet   
@@ -60,7 +61,7 @@ jobs:
           registry: eu.gcr.io
           username: _json_key
           password: ${{ secrets.GCR_EU_DEV_JSON_KEY }}
-          
+
       - name: Docker push 
         run: | 
           docker push eu.gcr.io/dev-container-repo/radixdlt-explorer:${{ steps.setup_tags.outputs.olympia_explorer_image_tag }}

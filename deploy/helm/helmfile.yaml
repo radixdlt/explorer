@@ -12,6 +12,7 @@ environments:
   sandpitnet: {}
 releases:
   - name: olympia-explorer
+    namespace: {{ $OLYMPIA_EXPLORER_NS }}
     chart: ./radixdlt-explorer
     values:
 
