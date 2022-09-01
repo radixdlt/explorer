@@ -1,0 +1,18 @@
+helmDefaults:
+  verify: false
+  wait: false
+  timeout: 600
+  recreatePods: false
+  force: false
+  createNamespace: false
+environments:
+  rcnet: {}
+  milestonenet: {}
+  releasenet: {}
+  sandpitnet: {}
+releases:
+  - name: olympia-explorer
+    chart: ./radixdlt-explorer
+    values:
+
+      - environments/{{ .Environment.Name }}/values.yaml.gotmpl

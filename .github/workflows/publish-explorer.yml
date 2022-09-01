@@ -4,11 +4,130 @@ on:
       network_name:
         description: 'Network name'
         required: true
-        default: 'stokenet'
+        type: choice
+        options:
+          - stokenet
+          - mainnet   
+          - rcnet
+          - milestonenet
+          - releasenet
+          - sandpitnet
+  push:
+    branches:
+      - main
 name: Deploy explorer
 jobs:
-  deploy_explorer:
+  publish_image:
     runs-on: ubuntu-latest
+    if: >
+     ( github.event.inputs.network_name != 'stokenet' && github.event.inputs.network_name != 'mainnet' )
+    name: Build, publish Docker image
+    outputs:
+      olympia_explorer_image_tag: ${{ steps.setup_tags.outputs.olympia_explorer_image_tag}}      
+    permissions:
+      id-token: write
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v2    
+        with:
+          fetch-depth: 0
+      - name: Dump context
+        uses: crazy-max/ghaction-dump-context@v1
+      - name: Setup tags for docker image
+        id: setup_tags
+        run: |
+            GIT_BRANCH=$(git rev-parse --abbrev-ref HEAD | sed 's/\//-/g')
+            GIT_COMMIT=$(git log -1 --format=%h )
+            DOCKER_TAG=${{github.event.inputs.network_name}}-${GIT_BRANCH}-${GIT_COMMIT}
+            echo "$DOCKER_TAG"
+            echo "DOCKER_TAG=$DOCKER_TAG" >> $GITHUB_ENV
+            echo "::set-output name=olympia_explorer_image_tag::$DOCKER_TAG"  
+      - name: Install build essentials
+        run: sudo apt-get -y install build-essential
+      - name: Checkout
+        uses: actions/checkout@v2
+      - name: Build the package
+        run: |
+          export NETWORK="${{github.event.inputs.network_name}}"
+          NETWORK=$NETWORK make package
+      - name: Check Image Name
+        run: |
+          docker images 
+      - name: Login to GCR
+        uses: docker/login-action@v1
+        with:
+          registry: eu.gcr.io
+          username: _json_key
+          password: ${{ secrets.GCR_EU_DEV_JSON_KEY }}
+      - name: Docker push 
+        run: | 
+          docker push eu.gcr.io/dev-container-repo/radixdlt-explorer:${{ steps.setup_tags.outputs.olympia_explorer_image_tag }}
+
+  deploy_explorer_rcnet:
+    if: >
+      (github.event.inputs.network_name == 'rcnet') 
+    uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
+    needs:
+      - publish_image
+    with:
+      env_name: rcnet
+      namespace: olympia-explorer-rcnet
+      aws_region: eu-west-2
+      role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-rcnet-deployer"
+      eks_cluster: rdx-works-main-dev
+      helmfile_extra_vars: >-
+        ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
+        ci.environment=rcnet
+  deploy_explorer_milestonenet:
+    if: >
+      (github.event.inputs.network_name == 'milestonenet')
+    uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
+    needs:
+      - publish_image
+    with:
+      env_name: milestonenet
+      namespace: olympia-explorer-milestonenet
+      aws_region: eu-west-2
+      role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-milestonenet-deployer"
+      eks_cluster: rdx-works-main-dev
+      helmfile_extra_vars: >-
+        ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
+        ci.environment=milestonenet
+  deploy_explorer_sandpitnet:
+    if: >
+      (github.event.inputs.network_name == 'sandpitnet')
+    uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
+    needs:
+      - publish_image
+    with:
+      env_name: sandpitnet
+      namespace: olympia-explorer-sandpitnet
+      aws_region: eu-west-2
+      role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-sandpitnet-deployer"
+      eks_cluster: rdx-works-main-dev
+      helmfile_extra_vars: >-
+        ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
+        ci.environment=sandpitnet
+  deploy_explorer_releasenet:
+    if: >
+      (github.event.inputs.network_name == 'releasenet')
+    uses: radixdlt/iac-resuable-artifacts/.github/workflows/deploy.yml@v0.1
+    needs:
+      - publish_image
+    with:
+      env_name: releasenet
+      namespace: olympia-explorer-releasenet
+      aws_region: eu-west-2
+      role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-releasenet-deployer"
+      eks_cluster: rdx-works-main-dev
+      helmfile_extra_vars: >-
+        ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
+        ci.environment=releasenet
+  deploy_explorer_prod:
+    runs-on: ubuntu-latest
+    if: >
+      (github.event.inputs.network_name == 'stokenet') || (github.event.inputs.network_name == 'mainnet') 
     steps:
     - name: Install build essentials
       run: sudo apt-get -y install build-essential
@@ -38,12 +157,7 @@ jobs:
                       export AWS_SECRET_ACCESS_KEY=${{ secrets.MAINNET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
                       export BUCKET_NAME="rpnv1-mainnet-explorer"
                   ;;
-                  sandpitnet)
-                      export AWS_ACCESS_KEY_ID=${{ secrets.SANDPITNET_EXPLORER_AWS_KEY_ID }}
-                      export AWS_SECRET_ACCESS_KEY=${{ secrets.SANDPITNET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
-                      export BUCKET_NAME="rpnv1-sandpitnet-explorer"
-                  ;;
-              *)
+              *) 
                   echo "Invalid network name $network"
               esac
 
@@ -68,3 +182,7 @@ jobs:
           cache_purge ${{github.event.inputs.network_name}}
 
       if: ${{ github.event_name == 'workflow_dispatch' }}
+    
+  
+
+
