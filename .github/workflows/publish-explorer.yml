@@ -4,6 +4,7 @@ on:
       network_name:
         description: 'Network name'
         required: true
+        default: 'rcnet'
         type: choice
         options:
           - stokenet
@@ -13,7 +14,7 @@ on:
           - releasenet
           - sandpitnet
   push:
-    branches:
+    branches: 
       - 'main'
 name: Deploy explorer
 jobs:
@@ -39,7 +40,7 @@ jobs:
         run: |
             GIT_BRANCH=$(git rev-parse --abbrev-ref HEAD | sed 's/\//-/g')
             GIT_COMMIT=$(git log -1 --format=%h )
-            DOCKER_TAG=${{github.event.inputs.network_name}}-${GIT_BRANCH}-${GIT_COMMIT}
+            DOCKER_TAG=${{github.event.inputs.network_name | }}-${GIT_BRANCH}-${GIT_COMMIT}
             echo "$DOCKER_TAG"
             echo "DOCKER_TAG=$DOCKER_TAG" >> $GITHUB_ENV
             echo "::set-output name=olympia_explorer_image_tag::$DOCKER_TAG"  
