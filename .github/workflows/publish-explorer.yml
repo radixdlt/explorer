@@ -21,7 +21,7 @@ jobs:
   publish_image:
     runs-on: ubuntu-latest
     if: >
-     ( github.event.inputs.network_name != 'stokenet' && github.event.inputs.network_name != 'mainnet' )
+     ( github.event.inputs.network_name != 'stokenet' && github.event.inputs.network_name != 'mainnet' ) && (github.event_name == 'workflow_dispatch')
     name: Build, publish Docker image
     outputs:
       olympia_explorer_image_tag: ${{ steps.setup_tags.outputs.olympia_explorer_image_tag}}      
