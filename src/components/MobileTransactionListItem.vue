@@ -155,18 +155,18 @@ export default defineComponent({
         switch (action.type) {
           case ActionType.TOKEN_TRANSFER:
             related = this.activeAddress
-              ? action.to_account.equals(this.activeAddress) ||
-                action.from_account.equals(this.activeAddress)
+              ? this.activeAddress.toString() === action.to_account ||
+                this.activeAddress.toString() === action.from_account
               : false
             break
           case ActionType.STAKE_TOKENS:
             related = this.activeAddress
-              ? action.from_account.equals(this.activeAddress)
+              ? this.activeAddress.toString() === action.from_account
               : false
             break
           case ActionType.UNSTAKE_TOKENS:
             related = this.activeAddress
-              ? action.to_account.equals(this.activeAddress)
+              ? this.activeAddress.toString() === action.to_account
               : false
             break
           case ActionType.OTHER:

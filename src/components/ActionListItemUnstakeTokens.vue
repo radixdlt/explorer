@@ -46,7 +46,7 @@ import { defineComponent, PropType } from 'vue'
 import { ExecutedUnstakeTokensAction } from '@radixdlt/application'
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount from '@/components/BigAmount.vue'
-import { formatValidatorAddressForDisplay } from '@/helpers/formatter'
+import { formatValidatorAddressString } from '@/helpers/formatter'
 import TokenSymbol from '@/components/TokenSymbol.vue'
 
 const ActionListItemUnstakeTokens = defineComponent({
@@ -73,7 +73,7 @@ const ActionListItemUnstakeTokens = defineComponent({
     },
 
     shortenedAddress (): string {
-      return formatValidatorAddressForDisplay(this.action.from_validator)
+      return formatValidatorAddressString(this.action.from_validator)
     }
   }
 })
