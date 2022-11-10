@@ -1392,10 +1392,10 @@
     prelude-ts "^1.0.2"
     rxjs "7.0.0"
 
-"@radixdlt/application@4.0.19":
-  version "4.0.19"
-  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-4.0.19.tgz#c327bc6488604b5945992ba0317eaa6d92cbd21d"
-  integrity sha512-vl1+qS20iaoxTXxjht2PuhAgGEa/uO4oymnowffaq7cd0YU9y+3Vz0aTpR5pwtZpDn1uepwiGmEBIXbr4v5kgQ==
+"@radixdlt/application@4.0.21":
+  version "4.0.21"
+  resolved "https://registry.yarnpkg.com/@radixdlt/application/-/application-4.0.21.tgz#a7651b92fecc88d5e63c5fc07ae0437035087f65"
+  integrity sha512-2m0RpxYILEFu/lmPnQhWnrOODqQcfjo/g3LRRa7s4zjWv+y49ChPx6aC0vpFDvUcffgNVV8A2IDnV2qLhsIUPg==
   dependencies:
     "@open-rpc/mock-server" "1.7.2"
     "@open-rpc/schema-utils-js" "1.14.3"
@@ -1444,10 +1444,10 @@
     rxjs "7.0.0"
     uuid "^8.3.2"
 
-"@radixdlt/networking@2.1.16":
-  version "2.1.16"
-  resolved "https://registry.yarnpkg.com/@radixdlt/networking/-/networking-2.1.16.tgz#f1fb8590ae2ede99dddef0f71db6c3506e5614e4"
-  integrity sha512-s2SnPADblNQB0duaTbB4TrLO6i0lvQGQ/bdoUWubyw0C7K557AFmwgoDeOOH2W8ideuVm73mmS1Bz+vf6n1q/Q==
+"@radixdlt/networking@2.1.18":
+  version "2.1.18"
+  resolved "https://registry.yarnpkg.com/@radixdlt/networking/-/networking-2.1.18.tgz#9977c3b5d7f152c17c5e0e7116dc51da9916cfe0"
+  integrity sha512-kjzjZok5bq5CJhIfLyjPPWAgJJ+uE7kRoziAhGCauCBWfp/WdZheqnP97+zVkKs1f/LL2cG9/T75TquHkEl3LQ==
   dependencies:
     "@open-rpc/client-js" "1.6.2"
     "@open-rpc/schema-utils-js" "1.14.3"
