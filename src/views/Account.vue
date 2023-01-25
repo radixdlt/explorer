@@ -251,7 +251,7 @@ import useRadix from '@/composables/useRadix'
 import { Decoded } from '@radixdlt/application/dist/api/open-api/_types'
 import Observed from '@/helpers/observed'
 import PapaParse from 'papaparse'
-import { subWeeks, subMonths, subYears, parse, format } from 'date-fns'
+import { subWeeks, subMonths, subYears, parse, format, isEqual } from 'date-fns'
 import isAfter from 'date-fns/isAfter'
 import { DatetimeFormat } from 'vue-i18n'
 
@@ -363,7 +363,7 @@ export default defineComponent({
 
     // takes in 2 dates to filter transactions based on sentAt property
     const handleExportTransactions = async (minDate: Date, maxDate: Date) => {
-      // console.log('minDate->', minDate, 'maxDate->', maxDate)
+      console.log('minDate->', minDate, 'maxDate->', maxDate)
       showLoader.value = true
       const allTransactions = await fetchAllTransactions()
       const columnsForCSV = {
@@ -371,28 +371,7 @@ export default defineComponent({
       }
 
       if (allTransactions) {
-        // const filteredTransactions = allTransactions.filter(transaction => {
-        //   const { sentAt } = transaction
-        //   return sentAt >= minDate && sentAt <= maxDate
-        // }).map(transaction => {
-        //   console.log(transaction)
-        //   const { actions } = transaction
-        //   return actions.filter(action => {
-        //     const { type } = action
-        //     const transferAction = action as ExecutedTransferTokensAction
-        //     const stakeAction = action as ExecutedStakeTokensAction
-        //     const unstakeAction = action as ExecutedUnstakeTokensAction
-        //     switch (type) {
-        //       case 'TokenTransfer':
-        //         return transferAction.to_account === props.accountId || transferAction.from_account === props.accountId
-        //       case 'StakeTokens':
-        //         return stakeAction.from_account === props.accountId || stakeAction.to_validator === props.accountId
-        //       case 'UnstakeTokens':
-        //         return unstakeAction.from_validator === props.accountId || unstakeAction.to_account === props.accountId
-        //     }
-        //   })
-        // })
-
+        // filter by both the date range as well as any airdrop transactions that dont include the accountId
         const filteredTransactions = allTransactions.filter(transaction => {
           const { sentAt } = transaction
           return sentAt >= minDate && sentAt <= maxDate
@@ -412,31 +391,9 @@ export default defineComponent({
                 return unstakeAction.from_validator === props.accountId || unstakeAction.to_account === props.accountId
             }
           })
-        }))
+        })).filter(transaction => transaction.actions.length > 0)
 
         console.log('filtered transactions->', filteredTransactions)
-
-        // const myTransactions = filteredTransactions.map(transaction => {
-        //   const { actions, sentAt } = transaction
-        //   return actions.filter(action => {
-        //     // console.log('action->', action)
-        //     const { type } = action
-        //     const transferAction = action as ExecutedTransferTokensAction
-        //     const stakeAction = action as ExecutedStakeTokensAction
-        //     const unstakeAction = action as ExecutedUnstakeTokensAction
-        //     switch (type) {
-        //       case 'TokenTransfer':
-        //         return transferAction.to_account === props.accountId || transferAction.from_account === props.accountId
-        //       case 'StakeTokens':
-        //         return stakeAction.from_account === props.accountId || stakeAction.to_validator === props.accountId
-        //       case 'UnstakeTokens':
-        //         return unstakeAction.from_validator === props.accountId || unstakeAction.to_account === props.accountId
-        //     }
-        //   })
-        // })
-
-        // console.log('myTransactions--->', myTransactions)
-        console.log('filteredTransactions->', filteredTransactions)
 
         if (!filteredTransactions.length) {
           showLoader.value = false
@@ -603,14 +560,14 @@ export default defineComponent({
         handleExportTransactions(lastYearDate, todaysDate)
       } else if (type === 'custom') {
         if (checkForValidDates()) {
-          const convertedFromDate = new Date(fromDate.value)
-          const convertedToDate = new Date(toDate.value)
-          const fixedDate = parse(fromDate.value, 'yyyy-MM-dd', new Date())
-          const fixedDateString = format(fixedDate, 'EEE MMM d yyyy')
-          // const convertedFromDate = format(fromDate.value, 'yyyy-MM-dd')
-          // const dateString = format(convertedFromDate, 'EEE MMM D yyyy')
-          console.log('typeof fromDate->', typeof fromDate.value, 'todays date ->', todaysDate, 'convertedFromDate->', convertedFromDate, 'convertedToDate->', convertedToDate, 'fromDate->', fromDate.value, 'toDate->', toDate.value, 'fixedDate->', fixedDate, 'fixedDateString->', fixedDateString)
-          // handleExportTransactions(fixedDateString, )
+          const convertedFromDate = parse(fromDate.value, 'yyyy-MM-dd', new Date())
+          let convertedToDate = parse(toDate.value, 'yyyy-MM-dd', new Date())
+          // if dates are equal make one at 1200AM make the other at 11:59pm so it picks up times after 12AM
+          if (isEqual(convertedFromDate, convertedToDate)) {
+            console.log('equal dates')
+            if (isEqual(convertedFromDate, todaysDate)) convertedToDate = new Date()
+            else convertedToDate.setHours(23, 59, 59)
+          }
           handleExportTransactions(convertedFromDate, convertedToDate)
         } else {
           showDateError.value = 'date'
@@ -620,8 +577,10 @@ export default defineComponent({
 
     const checkForValidDates = (): boolean => {
       const currentDate = new Date()
-      const convertedFromDate = new Date(fromDate.value)
-      const convertedToDate = new Date(toDate.value)
+      const convertedFromDate = parse(fromDate.value, 'yyyy-MM-dd', new Date())
+      const convertedToDate = parse(toDate.value, 'yyyy-MM-dd', new Date())
+      // console.log('convertedFromDate---->', convertedFromDate)
+      // console.log('convertedToDate--->', convertedToDate)
       // console.log(convertedFromDate, convertedToDate)
       // if first date is after second
       // if first date is after current date
