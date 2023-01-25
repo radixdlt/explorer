@@ -294,8 +294,6 @@ export default defineComponent({
 
     const showExportDropdown: Ref<boolean> = ref(false)
     const showCustomExportButtonEnabled: Ref<boolean> = ref(false)
-    // const toDate: Ref<Date | string> = ref('')
-    // const fromDate: Ref<Date | string> = ref('')
     const toDate: Ref<string> = ref('')
     const fromDate: Ref<string> = ref('')
     const showDisabledSVG = ref(true)
