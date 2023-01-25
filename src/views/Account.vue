@@ -251,8 +251,9 @@ import useRadix from '@/composables/useRadix'
 import { Decoded } from '@radixdlt/application/dist/api/open-api/_types'
 import Observed from '@/helpers/observed'
 import PapaParse from 'papaparse'
-import { subWeeks, subMonths, subYears } from 'date-fns'
+import { subWeeks, subMonths, subYears, parse, format, isEqual } from 'date-fns'
 import isAfter from 'date-fns/isAfter'
+import { DatetimeFormat } from 'vue-i18n'
 
 const PAGE_SIZE = 30
 
@@ -293,8 +294,8 @@ export default defineComponent({
 
     const showExportDropdown: Ref<boolean> = ref(false)
     const showCustomExportButtonEnabled: Ref<boolean> = ref(false)
-    const toDate: Ref<Date | string> = ref('')
-    const fromDate: Ref<Date | string> = ref('')
+    const toDate: Ref<string> = ref('')
+    const fromDate: Ref<string> = ref('')
     const showDisabledSVG = ref(true)
     const showDateError = ref('')
     const showLoader: Ref<boolean> = ref(false)
@@ -367,10 +368,27 @@ export default defineComponent({
       }
 
       if (allTransactions) {
+        // filter by both the date range as well as look inside any airdrop transactions that dont include the accountId
         const filteredTransactions = allTransactions.filter(transaction => {
           const { sentAt } = transaction
           return sentAt >= minDate && sentAt <= maxDate
-        })
+        }).map(transaction => ({
+          ...transaction,
+          actions: transaction.actions.filter(action => {
+            const { type } = action
+            const transferAction = action as ExecutedTransferTokensAction
+            const stakeAction = action as ExecutedStakeTokensAction
+            const unstakeAction = action as ExecutedUnstakeTokensAction
+            switch (type) {
+              case 'TokenTransfer':
+                return transferAction.to_account === props.accountId || transferAction.from_account === props.accountId
+              case 'StakeTokens':
+                return stakeAction.from_account === props.accountId || stakeAction.to_validator === props.accountId
+              case 'UnstakeTokens':
+                return unstakeAction.from_validator === props.accountId || unstakeAction.to_account === props.accountId
+            }
+          })
+        })).filter(transaction => transaction.actions.length > 0)
 
         if (!filteredTransactions.length) {
           showLoader.value = false
@@ -534,8 +552,12 @@ export default defineComponent({
         handleExportTransactions(lastYearDate, todaysDate)
       } else if (type === 'custom') {
         if (checkForValidDates()) {
-          const convertedFromDate = new Date(fromDate.value)
-          const convertedToDate = new Date(toDate.value)
+          const convertedFromDate = parse(fromDate.value, 'yyyy-MM-dd', new Date())
+          const convertedToDate = parse(toDate.value, 'yyyy-MM-dd', new Date())
+          // if dates are equal make one at 1200AM and the other at 11:59pm
+          if (isEqual(convertedFromDate, convertedToDate)) {
+            convertedToDate.setHours(23, 59, 59)
+          }
           handleExportTransactions(convertedFromDate, convertedToDate)
         } else {
           showDateError.value = 'date'
@@ -545,8 +567,8 @@ export default defineComponent({
 
     const checkForValidDates = (): boolean => {
       const currentDate = new Date()
-      const convertedFromDate = new Date(fromDate.value)
-      const convertedToDate = new Date(toDate.value)
+      const convertedFromDate = parse(fromDate.value, 'yyyy-MM-dd', new Date())
+      const convertedToDate = parse(toDate.value, 'yyyy-MM-dd', new Date())
       // if first date is after second
       // if first date is after current date
       // if second date is after current date
