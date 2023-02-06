@@ -170,7 +170,7 @@ jobs:
 
             # check if the network is in prod envs
             if printf '%s\n' "${prod_envs[@]}" | grep -q $1; then
-              curl -X POST "https://api.cloudflare.com/client/v4/zones/${{secrets.CLOUDFLARE_RADIXDLTCOM_ZONE_ID}}/purge_cache" \
+              curl -f -X POST "https://api.cloudflare.com/client/v4/zones/${{secrets.CLOUDFLARE_RADIXDLTCOM_ZONE_ID}}/purge_cache" \
                 -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_TOKEN_CACHE_PURGER }}" \
                 -H "Content-Type: application/json" \
                 --data '{"purge_everything":true}'
