@@ -150,8 +150,8 @@
                   </div>
                 </div>
               </div>
-              <!-- Other -->
-              <div v-if="action.type === 'Other'" class="grid grid-cols-1 md:grid-cols-2 grid-rows-1 gap-4 w-full px-3 py-1">
+              <!-- MintTokens -->
+              <div v-if="action.type === 'MintTokens'" class="grid grid-cols-1 md:grid-cols-2 grid-rows-1 gap-4 w-full px-3 py-1">
                 <!-- column 1 -->
                 <div class="grid md:grid-cols-2 justify-between w-full">
                   <div class="flex items-center gap-3 w-full">
@@ -165,32 +165,32 @@
                     <!-- type -->
                     <span class="text-xs text-rGrayMed">{{ action.type }}</span>
                   </div>
-                  <!-- <div class="flex items-center gap-1 text-sm justify-start w-full">
+                  <div class="flex items-center gap-1 text-sm justify-start w-full">
                     <span>{{ formatAmount(action.amount) }}</span>
                     <span class="text-rGrayMed">{{ action.rri.name.toUpperCase() }}</span>
-                  </div> -->
+                  </div>
                 </div>
                 <!-- column 2 -->
-                <!-- <div class="grid grid-cols-2 gap-4 justify-between">
+                <div class="grid grid-cols-2 gap-4 justify-between">
                   <div class="flex flex-col md:flex-row items-center gap-1 text-xs justify-start w-full">
-                    <span class="text-rGrayDark w-full md:w-24">Validator:</span>
+                    <!-- <span class="text-rGrayDark w-full md:w-24">Supply:</span>
                     <span class="flex items-center w-full">
-                      <router-link :to="`/accounts/${action.from_account.toString()}`" class="text-rBlue text-sm">
-                          {{ shortenedAddress(action.from_account.toString()) }}
+                      <router-link :to="`/accounts/${action.to.toString()}`" class="text-rBlue text-sm">
+                          {{ shortenedAddress(action.to.toString()) }}
                       </router-link>
-                      <click-to-copy :text="action.from_account.toString()" class="text-rGrayDark"/>
-                    </span>
+                      <click-to-copy :text="action.to.toString()" class="text-rGrayDark"/>
+                    </span> -->
                   </div>
                   <div class="flex flex-col md:flex-row items-center gap-2 text-xs justify-start w-full">
-                    <span class="text-rGrayDark w-full md:w-24">Staker:</span>
+                    <span class="text-rGrayDark w-full md:w-24">To:</span>
                     <span class="flex items-center self-end w-full">
-                      <router-link :to="`/validators/${action.to_validator.toString()}`" class="text-rBlue text-sm">
-                          {{ shortenedValidator(action.to_validator.toString()) }}
+                      <router-link :to="`/validators/${action.to_account.toString()}`" class="text-rBlue text-sm">
+                          {{ shortenedValidator(action.to_account.toString()) }}
                       </router-link>
-                      <click-to-copy :text="action.to_validator.toString()" class="text-rGrayDark"/>
+                      <click-to-copy :text="action.to_account.toString()" class="text-rGrayDark"/>
                     </span>
                   </div>
-                </div> -->
+                </div>
               </div>
             </div>
           </div>
@@ -247,6 +247,7 @@ import useRadix from '@/composables/useRadix'
 import { firstValueFrom } from 'rxjs'
 import Observed from '@/helpers/observed'
 import { AccountAddressT, AddressTypeT, AmountT, ExecutedAction, ExecutedTransaction, ExecutedTransferTokensAction, NetworkId, ValidatorAddressT } from '@radixdlt/application'
+// ExecutedMintTokensAction, ExecutedBurnTokensAction, ExecutedCreateTokensDefinitionAction
 import ClickToCopy from '@/components/ClickToCopy.vue'
 import BigAmount, { asBigNumber } from '@/components/BigAmount.vue'
 import { formatTransactionAddressForDisplay, formatValidatorAddressForDisplay, formatWalletAddressForDisplay } from '@/helpers/formatter'
@@ -278,10 +279,11 @@ export default defineComponent({
       data.transactions.forEach(d => {
         const { actions } = d
         const alldata = JSON.stringify(d)
-        console.log(alldata)
+        // console.log(alldata)
         actions.forEach(action => {
+          console.log(action.type)
           if (action.type === 'Other') {
-            // console.log(actions)
+            console.log(d)
             const json = JSON.stringify(actions)
             const parse = JSON.parse(json)
             // console.log(json)
