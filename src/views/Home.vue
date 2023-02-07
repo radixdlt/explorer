@@ -238,6 +238,51 @@
                 </div>
               </div>
 
+              <!-- CreateTokenDefinition -->
+              <div v-if="action.type === 'CreateTokenDefinition'" class="grid grid-cols-1 md:grid-cols-2 grid-rows-1 gap-4 w-full px-3 py-1">
+                <!-- column 1 -->
+                <div class="grid md:grid-cols-2 justify-between w-full">
+                  <div class="flex items-center gap-3 w-full">
+                    <!-- svg -->
+                    <svg width="26" height="11" viewBox="0 0 26 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="5" cy="5" r="4" stroke="#7A99AC" stroke-width="1.87" stroke-dasharray="2 2"/>
+                      <path d="M19.6362 0L25.0299 5.3937L19.6362 10.7875V0Z" fill="#4F758B"/>
+                      <path d="M20.21 5.39355H12.6362" stroke="#4F758B" stroke-width="1.8667" stroke-miterlimit="10"/>
+                    </svg>
+
+                    <!-- type -->
+                    <span class="text-xs text-rGrayMed">{{ action.type }}</span>
+                  </div>
+                  <div class="flex items-center gap-1 text-sm justify-start w-full">
+                    <span class="text-rGrayDark w-full md:w-24">Token:</span>
+                    <!-- What is FISHTOKEN?? is it the  name -->
+                    <span class="text-rGrayMed">{{ action.rri.name.toUpperCase() }}</span>
+                  </div>
+                </div>
+                <!-- column 2 -->
+                <div class="grid grid-cols-2 gap-4 justify-between">
+                  <div class="flex flex-col md:flex-row items-center gap-1 text-xs justify-start w-full">
+                    <span class="text-rGrayDark w-full md:w-24">Supply:</span>
+                    <span class="flex items-center w-full">
+                      <router-link :to="`/accounts/${action.from_account.toString()}`" class="text-rBlue text-sm">
+                          {{ shortenedAddress(action.from_account.toString()) }}
+                      </router-link>
+                      <!-- <click-to-copy :text="action.from_account.toString()" class="text-rGrayDark"/> -->
+                    </span>
+                    <span></span>
+                  </div>
+                  <div class="flex flex-col md:flex-row items-center gap-2 text-xs justify-start w-full">
+                    <span class="text-rGrayDark w-full md:w-24">To:</span>
+                    <span class="flex items-center self-end w-full">
+                      <router-link :to="`/validators/${action.to_account.toString()}`" class="text-rBlue text-sm">
+                          {{ shortenedValidator(action.to_account.toString()) }}
+                      </router-link>
+                      <click-to-copy :text="action.to_account.toString()" class="text-rGrayDark"/>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
 
@@ -328,7 +373,7 @@ export default defineComponent({
         const alldata = JSON.stringify(d)
         // console.log(alldata)
         actions.forEach(action => {
-          console.log(action.type)
+          console.log(action)
           if (action.type === 'Other') {
             console.log(d)
             const json = JSON.stringify(actions)
