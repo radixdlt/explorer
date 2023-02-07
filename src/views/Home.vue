@@ -264,9 +264,12 @@
                   <div class="flex flex-col md:flex-row items-center gap-1 text-xs justify-start w-full">
                     <span class="text-rGrayDark w-full md:w-24">Supply:</span>
                     <span class="flex items-center w-full">
-                      <router-link :to="`/accounts/${action.from_account.toString()}`" class="text-rBlue text-sm">
+                      <!-- <span class="text-rGrayDark w-full md:w-24">{{action}}</span> -->
+                      <span>{{ formatAmount(action.amount) }}</span>
+                      <span class="text-rGrayMed">{{ action.rri.name.toUpperCase() }}</span>
+                      <!-- <router-link :to="`/accounts/${action.from_account.toString()}`" class="text-rBlue text-sm">
                           {{ shortenedAddress(action.from_account.toString()) }}
-                      </router-link>
+                      </router-link> -->
                       <!-- <click-to-copy :text="action.from_account.toString()" class="text-rGrayDark"/> -->
                     </span>
                     <span></span>
