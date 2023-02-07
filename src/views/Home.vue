@@ -150,6 +150,7 @@
                   </div>
                 </div>
               </div>
+
               <!-- MintTokens -->
               <div v-if="action.type === 'MintTokens'" class="grid grid-cols-1 md:grid-cols-2 grid-rows-1 gap-4 w-full px-3 py-1">
                 <!-- column 1 -->
@@ -192,8 +193,53 @@
                   </div>
                 </div>
               </div>
+
+              <!-- BurnTokens -->
+              <div v-if="action.type === 'BurnTokens'" class="grid grid-cols-1 md:grid-cols-2 grid-rows-1 gap-4 w-full px-3 py-1">
+                <!-- column 1 -->
+                <div class="grid md:grid-cols-2 justify-between w-full">
+                  <div class="flex items-center gap-3 w-full">
+                    <!-- svg -->
+                    <svg width="26" height="13" viewBox="0 0 26 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M1 8.52174C1 10.4427 2.62806 12 4.63636 12C6.64467 12 8.27273 10.4427 8.27273 8.52174C8.27273 7.63504 7.92585 6.82584 7.35482 6.21151C6.21045 4.98036 4.63636 3.68087 4.63636 2V2V2C3.16978 2.87995 2.06635 4.25551 1.5255 5.87806L1.45455 6.09091" stroke="#7A99AC" stroke-width="1.87"/>
+                      <path d="M19.6362 2L25.0299 7.3937L19.6362 12.7875V2Z" fill="#4F758B"/>
+                      <path d="M20.21 7.39355H12.6362" stroke="#4F758B" stroke-width="1.8667" stroke-miterlimit="10"/>
+                    </svg>
+
+                    <!-- type -->
+                    <span class="text-xs text-rGrayMed">{{ action.type }}</span>
+                  </div>
+                  <div class="flex items-center gap-1 text-sm justify-start w-full">
+                    <span>{{ formatAmount(action.amount) }}</span>
+                    <span class="text-rGrayMed">{{ action.rri.name.toUpperCase() }}</span>
+                  </div>
+                </div>
+                <!-- column 2 -->
+                <div class="grid grid-cols-2 gap-4 justify-between">
+                  <div class="flex flex-col md:flex-row items-center gap-1 text-xs justify-start w-full">
+                    <span class="text-rGrayDark w-full md:w-24">From:</span>
+                    <span class="flex items-center w-full">
+                      <router-link :to="`/accounts/${action.from_account.toString()}`" class="text-rBlue text-sm">
+                          {{ shortenedAddress(action.from_account.toString()) }}
+                      </router-link>
+                      <click-to-copy :text="action.from_account.toString()" class="text-rGrayDark"/>
+                    </span>
+                  </div>
+                  <div class="flex flex-col md:flex-row items-center gap-2 text-xs justify-start w-full">
+                    <!-- <span class="text-rGrayDark w-full md:w-24">To:</span>
+                    <span class="flex items-center self-end w-full">
+                      <router-link :to="`/validators/${action.to_account.toString()}`" class="text-rBlue text-sm">
+                          {{ shortenedValidator(action.to_account.toString()) }}
+                      </router-link>
+                      <click-to-copy :text="action.to_account.toString()" class="text-rGrayDark"/>
+                    </span> -->
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
+
           <!-- show more actions link -->
           <div v-if="txn.actions.length > 3" class="text-center p-2">
             <router-link :to="transactionAddress(txn)" class="flex justify-center text-rBlue text-sm gap-1">
