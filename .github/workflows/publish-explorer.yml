@@ -146,7 +146,7 @@ jobs:
       uses: actions/checkout@8f4b7f84864484a7bf31766abe9204da3cbe65b3 #v3.5.0
     - name: Build the distribution
       run: |
-        export NETWORK="${{github.event.inputs.network_name}}" >> $GITHUB_ENV
+        export NETWORK="${{github.event.inputs.network_name}}"
         NETWORK=$NETWORK make dist
     - id: install-aws-cli
       uses: unfor19/install-aws-cli-action@v1
@@ -191,7 +191,5 @@ jobs:
           set_AWS_params ${{github.event.inputs.network_name}}
           aws s3 sync  ./dist s3://${BUCKET_NAME}/ --delete
           cache_purge ${{github.event.inputs.network_name}}
-
-          echo "### $NETWORK explorer has been deployed! :rocket:" >> $GITHUB_STEP_SUMMARY
 
       if: ${{ github.event_name == 'workflow_dispatch' }}
