@@ -1,3 +1,5 @@
+name: Deploy explorer
+
 on:
   workflow_dispatch:
     inputs:
@@ -8,7 +10,7 @@ on:
         type: choice
         options:
           - stokenet
-          - mainnet   
+          - mainnet
           - rcnet
           - milestonenet
           - releasenet
@@ -16,7 +18,7 @@ on:
   push:
     branches: 
       - 'main'
-name: Deploy explorer
+
 jobs:
   publish_image:
     runs-on: ubuntu-latest
@@ -80,6 +82,7 @@ jobs:
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
         ci.environment=rcnet
+
   deploy_explorer_milestonenet:
     if: >
       (github.event.inputs.network_name == 'milestonenet')
@@ -95,6 +98,7 @@ jobs:
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
         ci.environment=milestonenet
+
   deploy_explorer_sandpitnet:
     if: >
       (github.event.inputs.network_name == 'sandpitnet')
@@ -110,6 +114,7 @@ jobs:
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
         ci.environment=sandpitnet
+
   deploy_explorer_releasenet:
     if: >
       (github.event.inputs.network_name == 'releasenet')
@@ -125,6 +130,7 @@ jobs:
       helmfile_extra_vars: >-
         ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
         ci.environment=releasenet
+
   deploy_explorer_prod:
     runs-on: ubuntu-latest
     if: >
@@ -142,6 +148,11 @@ jobs:
       uses: unfor19/install-aws-cli-action@v1
       with:
         version: 2
+    - name: Configure AWS Credentials
+      uses: aws-actions/configure-aws-credentials@e1e17a757e536f70e52b5a12b2e8d1d1c60e04ef
+      with:
+        role-to-assume: arn:aws:iam::821496737932:role/gh-${{github.event.inputs.network_name}}-explorer-deployer
+        aws-region: eu-west-1
     - name: Upload the distribution files onto s3 bucket
       run: |
           set_AWS_params(){
@@ -149,19 +160,14 @@ jobs:
               local network=$1
               case "$network" in
                   stokenet)
-                      export AWS_ACCESS_KEY_ID=${{ secrets.STOKENET_EXPLORER_AWS_KEY_ID }}
-                      export AWS_SECRET_ACCESS_KEY=${{ secrets.STOKENET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
                       export BUCKET_NAME="rpnv1-stokenet-explorer"
                   ;;
                   mainnet)
-                      export AWS_ACCESS_KEY_ID=${{ secrets.MAINNET_EXPLORER_AWS_KEY_ID }}
-                      export AWS_SECRET_ACCESS_KEY=${{ secrets.MAINNET_EXPLORER_AWS_SECRET_ACCESS_KEY}}
                       export BUCKET_NAME="rpnv1-mainnet-explorer"
                   ;;
               *) 
                   echo "Invalid network name $network"
               esac
-
           }
 
           cache_purge(){
@@ -183,7 +189,3 @@ jobs:
           cache_purge ${{github.event.inputs.network_name}}
 
       if: ${{ github.event_name == 'workflow_dispatch' }}
-    
-  
-
-
