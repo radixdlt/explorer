@@ -1,5 +1,5 @@
 NETWORK ?= rcnet
-REGISTRY ?= eu.gcr.io/dev-container-repo
+REGISTRY ?= docker.io/radixdlt
 
 all:
     $(eval GIT_BRANCH=$(shell git rev-parse --abbrev-ref HEAD | sed 's/\//-/g'))

@@ -4,6 +4,8 @@ COPY package.json ./
 COPY yarn.lock ./
 RUN yarn --ignore-engines
 COPY . .
+ARG NETWORK=rcnet
+RUN ./scripts/set-env.sh ${NETWORK}
 RUN yarn build
 
 FROM scratch AS export-stage
