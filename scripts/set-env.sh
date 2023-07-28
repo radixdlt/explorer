@@ -1,4 +1,7 @@
 #!/bin/bash
+set -e
+set -u
+
 NETWORK="$1"
 if [ $NETWORK == "mainnet" ]; then
   title="Radix Explorer";

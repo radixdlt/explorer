@@ -1,11 +1,11 @@
 NETWORK ?= rcnet
-REGISTRY ?= eu.gcr.io/dev-container-repo
+REGISTRY ?= docker.io/radixdlt
 
 all:
     $(eval GIT_BRANCH=$(shell git rev-parse --abbrev-ref HEAD | sed 's/\//-/g'))
     $(eval GIT_COMMIT=$(shell git log -1 --format=%h ))
     TAG ?= $(NETWORK)-$(GIT_BRANCH)-$(GIT_COMMIT)
-    REPO ?= $(REGISTRY)/radixdlt-explorer
+    REPO ?= $(REGISTRY)/explorer
 
 
 .PHONY: set-env
@@ -14,11 +14,11 @@ set-env:
 
 .PHONY: dist
 dist:set-env
-	DOCKER_BUILDKIT=1 docker build --output type=local,dest=dist -f docker/Dockerfile.build --target export-stage  .
+	DOCKER_BUILDKIT=1 docker build --output type=local,dest=dist -f docker/Dockerfile.build --target export-stage  --build-arg NETWORK=$(NETWORK) . 
 
 .PHONY: package
 package: set-env
-	DOCKER_BUILDKIT=1 docker build -t $(REPO):$(TAG) --target runner -f docker/Dockerfile.build .
+	DOCKER_BUILDKIT=1 docker build -t $(REPO):$(TAG) --target runner -f docker/Dockerfile.build --build-arg NETWORK=$(NETWORK) .
 
 .PHONY: publish
 publish: package

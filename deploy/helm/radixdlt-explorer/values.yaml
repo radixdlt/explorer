@@ -5,13 +5,13 @@
 replicaCount: 1
 
 image:
-  repository: eu.gcr.io/dev-container-repo/radixdlt-explorer
+  repository: docker.io/radixdlt/explorer
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
   tag: ""
 
 imagePullSecrets:
-  - name: docker-eu-gcr-dev-api
+  - name: docker-docker-hub-api
 nameOverride: "olympia-explorer"
 fullnameOverride: "olympia-explorer"
 
@@ -89,7 +89,7 @@ affinity: {}
 docker:
   secrets:
     region: eu-west-1
-    name: eu.gcr.io/dev-container-repo
+    name: docker.io/radixdlt
 
 docker_secret: 
     enabled: true

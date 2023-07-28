@@ -21,52 +21,23 @@ on:
 
 jobs:
   publish_image:
-    runs-on: ubuntu-latest
     if: >
-     ( github.event.inputs.network_name != 'stokenet' && github.event.inputs.network_name != 'mainnet' ) && (github.event_name == 'workflow_dispatch')
-    name: Build, publish Docker image
-    outputs:
-      olympia_explorer_image_tag: ${{ steps.setup_tags.outputs.olympia_explorer_image_tag}}      
-    permissions:
-      id-token: write
-      contents: read
-      pull-requests: read
-    steps:
-      - uses: actions/checkout@8f4b7f84864484a7bf31766abe9204da3cbe65b3 #v3.5.0
-        with:
-          fetch-depth: 0
-      - name: Dump context
-        uses: crazy-max/ghaction-dump-context@v1
-      - name: Setup tags for docker image
-        id: setup_tags
-        run: |
-            GIT_BRANCH=$(git rev-parse --abbrev-ref HEAD | sed 's/\//-/g')
-            GIT_COMMIT=$(git log -1 --format=%h )
-            DOCKER_TAG=${{github.event.inputs.network_name}}-${GIT_BRANCH}-${GIT_COMMIT}
-            echo "$DOCKER_TAG"
-            echo "DOCKER_TAG=$DOCKER_TAG" >> $GITHUB_ENV
-            echo "olympia_explorer_image_tag=$DOCKER_TAG" >> $GITHUB_OUTPUT
-      - name: Install build essentials
-        run: sudo apt-get -y install build-essential
-      - name: Checkout
-        uses: actions/checkout@v2
-      - name: Build the package
-        run: |
-          export NETWORK="${{github.event.inputs.network_name}}"
-          NETWORK=$NETWORK make package
-      - name: Check Image Name
-        run: |
-          docker images 
-      - name: Login to GCR
-        uses: docker/login-action@v1
-        with:
-          registry: eu.gcr.io
-          username: _json_key
-          password: ${{ secrets.GCR_EU_DEV_JSON_KEY }}
-      - name: Docker push 
-        run: | 
-          docker push eu.gcr.io/dev-container-repo/radixdlt-explorer:${{ steps.setup_tags.outputs.olympia_explorer_image_tag }}
-
+      ( github.event.inputs.network_name != 'stokenet' && github.event.inputs.network_name != 'mainnet' ) && (github.event_name == 'workflow_dispatch')
+    uses: radixdlt/public-iac-resuable-artifacts/.github/workflows/docker-build.yml@main
+    with:
+      # image information
+      image_registry: "docker.io"
+      image_organization: "radixdlt"
+      image_name: "explorer"
+      tags: 
+        type=raw,value=${{github.event.inputs.network_name}}-{{branch}}-{{sha}}
+      context: "."
+      dockerfile: "docker/Dockerfile.build"
+      target: "runner"
+      platforms: "linux/amd64,linux/arm64"
+      build-args:
+        NETWORK=${{github.event.inputs.network_name}}
+  
   deploy_explorer_rcnet:
     if: >
       (github.event.inputs.network_name == 'rcnet') 
@@ -80,7 +51,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-rcnet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
+        ci.tag=${{ fromJSON(needs.publish_image.outputs.json).labels['org.opencontainers.image.version'] }},
         ci.environment=rcnet
 
   deploy_explorer_milestonenet:
@@ -96,7 +67,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-milestonenet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
+        ci.tag=${{ fromJSON(needs.publish_image.outputs.json).labels['org.opencontainers.image.version'] }},
         ci.environment=milestonenet
 
   deploy_explorer_sandpitnet:
@@ -112,7 +83,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-sandpitnet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
+        ci.tag=${{ fromJSON(needs.publish_image.outputs.json).labels['org.opencontainers.image.version'] }},
         ci.environment=sandpitnet
 
   deploy_explorer_releasenet:
@@ -128,7 +99,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-releasenet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.olympia_explorer_image_tag }},
+        ci.tag=${{ fromJSON(needs.publish_image.outputs.json).labels['org.opencontainers.image.version'] }},
         ci.environment=releasenet
 
   deploy_explorer_prod:
