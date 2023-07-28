@@ -51,7 +51,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-rcnet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.tags }},
+        ci.tag=${{ fromJSON(needs.publish_image.outputs.json).labels['org.opencontainers.image.version'] }},
         ci.environment=rcnet
 
   deploy_explorer_milestonenet:
@@ -67,7 +67,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-milestonenet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.tags }},
+        ci.tag=${{ fromJSON(needs.publish_image.outputs.json).labels['org.opencontainers.image.version'] }},
         ci.environment=milestonenet
 
   deploy_explorer_sandpitnet:
@@ -83,7 +83,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-sandpitnet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.tags }},
+        ci.tag=${{ fromJSON(needs.publish_image.outputs.json).labels['org.opencontainers.image.version'] }},
         ci.environment=sandpitnet
 
   deploy_explorer_releasenet:
@@ -99,7 +99,7 @@ jobs:
       role_to_assume: "arn:aws:iam::308190735829:role/olympia-explorer-releasenet-deployer"
       eks_cluster: rdx-works-main-dev
       helmfile_extra_vars: >-
-        ci.tag=${{ needs.publish_image.outputs.tags }},
+        ci.tag=${{ fromJSON(needs.publish_image.outputs.json).labels['org.opencontainers.image.version'] }},
         ci.environment=releasenet
 
   deploy_explorer_prod:
