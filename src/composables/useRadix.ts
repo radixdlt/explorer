@@ -19,7 +19,7 @@ export const network = (networkName: Network): ChosenNetworkT => {
     case 'mainnet':
       return {
         network: Network.MAINNET,
-        networkURL: 'https://mainnet.radixdlt.com',
+        networkURL: 'https://olympia-gateway.radixdlt.com',
         preamble: HRP.mainnet.account
       }
     case 'milestonenet':
