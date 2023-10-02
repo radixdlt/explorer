@@ -29,10 +29,7 @@
         class="ml-2" />
       </router-link>
 
-      <router-link to="/validators" class="flex items-center text-white hover:text-rGreen transition-colors">
-        <img alt="validators" src="../assets/validators.svg" class="h-5 mr-3" />
-        {{ $t('navigation.validators') }}
-      </router-link>
+      <div/>
     </div>
   </div>
   <div class="bg-rGrayLight py-5">
