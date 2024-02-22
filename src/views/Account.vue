@@ -362,7 +362,7 @@ export default defineComponent({
     // takes in 2 dates to filter transactions based on sentAt property
     const handleExportTransactions = async (minDate: Date, maxDate: Date) => {
       showLoader.value = true
-      const allTransactions = await fetchAllTransactions()
+      const allTransactions = await fetchAllTransactions(minDate)
       const columnsForCSV = {
         columns: ['sentAt', 'txId', 'fee', 'message', 'status', 'type', 'rri', 'toAccount', 'fromAccount', 'validator', 'amount']
       }
@@ -435,7 +435,7 @@ export default defineComponent({
     }
 
     // get all user transactions
-    const fetchAllTransactions = async (): Promise<SimpleExecutedTransaction[]> => {
+    const fetchAllTransactions = async (minDate: Date): Promise<SimpleExecutedTransaction[]> => {
       const allCursorStack: string[] = []
       const allFetchedTransactions = []
       let latestPage = []
@@ -446,7 +446,6 @@ export default defineComponent({
       latestPage = data.transactions
       allFetchedTransactions.push(...data.transactions)
       allCursorStack.push(data.cursor)
-
       // iterate over data returned from fetch transactions to get all transactions
       while (latestPage.length === PAGE_SIZE) {
         const nextParams: TransactionHistoryRequestInput = { size: PAGE_SIZE, address: address.value, cursor: allCursorStack[allCursorStack.length - 1] }
@@ -454,6 +453,11 @@ export default defineComponent({
         latestPage = nextData.transactions
         allFetchedTransactions.push(...nextData.transactions)
         allCursorStack.push(nextData.cursor)
+        const shouldEnd = nextData.transactions.some((transaction: SimpleExecutedTransaction) => {
+          const { sentAt } = transaction
+          return sentAt <= minDate
+        })
+        if (shouldEnd) break
       }
 
       return allFetchedTransactions
