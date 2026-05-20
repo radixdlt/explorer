@@ -16,25 +16,9 @@ explorer app is connected to locally.
 yarn serve
 ```
 
-### Compiles and minifies for production
+### Deployment
 
-Set the network that the build will reference by setting it in a `.env.production` file:
-
-```
-VUE_APP_NETWORK=MAINNET
-```
-
-Then run the following to produce a build for production:
-
-```
-yarn build
-```
-
-You can also run `make dist` to run the publishing process through Docker:
-
-```
-NETWORK=$NETWORK make dist
-```
+See [deployment.md](deployment.md) for instructions on running locally with Cloudflare Pages preview and deploying to production.
 
 ### Run your unit tests
 ```
