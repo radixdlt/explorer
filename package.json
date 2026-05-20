@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
+    "build": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build",
+    "preview": "VUE_APP_NETWORK=mainnet yarn build && wrangler pages dev ./dist",
+    "deploy": "VUE_APP_NETWORK=mainnet yarn build && wrangler pages deploy ./dist --project-name olympia-explorer --branch main",
     "test:unit": "vue-cli-service test:unit",
     "test:e2e": "vue-cli-service test:e2e",
     "lint": "vue-cli-service lint"
